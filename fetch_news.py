@@ -51,7 +51,6 @@ FEEDS = [
     ("BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "اقتصاد"),
     ("Forbes", "https://www.forbes.com/business/feed/", "اقتصاد"),
 
-    ("الجزيرة صحة", "https://www.aljazeera.net/aljazeerarss/3c66e3fb-a5e0-4790-91be-ddb05ec17198/4e9f594a-03af-4696-ab98-880c58cd6718", "طب وصحة"),
     ("BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml", "طب وصحة"),
     ("Medical News Today", "https://www.medicalnewstoday.com/rss", "طب وصحة"),
     ("ScienceDaily Health", "https://www.sciencedaily.com/rss/top/health.xml", "طب وصحة"),
