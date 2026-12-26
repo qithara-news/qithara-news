@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الغابة نيوز | Ghaba News</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.//googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
   <style>
     :root {
       --primary: #0b4f32;
@@ -400,6 +398,303 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
+            transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: #1e293b;
+    }
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+    .badge {
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .stats-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .card-like-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .card-like-btn.liked {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+    .card h3 {
+      font-size: 1.08em;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .card p {
+      font-size: 0.92em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .read-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .meta-col {
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .time-ago {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 2000;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-content {
+      background: var(--card);
+      color: var(--text);
+      max-width: 780px;
+      margin: 24px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    }
+    .modal-header {
+      padding: 14px 20px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body { padding: 22px; }
+    .modal-body img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-body h2 { font-size: 1.45em; font-weight: 800; margin-bottom: 14px; }
+    .modal-body .article-text {
+      font-size: 1.05em;
+      line-height: 1.95;
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+    .translate-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .source-box {
+      background: rgba(16, 185, 129, 0.1);
+      border-right: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .source-box a { color: var(--accent); font-weight: 800; text-decoration: none; }
+    .reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .reactions button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .reactions button:hover { border-color: var(--primary); }
+    .reactions button.selected {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    body.dark .stat-box .num { color: #34d399; }
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    footer {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+    .rating-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 30px;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    .stars span { color: #cbd5e1; transition: 0.2s; }
+    .stars span.active { color: #f59e0b; transform: scale(1.1); }
+    .review-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .review-inputs input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .footer-stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.dark .stat-pill { color: #34d399; }
+  </style>
+</head>
+
 <body>
 
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
