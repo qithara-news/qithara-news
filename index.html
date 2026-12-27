@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الغابة نيوز | Ghaba News</title>
+  <title>قيثارة نيوز | Qithara News</title>
   <link rel="stylesheet" href="https://fonts.//googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
   <style>
-    :root {
-      --primary: #0b4f32;
-      --primary-dark: #063521;
-      --accent: #10b981;
-      --bg: #f1f5f3;
+        :root {
+      --primary: #0f334a;
+      --primary-dark: #081e2c;
+      --accent: #1e7e98;
+      --gold: #d4a23a;
+      --bg: #f0f4f8;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --muted: #526477;
+      --border: #dce5ee;
       --font-scale: 1;
     }
     body.dark {
-      --bg: #0b1120;
-      --card: #162032;
+      --bg: #07111a;
+      --card: #0f2130;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: #263349;
+      --border: #1e374d;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -57,6 +59,24 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+        .site-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 3px;
+      object-fit: contain;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-titles p {
+      color: #fde68a;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 4px 64px 0 0;
+    }
+
     .brand-wrap {
       display: flex;
       align-items: center;
@@ -700,9 +720,12 @@
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-head">
-      <div>
-        <div style="font-weight:900; font-size:18px;">🌲 الغابة نيوز</div>
-        <div style="font-size:12px; color:#a7f3d0;">القائمة والإعدادات</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+        <img src="logo.png" alt="قيثارة نيوز" style="width:40px; height:40px; border-radius:10px; background:#fff; padding:2px; object-fit:contain;" />
+        <div>
+          <div style="font-weight:900; font-size:18px;">قيثارة نيوز</div>
+          <div style="font-size:12px; color:#fde68a;">صدى المواقع الإخبارية</div>
+        </div>
       </div>
       <button class="close-btn" onclick="toggleSidebar(false)">&times;</button>
     </div>
@@ -756,9 +779,12 @@
       <div class="header-row-1">
         <div class="brand-wrap">
           <button class="menu-trigger" onclick="toggleSidebar(true)" title="القائمة والإعدادات">☰</button>
-          <div class="brand-titles">
-            <h1><span>🌲</span><span>الغابة نيوز | Ghaba News</span></h1>
-            <p>الأخبار السورية والعالمية والاقتصاد والرياضة والتكنولوجيا</p>
+                    <div class="brand-titles">
+            <h1>
+              <img src="logo.png" alt="قيثارة نيوز" class="site-logo" />
+              <span>قيثارة نيوز | Qithara News</span>
+            </h1>
+            <p>صدى المواقع الإخبارية • الأخبار السورية والعالمية والاقتصاد والرياضة والتكنولوجيا</p>
           </div>
         </div>
         <div class="header-top-actions">
@@ -843,7 +869,7 @@
   <div class="modal" id="stats-modal">
     <div class="modal-content">
       <div class="modal-header">
-        <span style="font-weight:800;">📊 إحصائيات الزوار وتقييمات موقع الغابة نيوز</span>
+        <span style="font-weight:800;">📊 إحصائيات الزوار وتقييمات موقع قيثارة نيوز</span>
         <button class="close-btn" onclick="closeModal('stats-modal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -871,7 +897,7 @@
 
   <footer>
     <div class="rating-card">
-      <h3 style="color:var(--text); margin-bottom:4px;">⭐ قيّم تجربتك في موقع الغابة نيوز</h3>
+      <h3 style="color:var(--text); margin-bottom:4px;">⭐ قيّم تجربتك في موقع قيثارة نيوز</h3>
       <div class="stars" id="star-rating">
         <span onclick="selectStar(1)">★</span>
         <span onclick="selectStar(2)">★</span>
@@ -889,7 +915,7 @@
 
     <div class="footer-stats-bar">
       <div class="stat-pill" onclick="openStatsModal()">
-        <span>👁️ زيارات الموقع الحقيقية:</span>
+        <span>👁️ زيارات الموقع :</span>
         <span id="site-visits">0</span>
       </div>
       <div class="stat-pill" onclick="openStatsModal()">
@@ -897,7 +923,7 @@
       </div>
     </div>
 
-    <div>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز | Ghaba News</div>
+    <div>جميع الحقوق محفوظة &copy; 2026 - قيثارة نيوز | Qithara News</div>
   </footer>
   <script>
         const FIREBASE_URL = "https://ghaba-news-default-rtdb." + "europe-west1.firebasedatabase.app";
@@ -912,7 +938,7 @@
     function updateDamascusClock() {
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-      const damascus = new Date(utc + (3600000 * 2));
+      const damascus = new Date(utc + (3600000 * 3));
       const h = String(damascus.getHours()).padStart(2, '0');
       const m = String(damascus.getMinutes()).padStart(2, '0');
       const s = String(damascus.getSeconds()).padStart(2, '0');
