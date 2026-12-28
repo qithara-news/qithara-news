@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-29",
+  "leagues": [
+    {
+      "league": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي الممتاز",
+      "matches": [
+        {
+          "home": "Hull",
+          "away": "Leeds",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 10:30 م",
+          "timeDamascus": "10:30 م"
+        },
+        {
+          "home": "Spurs",
+          "away": "Brighton",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 10:30 م",
+          "timeDamascus": "10:30 م"
+        },
+        {
+          "home": "Everton",
+          "away": "Man City",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 11:15 م",
+          "timeDamascus": "11:15 م"
+        }
+      ]
+    }
+  ]
+}
