@@ -1389,7 +1389,7 @@
       }
     }
     
-    function renderPaginationControls(totalItems, limit, expanded) {
+        function renderPaginationControls(totalItems, limit, expanded) {
       let bar = document.getElementById('news-pagination-bar');
       if (!bar) {
         bar = document.createElement('div');
@@ -1406,11 +1406,10 @@
 
       if (!expanded) {
         const remaining = totalItems - limit;
-        bar.innerHTML = 
-          <button onclick="openMoreArchive()" class="btn-primary" style="padding:12px 28px; font-size:15px; font-weight:800; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,0.12); cursor:pointer;">
-            📰 قراءة المزيد من الأخبار (+${remaining} خبر)
-          </button>
-        ;
+        bar.innerHTML =
+          '<button onclick="openMoreArchive()" class="btn-primary" style="padding:12px 28px; font-size:15px; font-weight:800; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,0.12); cursor:pointer;">' +
+            '📰 قراءة المزيد من الأخبار (+' + remaining + ' خبر)' +
+          '</button>';
         return;
       }
 
@@ -1418,7 +1417,7 @@
       let btnsHtml = '';
 
       if (currentPage > 1) {
-        btnsHtml += <button onclick="goToNewsPage(${currentPage - 1})" class="btn-primary" style="padding:7px 14px;">‹ السابق</button>;
+        btnsHtml += '<button onclick="goToNewsPage(' + (currentPage - 1) + ')" class="btn-primary" style="padding:7px 14px;">‹ السابق</button>';
       }
 
       const startPage = Math.max(1, currentPage - 2);
@@ -1428,23 +1427,23 @@
         const activeStyle = p === currentPage
           ? 'background:#d97706; color:#fff; font-weight:800; transform:scale(1.06);'
           : 'opacity:0.85;';
-        btnsHtml += <button onclick="goToNewsPage(${p})" class="btn-primary" style="padding:7px 13px; ${activeStyle}">${p}</button>;
+        btnsHtml += '<button onclick="goToNewsPage(' + p + ')" class="btn-primary" style="padding:7px 13px; ' + activeStyle + '">' + p + '</button>';
       }
 
       if (currentPage < totalPages) {
-        btnsHtml += <button onclick="goToNewsPage(${currentPage + 1})" class="btn-primary" style="padding:7px 14px;">التالي ›</button>;
+        btnsHtml += '<button onclick="goToNewsPage(' + (currentPage + 1) + ')" class="btn-primary" style="padding:7px 14px;">التالي ›</button>';
       }
-      bar.innerHTML = 
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;">
-          ${btnsHtml}
-        </div>
-        <div style="display:flex; align-items:center; gap:12px; font-size:13px; color:var(--muted);">
-          <span>صفحة <b>${currentPage}</b> من <b>${totalPages}</b> (إجمالي ${totalItems} خبر)</span>
-          <button onclick="collapseMoreArchive()" style="background:none; border:1px solid var(--muted); color:inherit; padding:4px 12px; border-radius:20px; cursor:pointer; font-size:12px;">
-            ⬆️ العودة للعرض المختصر
-          </button>
-        </div>
-      ;
+
+      bar.innerHTML =
+        '<div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;">' +
+          btnsHtml +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:12px; font-size:13px; color:var(--muted);">' +
+          '<span>صفحة <b>' + currentPage + '</b> من <b>' + totalPages + '</b> (إجمالي ' + totalItems + ' خبر)</span>' +
+          '<button onclick="collapseMoreArchive()" style="background:none; border:1px solid var(--muted); color:inherit; padding:4px 12px; border-radius:20px; cursor:pointer; font-size:12px;">' +
+            '⬆️ العودة للعرض المختصر' +
+          '</button>' +
+        '</div>';
     }
 
     function openMoreArchive() {
