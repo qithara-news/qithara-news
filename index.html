@@ -1561,6 +1561,38 @@
       await loadArchiveIndex();
     })();
   </script>
+  <script>
+(function() {
+  let modalOpen = false;
+
+  // مراقبة فتح أي نافذة خبر في الصفحة
+  const observer = new MutationObserver(() => {
+    const activeModal = document.querySelector('.modal.active, .modal.open, #articleModal[style*="flex"], #articleModal[style*="block"], [id*="modal"][style*="flex"], [id*="modal"][style*="block"]');
+    if (activeModal && !modalOpen) {
+      modalOpen = true;
+      history.pushState({ articleOpen: true }, "");
+    } else if (!activeModal && modalOpen) {
+      modalOpen = false;
+    }
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['style', 'class']
+  });
+
+  // عند الضغط على زر الرجوع في الهاتف
+  window.addEventListener('popstate', () => {
+    const closeBtn = document.querySelector('.modal.active .close, .modal.open .close, #closeModal, .close-modal, .modal-close, [onclick*="close"]');
+    if (closeBtn) {
+      modalOpen = false;
+      closeBtn.click();
+    }
+  });
+})();
+</script>
 </body>
 </html>
 
