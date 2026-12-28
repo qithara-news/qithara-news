@@ -1353,8 +1353,7 @@
         ? allArticles
         : allArticles.filter(a => {
             if (currentCat.indexOf('تريندات') !== -1) {
-  return ['تريندات منوعات', 'تريندات ومنوعات', 'تريندات', 'منوعات', 'ترند', 'منوعات وغرائب'].indexOf(a.category) !== -1;
-}
+ return ['تريندات منوعات', 'تريندات ومنوعات', 'تريندات', 'منوعات', 'ترند', 'منوعات وغرائب'].indexOf(a.category) !== -1;
 
             }
             return a.category === currentCat;
