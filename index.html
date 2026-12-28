@@ -841,6 +841,7 @@
     <button onclick="filterCategory('رياضة', this)">رياضة</button>
     <button onclick="filterCategory('تكنولوجيا', this)">تكنولوجيا</button>
     <button onclick="filterCategory('تريندات منوعات', this)">تريندات منوعات</button>
+    <button onclick="openMatchesView(this)">⚽ مباريات اليوم</button>
   </nav>
 
   <div class="container">
@@ -1700,6 +1701,80 @@
     }
   });
 })();
+</script>
+  <script>
+async function openMatchesView(btn) {
+  document.querySelectorAll('#nav-bar button').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+
+  const bar = document.getElementById('news-pagination-bar');
+  if (bar) bar.innerHTML = '';
+
+  const grid = document.getElementById('news-grid');
+  grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); font-size:16px;">⏳ جاري تحميل جدول مباريات اليوم...</div>';
+
+  const data = await fetchJsonWithFallback('matches.json');
+  if (!data || !Array.isArray(data.leagues) || !data.leagues.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); font-size:16px;">📅 لا توجد مباريات مجدولة في الدوريات الكبرى اليوم.</div>';
+    return;
+  }
+
+  let htmlOut = '<div style="grid-column:1/-1; display:flex; flex-direction:column; gap:20px;">';
+  htmlOut += '<div style="text-align:center; padding:12px; background:var(--card); border-radius:14px; border:1px solid rgba(128,128,128,0.18);">' +
+    '<h2 style="margin:0 0 4px; font-size:20px;">⚽ جدول مباريات اليوم (' + escapeHtml(data.date || '') + ')</h2>' +
+    '<span style="font-size:12.5px; color:var(--muted);">جميع الأوقات بتوقيت دمشق • يُحدَّث تلقائياً</span>' +
+  '</div>';
+
+  data.leagues.forEach(function(lg) {
+    htmlOut += '<div style="background:var(--card); border-radius:14px; overflow:hidden; border:1px solid rgba(128,128,128,0.18); box-shadow:0 4px 12px rgba(0,0,0,0.05);">' +
+      '<div style="background:linear-gradient(135deg, #065f46, #047857); color:#fff; padding:11px 16px; font-weight:800; font-size:15.5px;">' +
+        escapeHtml(lg.league) +
+      '</div>' +
+      '<div style="display:flex; flex-direction:column;">';
+
+    lg.matches.forEach(function(m, idx) {
+      const borderTop = idx > 0 ? 'border-top:1px solid rgba(128,128,128,0.14);' : '';
+      const isLive = m.state === 'in';
+      const isFinished = m.state === 'post';
+
+      let centerBox = '';
+      if (isLive || isFinished) {
+        const badgeBg = isLive ? '#dc2626' : '#334155';
+        centerBox =
+          '<div style="display:flex; flex-direction:column; align-items:center; min-width:95px;">' +
+            '<div style="font-size:18px; font-weight:900; letter-spacing:1px;">' + escapeHtml(m.homeScore) + ' - ' + escapeHtml(m.awayScore) + '</div>' +
+            '<span style="background:' + badgeBg + '; color:#fff; font-size:11px; padding:2px 8px; border-radius:999px; margin-top:3px;">' + escapeHtml(m.statusText) + '</span>' +
+          '</div>';
+      } else {
+        centerBox =
+          '<div style="display:flex; flex-direction:column; align-items:center; min-width:95px;">' +
+            '<span style="background:rgba(6,95,70,0.12); color:#059669; font-weight:800; font-size:13px; padding:4px 10px; border-radius:999px;">' + escapeHtml(m.statusText || 'اليوم') + '</span>' +
+          '</div>';
+      }
+
+      const hLogo = m.homeLogo ? '<img src="' + escapeHtml(m.homeLogo) + '" alt="" style="width:26px; height:26px; object-fit:contain;" />' : '🛡️';
+      const aLogo = m.awayLogo ? '<img src="' + escapeHtml(m.awayLogo) + '" alt="" style="width:26px; height:26px; object-fit:contain;" />' : '🛡️';
+
+      htmlOut +=
+        '<div style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; gap:10px; ' + borderTop + '">' +
+          '<div style="flex:1; display:flex; align-items:center; justify-content:flex-end; gap:8px; font-weight:700; font-size:14.5px; text-align:left;">' +
+            '<span>' + escapeHtml(m.home) + '</span>' + hLogo +
+          '</div>' +
+          centerBox +
+          '<div style="flex:1; display:flex; align-items:center; justify-content:flex-start; gap:8px; font-weight:700; font-size:14.5px; text-align:right;">' +
+            aLogo + '<span>' + escapeHtml(m.away) + '</span>' +
+          '</div>' +
+        '</div>';
+    });
+
+    htmlOut += '</div></div>';
+  });
+
+  htmlOut += '</div>';
+  grid.innerHTML = htmlOut;
+}
 </script>
 </body>
 </html>
