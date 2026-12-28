@@ -4,22 +4,20 @@ import os
 from datetime import datetime, timezone
 
 SITE_URL = "https://" + "qithara-news.github.io/qithara-news/"
-ALLOWED_CATEGORIES = []  # اتركها فارغة لنشر كل الأقسام، أو ضع ["أخبار سوريا", "سياسة"] للفلترة
+LOGO_URL = SITE_URL + "Logo.png"  # تأكد أن اسم ملف الشعار في مستودعك هو logo.png أو عدّله
+ALLOWED_CATEGORIES = []
 MAX_ITEMS = 15
 
 def clean_summary(text):
   text = " ".join((text or "").split()).strip()
   if not text:
     return ""
-  # البحث عن نهاية أول جملة مكتملة بنقطة (بعد 70 حرفاً على الأقل لضمان جملة مفيدة)
   dot_index = text.find(".", 70)
   if dot_index != -1 and dot_index <= 320:
     return text[: dot_index + 1]
-  # إذا لم توجد نقطة ضمن هذا الحد، نبحث عن آخر نقطة متوفرة في النص
   last_dot = text.rfind(".")
   if last_dot != -1:
     return text[: last_dot + 1]
-  # إذا كان النص الأصلي قصيراً أصلاً، نعرضه كاملاً دون قص
   return text
 
 def build_rss():
@@ -45,6 +43,15 @@ def build_rss():
     source = html.escape((art.get("source") or "قيثارة نيوز").strip())
     art_id = html.escape(str(art.get("id") or art.get("url") or title))
 
+    # جلب صورة الخبر إن وُجدت، وإلا استخدام شعار الموقع
+    raw_img = (
+        art.get("image") or art.get("img") or art.get("image_url") or ""
+    ).strip()
+    if raw_img and raw_img.startswith("http"):
+      img_url = html.escape(raw_img)
+    else:
+      img_url = html.escape(LOGO_URL)
+
     parts = []
     if short_summary:
       parts.append(short_summary)
@@ -61,6 +68,7 @@ def build_rss():
       <link>{SITE_URL}</link>
       <guid isPermaLink="false">{art_id}</guid>
       <description>{description}</description>
+      <enclosure url="{img_url}" type="image/jpeg" />
     </item>"""
     items_xml.append(item)
     count += 1
