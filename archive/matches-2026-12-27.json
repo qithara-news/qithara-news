@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-27",
+  "leagues": [
+    {
+      "league": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي الممتاز",
+      "matches": [
+        {
+          "home": "Coventry",
+          "away": "تشيلسي",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "homeScore": "1",
+          "awayScore": "3",
+          "state": "post",
+          "statusText": "انتهت",
+          "timeDamascus": "05:00 م"
+        },
+        {
+          "home": "Man Utd",
+          "away": "Nottm Forest",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+          "homeScore": "2",
+          "awayScore": "0",
+          "state": "post",
+          "statusText": "انتهت",
+          "timeDamascus": "07:30 م"
+        },
+        {
+          "home": "C Palace",
+          "away": "أرسنال",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "homeScore": "1",
+          "awayScore": "1",
+          "state": "post",
+          "statusText": "انتهت",
+          "timeDamascus": "10:00 م"
+        }
+      ]
+    },
+    {
+      "league": "🌏 دوري أبطال آسيا",
+      "matches": [
+        {
+          "home": "النصر",
+          "away": "Al Wasl",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8365.png",
+          "homeScore": "1",
+          "awayScore": "2",
+          "state": "post",
+          "statusText": "انتهت",
+          "timeDamascus": "07:00 م"
+        }
+      ]
+    }
+  ]
+}
