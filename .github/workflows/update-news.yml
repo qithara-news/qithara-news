@@ -39,7 +39,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
-          git add news.json rates.json archive/ feed.xml
+          git add news.json rates.json matches.json feed.xml archive
 
           if git diff --cached --quiet; then
             echo "No changes"
