@@ -3,7 +3,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-SITE_URL = "https://github.io"
+SITE_URL = "https://qithara-news.github.io/qithara-news/"
 ALLOWED_CATEGORIES = []  # اتركها فارغة لنشر كل الأقسام، أو ضع ["أخبار سوريا", "سياسة"] للفلترة
 MAX_ITEMS = 15
 
