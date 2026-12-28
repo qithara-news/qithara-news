@@ -1388,20 +1388,7 @@
         renderPaginationControls(fullList.length, PAGE_SIZE, true);
       }
     }
-    if (!activeExpanded) {
-        const sliced = fullList.slice(0, initialLimit);
-        renderNewsGrid(sliced);
-        renderPaginationControls(fullList.length, initialLimit, false);
-      } else {
-        const totalPages = Math.max(1, Math.ceil(fullList.length / PAGE_SIZE));
-        if (currentPage > totalPages) currentPage = totalPages;
-        const start = (currentPage - 1) * PAGE_SIZE;
-        const pageItems = fullList.slice(start, start + PAGE_SIZE);
-        renderNewsGrid(pageItems);
-        renderPaginationControls(fullList.length, PAGE_SIZE, true);
-      }
-    }
-
+    
     function renderPaginationControls(totalItems, limit, expanded) {
       let bar = document.getElementById('news-pagination-bar');
       if (!bar) {
