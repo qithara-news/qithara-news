@@ -127,10 +127,9 @@ TEAM_AR = {
 def ar_team(name):
     return TEAM_AR.get(name, name)
 
-def update_matches():
-    damascus_now = datetime.now(timezone(timedelta(hours=3)))
-    date_str = damascus_now.strftime("%Y%m%d")
-    matches_by_league = []
+def fetch_day_matches(target_dt):
+    date_str = target_dt.strftime("%Y%m%d")
+    leagues_out = []
 
     for _, code, ar_name in LEAGUES_CONFIG:
         try:
@@ -154,8 +153,8 @@ def update_matches():
                 a_name = ar_team(away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName", ""))
                 h_logo = home.get("team", {}).get("logo", "")
                 a_logo = away.get("team", {}).get("logo", "")
-                h_score = home.get("score", "0")
-                a_score = away.get("score", "0")
+                h_score = str(home.get("score", "0"))
+                a_score = str(away.get("score", "0"))
 
                 status_obj = ev.get("status", {}).get("type", {})
                 state = status_obj.get("state", "pre")
@@ -176,7 +175,7 @@ def update_matches():
                 elif state == "post":
                     status_ar = "انتهت"
                 else:
-                    status_ar = time_damascus or "اليوم"
+                    status_ar = f"⏰ {time_damascus}" if time_damascus else "مجدولة"
 
                 league_games.append({
                     "home": h_name,
@@ -191,13 +190,25 @@ def update_matches():
                 })
 
             if league_games:
-                matches_by_league.append({
+                leagues_out.append({
                     "league": ar_name,
                     "matches": league_games
                 })
         except Exception as e:
             print(f"Matches error ({code}):", e)
 
+    return leagues_out
+
+def update_matches():
+    damascus_now = datetime.now(timezone(timedelta(hours=3)))
+    yesterday_dt = damascus_now - timedelta(days=1)
+    tomorrow_dt = damascus_now + timedelta(days=1)
+
+    yesterday_leagues = fetch_day_matches(yesterday_dt)
+    today_leagues = fetch_day_matches(damascus_now)
+    tomorrow_leagues = fetch_day_matches(tomorrow_dt)
+
+    # جلب مباريات الدوري السوري الممتاز لليوم إن وجدت
     try:
         r_sy = requests.get("https://kooora.com", headers=HDR, timeout=7)
         if r_sy.ok:
@@ -211,24 +222,35 @@ def update_matches():
                         if pat and (sy_clubs[i], sy_clubs[j]) not in found_pairs:
                             found_pairs.append((sy_clubs[i], sy_clubs[j]))
             if found_pairs:
-                matches_by_league.insert(0, {
+                today_leagues.insert(0, {
                     "league": "🇸🇾 الدوري السوري الممتاز",
                     "matches": [{
                         "home": h, "away": a, "homeLogo": "", "awayLogo": "",
                         "homeScore": "-", "awayScore": "-", "state": "pre",
-                        "statusText": "اليوم", "timeDamascus": ""
+                        "statusText": "⏰ اليوم", "timeDamascus": ""
                     } for h, a in found_pairs[:8]]
                 })
     except Exception:
         pass
 
     payload = {
-        "date": damascus_now.strftime("%Y-%m-%d"),
         "updated": datetime.now(timezone.utc).isoformat(),
-        "leagues": matches_by_league
+        "yesterday": {"date": yesterday_dt.strftime("%Y-%m-%d"), "leagues": yesterday_leagues},
+        "today": {"date": damascus_now.strftime("%Y-%m-%d"), "leagues": today_leagues},
+        "tomorrow": {"date": tomorrow_dt.strftime("%Y-%m-%d"), "leagues": tomorrow_leagues}
     }
+
     json.dump(payload, open("matches.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(f"Updated matches.json with {len(matches_by_league)} active leagues")
+
+    # حفظ أرشيف يومي دائم للنتائج والمباريات
+    os.makedirs("archive", exist_ok=True)
+    today_str = damascus_now.strftime("%Y-%m-%d")
+    yest_str = yesterday_dt.strftime("%Y-%m-%d")
+    json.dump(payload["today"], open(f"archive/matches-{today_str}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if yesterday_leagues:
+        json.dump(payload["yesterday"], open(f"archive/matches-{yest_str}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    print("Updated matches.json and daily match archive")
 
 def fmt_pair(val_str):
     try:
