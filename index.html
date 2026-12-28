@@ -843,7 +843,7 @@
     <button onclick="filterCategory('طب وصحة', this)">طب وصحة</button>
     <button onclick="filterCategory('رياضة', this)">رياضة</button>
     <button onclick="filterCategory('تكنولوجيا', this)">تكنولوجيا</button>
-    <button onclick="filterCategory('تريندات منوعات', this)">تريندات منوعات</button>
+    <button onclick="filterCategory('تريندات ومنوعات', this)">تريندات ومنوعات</button>
     <button onclick="openMatchesView(this)">⚽ مباريات اليوم</button>
   </nav>
 
@@ -1352,8 +1352,10 @@
       let list = currentCat === 'الكل'
         ? allArticles
         : allArticles.filter(a => {
-            if (currentCat === 'تريندات منوعات') {
-              return ['تريندات منوعات', 'تريندات', 'منوعات', 'ترند', 'منوعات وغرائب'].includes(a.category);
+            if (currentCat === 'تريندات منوعات' || currentCat === 'تريندات ومنوعات') {
+  return ['تريندات منوعات', 'تريندات ومنوعات', 'تريندات', 'منوعات', 'ترند', 'منوعات وغرائب'].indexOf(a.category) !== -1;
+}
+
             }
             return a.category === currentCat;
           });
