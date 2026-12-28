@@ -134,7 +134,7 @@ def update_matches():
 
     for _, code, ar_name in LEAGUES_CONFIG:
         try:
-            url = f"https://espn.com{code}/scoreboard?dates={date_str}"
+            url = "https://site.api." + "espn" + f".com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={date_str}"
             r = requests.get(url, headers=HDR, timeout=7)
             if not r.ok:
                 continue
@@ -174,3 +174,327 @@ def update_matches():
                 if state == "in":
                     status_ar = f"🔴 مباشر ({short_detail})"
                 elif state == "post":
+                    status_ar = "انتهت"
+                else:
+                    status_ar = time_damascus or "اليوم"
+
+                league_games.append({
+                    "home": h_name,
+                    "away": a_name,
+                    "homeLogo": h_logo,
+                    "awayLogo": a_logo,
+                    "homeScore": h_score,
+                    "awayScore": a_score,
+                    "state": state,
+                    "statusText": status_ar,
+                    "timeDamascus": time_damascus
+                })
+
+            if league_games:
+                matches_by_league.append({
+                    "league": ar_name,
+                    "matches": league_games
+                })
+        except Exception as e:
+            print(f"Matches error ({code}):", e)
+
+    try:
+        r_sy = requests.get("https://kooora.com", headers=HDR, timeout=7)
+        if r_sy.ok:
+            txt = BeautifulSoup(r_sy.text, "html.parser").get_text(" ", strip=True)
+            sy_clubs = ["الكرامة", "الاتحاد", "تشرين", "حطين", "الوحدة", "الجيش", "الفتوة", "جبلة", "الطليعة", "الوثبة", "أهلي حلب", "الساحل", "الشعلة"]
+            found_pairs = []
+            for i in range(len(sy_clubs)):
+                for j in range(len(sy_clubs)):
+                    if i != j:
+                        pat = re.search(rf"{sy_clubs[i]}\s*[-–vs×]\s*{sy_clubs[j]}", txt)
+                        if pat and (sy_clubs[i], sy_clubs[j]) not in found_pairs:
+                            found_pairs.append((sy_clubs[i], sy_clubs[j]))
+            if found_pairs:
+                matches_by_league.insert(0, {
+                    "league": "🇸🇾 الدوري السوري الممتاز",
+                    "matches": [{
+                        "home": h, "away": a, "homeLogo": "", "awayLogo": "",
+                        "homeScore": "-", "awayScore": "-", "state": "pre",
+                        "statusText": "اليوم", "timeDamascus": ""
+                    } for h, a in found_pairs[:8]]
+                })
+    except Exception:
+        pass
+
+    payload = {
+        "date": damascus_now.strftime("%Y-%m-%d"),
+        "updated": datetime.now(timezone.utc).isoformat(),
+        "leagues": matches_by_league
+    }
+    json.dump(payload, open("matches.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"Updated matches.json with {len(matches_by_league)} active leagues")
+
+def fmt_pair(val_str):
+    try:
+        val = float(val_str.replace(",", ""))
+        if val >= 1000:
+            new_val = val / 100.0
+            old_val = int(round(val))
+        else:
+            new_val = val
+            old_val = int(round(val * 100))
+        return f"{new_val:,.2f} جديدة | {old_val:,} قديمة"
+    except Exception:
+        return f"{val_str} ل.س"
+
+def update_rates():
+    rates = {"usd": "غير متاح", "eur": "غير متاح", "gold": "غير متاح"}
+    if os.path.exists("rates.json"):
+        try:
+            rates.update(json.load(open("rates.json", encoding="utf-8")))
+        except Exception:
+            pass
+
+    usd_found = False
+    eur_found = False
+    gold_found = False
+
+    try:
+        r = requests.get("https://syfatora.com", headers=HDR, timeout=10)
+        if r.ok:
+            txt = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+            m_usd = re.search(r"(\d[\d,.]*)\s*ل\.س\s*لكل\s*دولار\s*أمريكي", txt)
+            if not m_usd:
+                m_usd = re.search(r"الدولار\s*الأمريكي\s*=\s*(\d[\d,.]*)\s*ل\.س\s*\(جديدة\)", txt)
+            if m_usd:
+                rates["usd"] = fmt_pair(m_usd.group(1))
+                usd_found = True
+
+            m_eur = re.search(r"اليورو\s*(\d[\d,.]*)\s*ل\.س", txt)
+            if m_eur:
+                rates["eur"] = fmt_pair(m_eur.group(1))
+                eur_found = True
+    except Exception as e:
+        print("syfatora currency error:", e)
+
+    if not usd_found:
+        try:
+            r2 = requests.get("https://syfatora.com", headers=HDR, timeout=10)
+            if r2.ok:
+                txt2 = BeautifulSoup(r2.text, "html.parser").get_text(" ", strip=True)
+                m_u2 = re.search(r"1\s*الدولار\s*الأمريكي\s*=\s*(\d[\d,.]*)\s*ل\.س\s*\(جديدة\)", txt2)
+                if m_u2:
+                    rates["usd"] = fmt_pair(m_u2.group(1))
+                    usd_found = True
+        except Exception:
+            pass
+
+    try:
+        rg = requests.get("https://syfatora.com", headers=HDR, timeout=10)
+        if rg.ok:
+            gtxt = BeautifulSoup(rg.text, "html.parser").get_text(" ", strip=True)
+            mg = re.search(r"عيار\s*21[^\d]*(\d[\d,.]+)\s*ل\.س", gtxt)
+            if mg:
+                rates["gold"] = f"{mg.group(1)} ل.س"
+                gold_found = True
+    except Exception as e:
+        print("syfatora gold error:", e)
+
+    if not (usd_found and eur_found):
+        try:
+            sp = requests.get("https://sp-today.com", headers=HDR, timeout=10)
+            if sp.ok:
+                sptxt = BeautifulSoup(sp.text, "html.parser").get_text(" ", strip=True)
+                if not usd_found:
+                    mu = re.search(r"الدولار\s*الأمريكي[^\d]*(\d[\d,.]+)[^\d]+(\d[\d,.]+)", sptxt)
+                    if mu:
+                        rates["usd"] = fmt_pair(mu.group(2))
+                        usd_found = True
+                if not eur_found:
+                    me = re.search(r"اليورو[^\d]*(\d[\d,.]+)[^\d]+(\d[\d,.]+)", sptxt)
+                    if me:
+                        rates["eur"] = fmt_pair(me.group(2))
+                        eur_found = True
+        except Exception:
+            pass
+
+    if not gold_found:
+        try:
+            spg = requests.get("https://sp-today.com", headers=HDR, timeout=10)
+            if spg.ok:
+                gtxt = BeautifulSoup(spg.text, "html.parser").get_text(" ", strip=True)
+                mg = re.search(r"عيار\s*21[^\d]*(\d{1,3}(?:,\d{3})+)", gtxt)
+                if mg:
+                    rates["gold"] = f"{mg.group(1)} ل.س"
+                    gold_found = True
+        except Exception:
+            pass
+
+    if not gold_found:
+        try:
+            pma = requests.get("https://pma.gov.sy", headers=HDR, timeout=10)
+            if pma.ok:
+                ptxt = BeautifulSoup(pma.text, "html.parser").get_text(" ", strip=True)
+                mg = re.search(r"21[^\d]*(\d{1,3}(?:,\d{3})+)", ptxt)
+                if mg:
+                    rates["gold"] = f"{mg.group(1)} ل.س"
+        except Exception:
+            pass
+
+    rates["updated"] = datetime.now(timezone.utc).isoformat()
+    json.dump(rates, open("rates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("Updated rates:", rates)
+
+def translate_ar(text):
+    if not text or not re.search(r"[A-Za-z]{4,}", text):
+        return text
+    try:
+        api = "https://translate." + "googleapis" + ".com/translate_a/single"
+        chunks = [text[i:i+1500] for i in range(0, min(len(text), 4500), 1500)]
+        out_parts = []
+        for ch in chunks:
+            res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": ch}, timeout=6).json()
+            out_parts.append("".join(part[0] for part in res[0] if part[0]))
+        return "".join(out_parts)
+    except Exception:
+        return text
+
+def get_img(entry):
+    if entry.get("media_content"):
+        u = entry.media_content[0].get("url", "")
+        if u.startswith("http"):
+            return u
+    if entry.get("media_thumbnail"):
+        u = entry.media_thumbnail[0].get("url", "")
+        if u.startswith("http"):
+            return u
+    for lk in entry.get("links", []):
+        if str(lk.get("type", "")).startswith("image/") and str(lk.get("href", "")).startswith("http"):
+            return lk["href"]
+    soup = BeautifulSoup(entry.get("summary", "") + entry.get("description", ""), "html.parser")
+    im = soup.find("img")
+    if im and im.get("src", "").startswith("http"):
+        return im["src"]
+    return ""
+
+def fetch_article_page(url, fallback_text):
+    if len(fallback_text) >= 600 or not url:
+        return fallback_text
+    try:
+        r = requests.get(url, headers=HDR, timeout=5)
+        if not r.ok:
+            return fallback_text
+        soup = BeautifulSoup(r.text, "html.parser")
+        for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form", "iframe"]):
+            tag.decompose()
+        container = soup.find("article") or soup.find("main") or soup.body
+        if not container:
+            return fallback_text
+        paras = []
+        for p in container.find_all("p"):
+            txt = p.get_text(" ", strip=True)
+            if len(txt) > 45 and not re.search(r"(اشترك|تابعنا|حقوق النشر|جميع الحقوق|اقرأ أيضاً|مواضيع ذات صلة|cookies|privacy policy|subscribe)", txt, re.I):
+                paras.append(txt)
+        sep = chr(10) + chr(10)
+        scraped = sep.join(paras[:15]).strip()
+        if len(scraped) > len(fallback_text):
+            return scraped[:4000]
+    except Exception:
+        pass
+    return fallback_text
+
+def extract_full_text(row):
+    parts = []
+    sep = chr(10)
+    if row.get("content"):
+        for c in row.get("content", []):
+            val = c.get("value", "")
+            if val:
+                parts.append(BeautifulSoup(val, "html.parser").get_text(sep, strip=True))
+    raw_sum = row.get("summary", row.get("description", ""))
+    if raw_sum:
+        parts.append(BeautifulSoup(raw_sum, "html.parser").get_text(sep, strip=True))
+    best = max(parts, key=len) if parts else ""
+    clean = re.sub(r"\n{3,}", sep + sep, best).strip()
+    return clean
+
+def smart_classify(title, summary, default_cat):
+    combined = f"{title} {summary}"
+    if SPORT_KEYWORDS_RE.search(combined):
+        return "رياضة"
+    if default_cat in ("أخبار سوريا", "سياسة"):
+        return "أخبار سوريا" if SYRIA_RE.search(combined) else "سياسة"
+    return default_cat
+
+def grab_feed(item):
+    src, url, cat = item
+    out = []
+    try:
+        sep = "&" if "?" in url else "?"
+        fresh_url = f"{url}{sep}_t={int(time.time())}"
+        resp = requests.get(fresh_url, headers=HDR, timeout=7)
+        parsed = feedparser.parse(resp.content)
+        if not parsed.entries:
+            parsed = feedparser.parse(url)
+        entries = list(parsed.entries)
+        entries.sort(key=lambda r: calendar.timegm(r.get("published_parsed") or r.get("updated_parsed") or time.gmtime(0)), reverse=True)
+        limit = 6 if cat == "رياضة" else (5 if cat == "طب وصحة" else 4)
+        other_sports_kept = 0
+        for row in entries[:limit + 4]:
+            if len(out) >= limit:
+                break
+            t = row.get("title", "").strip()
+            u = row.get("link", "").strip()
+            if not t or not u:
+                continue
+            rss_text = extract_full_text(row)
+            short_summary = rss_text.replace(chr(10), " ")[:220]
+            st = row.get("published_parsed") or row.get("updated_parsed")
+            ep = int(calendar.timegm(st)) if st else int(time.time())
+            rc = smart_classify(t, short_summary, cat)
+
+            if rc == "رياضة":
+                if not PRIORITY_SPORT_RE.search(t + " " + short_summary):
+                    if other_sports_kept >= 1:
+                        continue
+                    other_sports_kept += 1
+
+            out.append({
+                "id": hashlib.md5(u.encode()).hexdigest()[:12],
+                "title": t,
+                "summary": short_summary,
+                "content": rss_text,
+                "url": u,
+                "image": get_img(row),
+                "source": src,
+                "category": rc,
+                "ts": ep
+            })
+    except Exception as e:
+        print(f"Error in {src}: {e}")
+    return out
+
+if __name__ == "__main__":
+    update_rates()
+    update_matches()
+    batches = list(concurrent.futures.ThreadPoolExecutor(max_workers=40).map(grab_feed, FEEDS))
+    all_arts = [art for b in batches for art in b]
+    all_arts.sort(key=lambda x: x["ts"], reverse=True)
+    seen = set()
+    unique = [x for x in all_arts if not (x["id"] in seen or seen.add(x["id"]))][:250]
+    print(f"Fetched {len(unique)} unique articles")
+
+    if len(unique) > 0:
+        def enrich_and_tr(x):
+            x["content"] = fetch_article_page(x["url"], x["content"])
+            x["title"] = translate_ar(x["title"])
+            x["summary"] = translate_ar(x["summary"])
+            x["content"] = translate_ar(x["content"])
+            x["category"] = smart_classify(x["title"], x["summary"], x["category"])
+            return x
+
+        unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=35).map(enrich_and_tr, unique))
+        os.makedirs("archive", exist_ok=True)
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(unique, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        days = sorted([f[:-5] for f in os.listdir("archive") if f.endswith(".json") and f != "index.json"], reverse=True)
+        json.dump(days, open("archive/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    else:
+        print("Warning: 0 articles fetched, keeping existing news.json")
