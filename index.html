@@ -1468,7 +1468,7 @@
       document.getElementById('news-grid').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function renderNewsGrid(list) {
+        function renderNewsGrid(list) {
       const grid = document.getElementById('news-grid');
       if (!list.length) {
         grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">لا توجد أخبار مطابقة حالياً...</div>';
@@ -1476,31 +1476,29 @@
       }
       grid.innerHTML = list.map(item => {
         const isLiked = localStorage.getItem('liked_' + item.id) ? 'liked' : '';
-        return [
-          '<div class="card">',
-            '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" onerror="this.src=\'https://placeholder.com\'" />',
-            '<div class="card-body">',
-              '<div class="card-top-meta">',
-                '<span class="badge">' + escapeHtml(item.category) + '</span>',
-                '<div class="stats-inline">',
-                  '<span>👁 <b id="views_' + item.id + '">' + item.views + '</b></span>',
-                  '<button class="card-like-btn ' + isLiked + '" onclick="toggleArticleLike(\'' + item.id + '\', this)">',
-                    '❤️ <span id="likes_' + item.id + '">' + item.likes + '</span>',
-                  '</button>',
-                '</div>',
-              '</div>',
-              '<h3>' + escapeHtml(item.title) + '</h3>',
-              '<p>' + escapeHtml(item.summary) + '</p>',
-              '<div class="card-footer">',
-                '<button class="read-btn" onclick="openArticleModal(\'' + item.id + '\')">اقرأ الخبر كاملاً</button>',
-                '<div class="meta-col">',
-                  '<div>' + escapeHtml(item.source) + '</div>',
-                  '<span class="time-ago" data-ts="' + item.ts + '">' + formatTime(item.ts) + '</span>',
-                '</div>',
-              '</div>',
-            '</div>',
-          '</div>'
-        ].join('');
+        return '<div class="card">' +
+          '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" onerror="this.src=\'Logo.png\'" />' +
+          '<div class="card-body">' +
+            '<div class="card-top-meta">' +
+              '<span class="badge">' + escapeHtml(item.category) + '</span>' +
+              '<div class="stats-inline">' +
+                '<span>👁 <b id="views_' + item.id + '">' + item.views + '</b></span>' +
+                '<button class="card-like-btn ' + isLiked + '" onclick="toggleArticleLike(\'' + item.id + '\', this)">' +
+                  '❤️ <span id="likes_' + item.id + '">' + item.likes + '</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<h3>' + escapeHtml(item.title) + '</h3>' +
+            '<p>' + escapeHtml(item.summary) + '</p>' +
+            '<div class="card-footer">' +
+              '<button class="read-btn" onclick="openArticleModal(\'' + item.id + '\')">اقرأ الخبر كاملاً</button>' +
+              '<div class="meta-col">' +
+                '<div>' + escapeHtml(item.source) + '</div>' +
+                '<span class="time-ago" data-ts="' + item.ts + '">' + formatTime(item.ts) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
       }).join('');
     }
 
