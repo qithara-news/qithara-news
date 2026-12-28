@@ -1,0 +1,60 @@
+import html
+import json
+import os
+from datetime import datetime, timezone
+
+SITE_URL = "https://github.io"
+ALLOWED_CATEGORIES = []  # اتركها فارغة لنشر كل الأقسام، أو ضع ["أخبار سوريا", "سياسة"] للفلترة
+MAX_ITEMS = 15
+
+def build_rss():
+  if not os.path.exists("news.json"):
+    return
+
+  with open("news.json", "r", encoding="utf-8") as f:
+    articles = json.load(f)
+
+  items_xml = []
+  count = 0
+
+  for art in articles:
+    if count >= MAX_ITEMS:
+      break
+
+    category = (art.get("category") or "").strip()
+    if ALLOWED_CATEGORIES and category not in ALLOWED_CATEGORIES:
+      continue
+
+    title = html.escape((art.get("title") or "").strip())
+    summary = html.escape((art.get("summary") or "").strip())
+    source = html.escape((art.get("source") or "قيثارة نيوز").strip())
+    art_id = html.escape(str(art.get("id") or art.get("url") or title))
+
+    description = f"{summary}\n\n📌 المصدر: {source}"
+
+    item = f"""    <item>
+      <title>{title}</title>
+      <link>{SITE_URL}</link>
+      <guid isPermaLink="false">{art_id}</guid>
+      <description>{description}</description>
+    </item>"""
+    items_xml.append(item)
+    count += 1
+
+  now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+  rss_content = f"""<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>قيثارة نيوز - Qithara News</title>
+    <link>{SITE_URL}</link>
+    <description>أحدث الأخبار المختارة من موقع قيثارة نيوز</description>
+    <lastBuildDate>{now_rfc}</lastBuildDate>
+{chr(10).join(items_xml)}
+  </channel>
+</rss>"""
+
+  with open("feed.xml", "w", encoding="utf-8") as f:
+    f.write(rss_content)
+
+if __name__ == "__main__":
+  build_rss()
