@@ -1340,7 +1340,11 @@
       }
     }
 
-    function renderCurrentView() {
+    let isExpandedArchive = false;
+    let currentPage = 1;
+    const PAGE_SIZE = 12;
+
+    function getFilteredArticles() {
       let list = currentCat === 'الكل'
         ? allArticles
         : allArticles.filter(a => {
@@ -1354,9 +1358,128 @@
 
       const q = document.getElementById('search-box').value.trim();
       if (q) {
-        list = list.filter(a => a.title.includes(q) || a.summary.includes(q) || a.fullText.includes(q));
+        list = list.filter(a =>
+          (a.title && a.title.includes(q)) ||
+          (a.summary && a.summary.includes(q)) ||
+          (a.fullText && a.fullText.includes(q))
+        );
       }
-      renderNewsGrid(list);
+      return list;
+    }
+
+    function renderCurrentView() {
+      const fullList = getFilteredArticles();
+      const q = document.getElementById('search-box').value.trim();
+      const initialLimit = currentCat === 'الكل' ? 12 : 9;
+
+      // في حال البحث الفوري نفتح العرض الكامل المرقّم تلقائياً
+      const activeExpanded = isExpandedArchive || q.length > 0;
+
+      if (!activeExpanded) {
+        const sliced = fullList.slice(0, initialLimit);
+        renderNewsGrid(sliced);
+        renderPaginationControls(fullList.length, initialLimit, false);
+      } else {
+        const totalPages = Math.max(1, Math.ceil(fullList.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = fullList.slice(start, start + PAGE_SIZE);
+        renderNewsGrid(pageItems);
+        renderPaginationControls(fullList.length, PAGE_SIZE, true);
+      }
+    }
+    if (!activeExpanded) {
+        const sliced = fullList.slice(0, initialLimit);
+        renderNewsGrid(sliced);
+        renderPaginationControls(fullList.length, initialLimit, false);
+      } else {
+        const totalPages = Math.max(1, Math.ceil(fullList.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = fullList.slice(start, start + PAGE_SIZE);
+        renderNewsGrid(pageItems);
+        renderPaginationControls(fullList.length, PAGE_SIZE, true);
+      }
+    }
+
+    function renderPaginationControls(totalItems, limit, expanded) {
+      let bar = document.getElementById('news-pagination-bar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'news-pagination-bar';
+        bar.style.cssText = 'grid-column:1/-1; display:flex; flex-direction:column; align-items:center; gap:14px; margin:26px auto 10px; width:100%; text-align:center;';
+        const grid = document.getElementById('news-grid');
+        grid.parentNode.insertBefore(bar, grid.nextSibling);
+      }
+
+      if (totalItems <= limit && !expanded) {
+        bar.innerHTML = '';
+        return;
+      }
+
+      if (!expanded) {
+        const remaining = totalItems - limit;
+        bar.innerHTML = 
+          <button onclick="openMoreArchive()" class="btn-primary" style="padding:12px 28px; font-size:15px; font-weight:800; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,0.12); cursor:pointer;">
+            📰 قراءة المزيد من الأخبار (+${remaining} خبر)
+          </button>
+        ;
+        return;
+      }
+
+      const totalPages = Math.ceil(totalItems / PAGE_SIZE);
+      let btnsHtml = '';
+
+      if (currentPage > 1) {
+        btnsHtml += <button onclick="goToNewsPage(${currentPage - 1})" class="btn-primary" style="padding:7px 14px;">‹ السابق</button>;
+      }
+
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, currentPage + 2);
+
+      for (let p = startPage; p <= endPage; p++) {
+        const activeStyle = p === currentPage
+          ? 'background:#d97706; color:#fff; font-weight:800; transform:scale(1.06);'
+          : 'opacity:0.85;';
+        btnsHtml += <button onclick="goToNewsPage(${p})" class="btn-primary" style="padding:7px 13px; ${activeStyle}">${p}</button>;
+      }
+
+      if (currentPage < totalPages) {
+        btnsHtml += <button onclick="goToNewsPage(${currentPage + 1})" class="btn-primary" style="padding:7px 14px;">التالي ›</button>;
+      }
+      bar.innerHTML = 
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;">
+          ${btnsHtml}
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; font-size:13px; color:var(--muted);">
+          <span>صفحة <b>${currentPage}</b> من <b>${totalPages}</b> (إجمالي ${totalItems} خبر)</span>
+          <button onclick="collapseMoreArchive()" style="background:none; border:1px solid var(--muted); color:inherit; padding:4px 12px; border-radius:20px; cursor:pointer; font-size:12px;">
+            ⬆️ العودة للعرض المختصر
+          </button>
+        </div>
+      ;
+    }
+
+    function openMoreArchive() {
+      isExpandedArchive = true;
+      currentPage = 1;
+      renderCurrentView();
+      const searchEl = document.getElementById('search-box');
+      if (searchEl) searchEl.focus();
+    }
+
+    function collapseMoreArchive() {
+      isExpandedArchive = false;
+      currentPage = 1;
+      document.getElementById('search-box').value = '';
+      renderCurrentView();
+      document.getElementById('news-grid').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goToNewsPage(page) {
+      currentPage = page;
+      renderCurrentView();
+      document.getElementById('news-grid').scrollIntoView({ behavior: 'smooth' });
     }
 
     function renderNewsGrid(list) {
@@ -1374,7 +1497,7 @@
               '<div class="card-top-meta">',
                 '<span class="badge">' + escapeHtml(item.category) + '</span>',
                 '<div class="stats-inline">',
-                  '<span>👁️ <b id="views_' + item.id + '">' + item.views + '</b></span>',
+                  '<span>👁 <b id="views_' + item.id + '">' + item.views + '</b></span>',
                   '<button class="card-like-btn ' + isLiked + '" onclick="toggleArticleLike(\'' + item.id + '\', this)">',
                     '❤️ <span id="likes_' + item.id + '">' + item.likes + '</span>',
                   '</button>',
@@ -1397,15 +1520,18 @@
 
     function filterCategory(cat, btn) {
       currentCat = cat;
+      isExpandedArchive = false;
+      currentPage = 1;
       document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderCurrentView();
     }
 
     function searchNews() {
+      currentPage = 1;
       renderCurrentView();
     }
-
+    
     function renderTicker() {
       const track = document.getElementById('ticker-track');
       track.replaceChildren();
