@@ -869,11 +869,15 @@
 }
 .brand-wrap {
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-start !important;
   gap: 10px !important;
 }
 .menu-trigger {
-  margin: 0 !important;
+  margin-top: 4px !important;
+  flex-shrink: 0 !important;
+}
+.site-logo {
+  margin-top: 4px !important;
   flex-shrink: 0 !important;
 }
 .brand-titles {
@@ -886,10 +890,6 @@
   align-items: center !important;
   gap: 10px !important;
   margin: 0 !important;
-}
-.site-logo {
-  margin: 0 !important;
-  align-self: center !important;
 }
 #refresh-btn {
   display: none !important;
@@ -956,9 +956,8 @@
   color: #260a1a !important;
 }
 
-/* === 3: تنسيقات وضع الموبايل الدقيقة === */
+/* === تنسيقات وضع الموبايل النهائية والمضبوطة === */
 @media (max-width: 768px) {
-  /* تصغير المربع الأحمر (عاجل الآن) قليلاً في وضع الموبايل فقط */
   .ticker-label {
     padding: 6px 10px !important;
     font-size: 11px !important;
@@ -970,21 +969,24 @@
     font-size: 12px !important;
   }
 
+  /* 1. محاذاة أيقونة القائمة مع الشعار على نفس مستوى الارتفاع تماماً */
   .brand-wrap {
     width: 100% !important;
     display: flex !important;
-    align-items: center !important;
+    align-items: flex-start !important;
     gap: 8px !important;
   }
   .menu-trigger {
     width: 36px !important;
     height: 36px !important;
     font-size: 18px !important;
-    margin: 0 !important;
+    margin-top: 2px !important;
+    flex-shrink: 0 !important;
   }
   .site-logo {
     width: 36px !important;
     height: 36px !important;
+    margin-top: 2px !important;
     flex-shrink: 0 !important;
   }
   .brand-titles {
@@ -996,47 +998,51 @@
     white-space: nowrap !important;
     gap: 7px !important;
   }
+  /* 2. تصغير عبارة صدى المواقع الإخبارية وموضعتها تحت اسم قيثارة نيوز مباشرة */
   .brand-titles p {
-    font-size: 10px !important;
-    margin-top: 2px !important;
+    font-size: 9.5px !important;
+    margin-top: 3px !important;
     margin-bottom: 0 !important;
     margin-left: 0 !important;
-    margin-right: 43px !important;
+    margin-right: 44px !important;
     white-space: nowrap !important;
+    text-align: center !important;
   }
 
+  /* 3. إنزال البحث والتسجيل والتوقيت والزوار والوضع الليلي لتستقر فوق سعر الصرف مع فراغ واضح تحت اسم الموقع */
   .header-top-actions {
     display: flex !important;
     flex-wrap: wrap !important;
     width: 100% !important;
-    margin-top: 12px !important;
-    gap: 6px !important;
+    margin-top: 22px !important;
+    margin-bottom: 2px !important;
+    gap: 5px !important;
     justify-content: space-between !important;
     align-items: center !important;
   }
   .header-top-actions #search-box {
     order: 1 !important;
-    flex: 1 1 32% !important;
-    width: auto !important;
-    min-width: 90px !important;
-    height: 30px !important;
-    padding: 0 10px !important;
-    font-size: 11px !important;
+    flex: 0 1 95px !important;
+    width: 95px !important;
+    min-width: 80px !important;
+    height: 29px !important;
+    padding: 0 8px !important;
+    font-size: 10px !important;
     box-sizing: border-box !important;
   }
   .header-top-actions #header-user-pill {
     order: 2 !important;
-    height: 30px !important;
-    padding: 0 9px !important;
-    font-size: 11px !important;
+    height: 29px !important;
+    padding: 0 7px !important;
+    font-size: 10px !important;
     display: inline-flex !important;
     align-items: center !important;
   }
   .header-top-actions #live-clock {
     order: 3 !important;
-    height: 30px !important;
-    padding: 0 9px !important;
-    font-size: 11px !important;
+    height: 29px !important;
+    padding: 0 7px !important;
+    font-size: 10px !important;
     display: inline-flex !important;
     align-items: center !important;
   }
@@ -1044,22 +1050,23 @@
     order: 4 !important;
     flex: 1 1 auto !important;
     width: auto !important;
-    height: 30px !important;
-    padding: 0 9px !important;
-    font-size: 10.5px !important;
+    height: 29px !important;
+    padding: 0 8px !important;
+    font-size: 10px !important;
     margin: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
   }
   .header-top-actions #dark-toggle {
     order: 5 !important;
-    height: 30px !important;
-    padding: 0 9px !important;
-    font-size: 11px !important;
+    height: 29px !important;
+    padding: 0 8px !important;
+    font-size: 10px !important;
     display: inline-flex !important;
     align-items: center !important;
   }
 
+  /* شبكة الأخبار على الموبايل */
   .grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -2436,8 +2443,6 @@ document.addEventListener('click', function(e) {
 
 (function arrangeMobileHeader() {
   if (window.innerWidth > 768) return;
-  const subTitle = document.querySelector('.brand-titles p');
-  if (subTitle) subTitle.style.setProperty('margin', '2px 43px 0 0', 'important');
   const topActions = document.querySelector('.header-top-actions');
   const searchBox = document.getElementById('search-box');
   const darkToggle = document.getElementById('dark-toggle');
