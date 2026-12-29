@@ -1873,101 +1873,15 @@
 })();
 </script>
   <script>
-let cachedMatchesData = null;
-let activeMatchDay = 'today';
+const defaultSolo = [{
+  id: "solo-1",
+  title: "زاوية الكاتب.. صوتٌ يعزف منفرداً",
+  content: "زاويتي الخاصة بعيداً عن تسارع الأخبار العاجلة.. مساحة شخصية حرة أشارككم فيها آرائي وخواطري وأفكاري بصدق وعفوية، لتعزف نغمةً مستقلة على وترها الخاص.",
+  date: "2026-12-29 06:30",
+  image: ""
+}];
 
-async function openMatchesView(btn) {
-  document.querySelectorAll('#nav-bar button').forEach(function(b) {
-    b.classList.remove('active');
-  });
-  if (btn) btn.classList.add('active');
-
-  const bar = document.getElementById('news-pagination-bar');
-  if (bar) bar.innerHTML = '';
-
-  const grid = document.getElementById('news-grid');
-  grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); font-size:16px;">⏳ جاري تحميل جدول المباريات والنتائج...</div>';
-
-  cachedMatchesData = await fetchJsonWithFallback('matches.json');
-  if (!cachedMatchesData) {
-    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); font-size:16px;">📅 تعذر تحميل بيانات المباريات حالياً.</div>';
-    return;
-  }
-
-  activeMatchDay = 'today';
-  renderMatchesDay('today');
-}
-
-function renderMatchesDay(dayKey) {
-  activeMatchDay = dayKey;
-  const grid = document.getElementById('news-grid');
-  const dayObj = cachedMatchesData[dayKey] || { date: '', leagues: [] };
-  const leagues = dayObj.leagues || [];
-
-  const tabStyle = function(k) {
-    return k === dayKey
-      ? 'background:#059669; color:#fff; font-weight:800; border:none; padding:8px 18px; border-radius:999px; cursor:pointer; font-size:14px;'
-      : 'background:var(--card); color:inherit; font-weight:700; border:1px solid rgba(128,128,128,0.28); padding:8px 18px; border-radius:999px; cursor:pointer; font-size:14px;';
-  };
-
-  let htmlOut = '<div style="grid-column:1/-1; display:flex; flex-direction:column; gap:18px;">';
-  htmlOut += '<div style="text-align:center; padding:14px; background:var(--card); border-radius:14px; border:1px solid rgba(128,128,128,0.18);">' +
-    '<h2 style="margin:0 0 6px; font-size:20px;">⚽ جدول المباريات والنتائج (' + escapeHtml(dayObj.date || '') + ')</h2>' +
-    '<div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">جميع الأوقات بتوقيت دمشق • يُحدَّث تلقائياً</div>' +
-    '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
-      '<button onclick="renderMatchesDay(\'yesterday\')" style="' + tabStyle('yesterday') + '">📅 نتائج الأمس</button>' +
-      '<button onclick="renderMatchesDay(\'today\')" style="' + tabStyle('today') + '">⚽ مباريات اليوم</button>' +
-      '<button onclick="renderMatchesDay(\'tomorrow\')" style="' + tabStyle('tomorrow') + '">⏭️ مباريات الغد</button>' +
-    '</div>' +
-  '</div>';
-
-  if (!leagues.length) {
-    htmlOut += '<div style="text-align:center; padding:36px; background:var(--card); border-radius:14px; color:var(--muted); font-size:15.5px;">📅 لا توجد مباريات مجدولة في الدوريات الكبرى لهذا اليوم.</div>';
-    htmlOut += '</div>';
-    grid.innerHTML = htmlOut;
-    return;
-  }
-
-  leagues.forEach(function(lg) {
-    htmlOut += '<div style="background:var(--card); border-radius:14px; overflow:hidden; border:1px solid rgba(128,128,128,0.18); box-shadow:0 4px 12px rgba(0,0,0,0.05);">' +
-      '<div style="background:linear-gradient(135deg, #065f46, #047857); color:#fff; padding:11px 16px; font-weight:800; font-size:15.5px;">' +
-        escapeHtml(lg.league) +
-      '</div>' +
-      '<div style="display:flex; flex-direction:column;">';
-
-    lg.matches.forEach(function(m, idx) {
-      const borderTop = idx > 0 ? 'border-top:1px solid rgba(128,128,128,0.14);' : '';
-      const isLive = m.state === 'in';
-      const isFinished = m.state === 'post';
-
-      let centerBox = '';
-      if (isLive || isFinished) {
-        const badgeBg = isLive ? '#dc2626' : '#334155';
-        const timeSub = m.timeDamascus ? '<span style="font-size:10.5px; color:var(--muted); margin-top:2px;">' + escapeHtml(m.timeDamascus) + '</span>' : '';
-        centerBox =
-          '<div style="display:flex; flex-direction:column; align-items:center; min-width:105px;">' +
-            '<div style="font-size:18px; font-weight:900; letter-spacing:1px;">' + escapeHtml(m.homeScore) + ' - ' + escapeHtml(m.awayScore) + '</div>' +
-            '<span style="background:' + badgeBg + '; color:#fff; font-size:11px; padding:2px 8px; border-radius:999px; margin-top:3px;">' + escapeHtml(m.statusText) + '</span>' +
-            timeSub +
-          '</div>';
-      } else {
-        centerBox =
-          '<div style="display:flex; flex-direction:column; align-items:center; min-width:105px;">' +
-            '<span style="background:rgba(6,95,70,0.12); color:#059669; font-weight:800; font-size:13px; padding:4px 12px; border-radius:999px;">' + escapeHtml(m.statusText || 'مجدولة') + '</span>' +
-          '</div>';
-      }
-
-      const hLogo = m.homeLogo ? '<img src="' + escapeHtml(m.homeLogo) + '" alt="" style="width:26px; height:26px; object-fit:contain;" />' : '🛡️';
-      const aLogo = m.awayLogo ? '<img src="' + escapeHtml(m.awayLogo) + '" alt="" style="width:26px; height:26px; object-fit:contain;" />' : '🛡️';
-
-      htmlOut +=
-        '<div style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; gap:10px; ' + borderTop + '">' +
-          '<div style="flex:1; display:flex; align-items:center; justify-content:flex-end; gap:8px; font-weight:700; font-size:14.5px; text-align:left;">' +
-            '<span>' + escapeHtml(m.home) + '</span>' + hLogo +
-          '</div>' +
-          centerBox +
-  <script>
-let soloArticles = [];
+let soloArticles = defaultSolo;
 let soloInjecting = false;
 
 const harpIconSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M4 3h4"/><path d="M4 21h14"/><path d="M6 4c6 0 11 3 12 9 1 5-1 8-4 8"/><path d="M9 4.5v16.5"/><path d="M12 6v15"/><path d="M15 8.5v12.5"/></svg>';
@@ -1977,20 +1891,17 @@ const bgHarpSVG = '<svg class="solo-bg-harp" viewBox="0 0 24 24" fill="none" str
 const authorSignatureHTML = '<div class="solo-signature-box"><div class="solo-signature"><svg class="solo-sig-nib" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9 9l-5 11 8-4 8 4-5-11-3-7zm0 8.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg><span class="solo-sig-title">الكـــــاتِب</span><span class="solo-sig-role">مُؤسِّــــس قِيثــــــارَة</span></div></div>';
 
 async function loadSoloArticles() {
-  const urls = [
-    'articles.json?v=' + Date.now(),
-    'https://raw.githubusercontent.' + 'com/qithara-news/qithara-news/test/articles.json?v=' + Date.now()
-  ];
-  for (let i = 0; i < urls.length; i++) {
-    try {
-      const res = await fetch(urls[i]);
-      if (res.ok) {
-        soloArticles = await res.json();
+  injectSoloIntoGrid();
+  try {
+    const res = await fetch('articles.json?v=' + Date.now());
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        soloArticles = data;
         injectSoloIntoGrid();
-        return;
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
 }
 
 function buildSoloCardHTML(art, idx, isArchiveMode) {
@@ -2098,7 +2009,6 @@ setInterval(function() {
     injectSoloIntoGrid();
   }
 }, 500);
-      
 </script>
 </body>
 </html>
