@@ -1,10 +1,6 @@
 {
-  "updated": "2026-12-29T20:27:33.268216+00:00",
+  "updated": "2026-12-29T21:11:10.883274+00:00",
   "yesterday": {
-    "date": "2026-12-28",
-    "leagues": []
-  },
-  "today": {
     "date": "2026-12-29",
     "leagues": [
       {
@@ -16,9 +12,9 @@
             "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
             "homeScore": "0",
-            "awayScore": "3",
+            "awayScore": "4",
             "state": "in",
-            "statusText": "🔴 مباشر (HT)",
+            "statusText": "🔴 مباشر (81')",
             "timeDamascus": "10:30 م"
           },
           {
@@ -29,7 +25,7 @@
             "homeScore": "1",
             "awayScore": "1",
             "state": "in",
-            "statusText": "🔴 مباشر (HT)",
+            "statusText": "🔴 مباشر (85')",
             "timeDamascus": "10:30 م"
           },
           {
@@ -40,14 +36,14 @@
             "homeScore": "0",
             "awayScore": "0",
             "state": "in",
-            "statusText": "🔴 مباشر (12')",
+            "statusText": "🔴 مباشر (HT)",
             "timeDamascus": "11:15 م"
           }
         ]
       }
     ]
   },
-  "tomorrow": {
+  "today": {
     "date": "2026-12-30",
     "leagues": [
       {
@@ -129,6 +125,49 @@
             "state": "pre",
             "statusText": "⏰ 11:15 م",
             "timeDamascus": "11:15 م"
+          }
+        ]
+      }
+    ]
+  },
+  "tomorrow": {
+    "date": "2026-12-31",
+    "leagues": [
+      {
+        "league": "🇸🇦 دوري روشن السعودي",
+        "matches": [
+          {
+            "home": "الاتفاق",
+            "away": "Al Fayha",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 04:10 م",
+            "timeDamascus": "04:10 م"
+          },
+          {
+            "home": "Al Kholood",
+            "away": "Al Hazem",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 06:10 م",
+            "timeDamascus": "06:10 م"
+          },
+          {
+            "home": "الاتحاد",
+            "away": "التعاون",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 08:00 م",
+            "timeDamascus": "08:00 م"
           }
         ]
       }

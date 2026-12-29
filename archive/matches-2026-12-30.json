@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-30",
+  "leagues": [
+    {
+      "league": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي الممتاز",
+      "matches": [
+        {
+          "home": "Coventry",
+          "away": "Brentford",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 10:30 م",
+          "timeDamascus": "10:30 م"
+        },
+        {
+          "home": "C Palace",
+          "away": "Bournemouth",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 10:30 م",
+          "timeDamascus": "10:30 م"
+        },
+        {
+          "home": "Fulham",
+          "away": "أرسنال",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 10:30 م",
+          "timeDamascus": "10:30 م"
+        },
+        {
+          "home": "Man Utd",
+          "away": "Sunderland",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 10:30 م",
+          "timeDamascus": "10:30 م"
+        },
+        {
+          "home": "Newcastle",
+          "away": "Nottm Forest",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 10:30 م",
+          "timeDamascus": "10:30 م"
+        },
+        {
+          "home": "أستون فيلا",
+          "away": "ليفربول",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 11:15 م",
+          "timeDamascus": "11:15 م"
+        },
+        {
+          "home": "Ipswich",
+          "away": "تشيلسي",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 11:15 م",
+          "timeDamascus": "11:15 م"
+        }
+      ]
+    }
+  ]
+}
