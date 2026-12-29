@@ -980,8 +980,6 @@ body.dark-mode .solo-footer, [data-theme="dark"] .solo-footer {
       </div>
     </div>
 
-    <div id="solo-spotlight-container"></div>
-
     <div class="grid" id="news-grid"></div>
   </div>
 
@@ -1935,73 +1933,81 @@ function renderMatchesDay(dayKey) {
 </script>
   <script>
 let soloArticles = [];
+let soloInjecting = false;
 
 async function loadSoloArticles() {
   try {
     const res = await fetch('articles.json?v=' + Date.now());
     if (!res.ok) return;
     soloArticles = await res.json();
-    renderSoloSpotlight();
+    injectSoloIntoGrid();
   } catch (e) {
     console.log('No solo articles yet');
   }
 }
 
-function renderSoloSpotlight() {
-  const container = document.getElementById('solo-spotlight-container');
-  if (!container) return;
-  if (!soloArticles.length) return;
+function buildSoloCardHTML(art, idx, isArchiveMode) {
+  const limit = 190;
+  const isLong = art.content.length > limit;
+  const displayText = isLong ? art.content.slice(0, limit) + '...' : art.content;
+  const readTime = Math.max(1, Math.ceil(art.content.split(/\s+/).length / 180));
 
-  const latest = soloArticles[0];
-  const isLong = latest.content.length > 220;
-  const displayText = isLong ? latest.content.slice(0, 220) + '...' : latest.content;
-  const readTime = Math.max(1, Math.ceil(latest.content.split(/\s+/).length / 180));
-
-  container.innerHTML = `
-    <div class="solo-wrapper">
-      <div class="solo-side-ornament">
-        <div class="solo-side-line short"></div>
-        <div class="solo-side-note">♪ ─── 🎻</div>
-        <div class="solo-side-line"></div>
-        <div class="solo-side-line short"></div>
-      </div>
-
-      <div class="solo-spotlight">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="solo-badge">🎻 عزف منفرد</span>
-          <button class="solo-btn" style="background:transparent; color:#b45309; border:1px solid #d97706;" onclick="openSoloArchive()">كل التدوينات (${soloArticles.length})</button>
-        </div>
-        <div class="solo-title">${latest.title}</div>
-        <div class="solo-excerpt">${displayText}</div>
-        <div class="solo-footer">
-          <span>📅 ${latest.date} • ⏱️ ${readTime} د قراءة</span>
-          ${isLong ? `<button class="solo-btn" onclick="openSoloModal(0)">اقرأ المقال كاملاً</button>` : ''}
-        </div>
-      </div>
-
-      <div class="solo-side-ornament">
-        <div class="solo-side-line short"></div>
-        <div class="solo-side-note">🎻 ─── ♪</div>
-        <div class="solo-side-line"></div>
-        <div class="solo-side-line short"></div>
-      </div>
+  return `
+    <div class="solo-card-header">
+      <span class="solo-badge">🎻 عزف منفرد</span>
+      ${!isArchiveMode ? `<button class="solo-archive-link" onclick="openSoloArchive()">كل التدوينات (${soloArticles.length})</button>` : ''}
+    </div>
+    <div class="solo-title">${art.title}</div>
+    <div class="solo-excerpt">${displayText}</div>
+    <div class="solo-footer">
+      <span>📅 ${art.date} • ⏱️ ${readTime} د</span>
+      ${isLong ? `<button class="solo-btn" onclick="openSoloModal(${idx})">اقرأ المزيد</button>` : ''}
     </div>
   `;
+}
+
+function injectSoloIntoGrid() {
+  if (soloInjecting) return;
+  const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
+  if (!grid) return;
+  if (!soloArticles.length) return;
+  if (grid.dataset.soloArchive === '1') return;
+
+  const isHome = (typeof currentCat === 'undefined') ? true : (currentCat === 'الكل');
+  if (!isHome) return;
+
+  const existing = grid.querySelector('.solo-grid-card');
+  if (existing) existing.remove();
+
+  const cards = grid.children;
+  if (cards.length < 2) return;
+
+  soloInjecting = true;
+  const soloCard = document.createElement('div');
+  soloCard.className = 'solo-grid-card';
+  soloCard.innerHTML = buildSoloCardHTML(soloArticles[0], 0, false);
+
+  if (cards.length >= 2) {
+    grid.insertBefore(soloCard, cards[2]);
+  } else {
+    grid.appendChild(soloCard);
+  }
+  soloInjecting = false;
 }
 
 function openSoloModal(index) {
   const art = soloArticles[index];
   if (!art) return;
   const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;';
   overlay.innerHTML = `
-    <div style="background:#1e293b;color:#f8fafc;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;border-radius:12px;padding:24px;border-top:4px solid #f59e0b;position:relative;">
+    <div style="background:#0f172a;color:#f1f5f9;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;border-radius:14px;padding:24px;border-top:4px solid #38bdf8;position:relative;">
       <button onclick="this.parentElement.parentElement.remove()" style="position:sticky;top:0;float:left;background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:bold;">✕ إغلاق</button>
       <span class="solo-badge">🎻 عزف منفرد</span>
-      <h2 style="margin:10px 0;color:#fff;">${art.title}</h2>
+      <h2 style="margin:12px 0;color:#fff;">${art.title}</h2>
       <div style="color:#94a3b8;font-size:0.85rem;margin-bottom:15px;">📅 ${art.date}</div>
       ${art.image ? `<img src="${art.image}" style="width:100%;border-radius:8px;margin-bottom:15px;">` : ''}
-      <div style="line-height:1.9;font-size:1.05rem;white-space:pre-line;color:#e2e8f0;">${art.content}</div>
+      <div style="line-height:1.9;font-size:1.05rem;white-space:pre-line;color:#cbd5e1;">${art.content}</div>
     </div>
   `;
   overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
@@ -2011,23 +2017,27 @@ function openSoloModal(index) {
 function openSoloArchive() {
   const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
   if (!grid) return;
+  grid.dataset.soloArchive = '1';
   grid.innerHTML = soloArticles.map((art, idx) => `
-    <div class="solo-spotlight" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;">
-      <div>
-        <span class="solo-badge">🎻 عزف منفرد</span>
-        <div class="solo-title">${art.title}</div>
-        <div class="solo-excerpt">${art.content.length > 180 ? art.content.slice(0, 180) + '...' : art.content}</div>
-      </div>
-      <div class="solo-footer">
-        <span>📅 ${art.date}</span>
-        <button class="solo-btn" onclick="openSoloModal(${idx})">قراءة</button>
-      </div>
+    <div class="solo-grid-card">
+      ${buildSoloCardHTML(art, idx, true)}
     </div>
   `).join('');
   window.scrollTo({ top: grid.offsetTop - 80, behavior: 'smooth' });
 }
 
-document.addEventListener('DOMContentLoaded', loadSoloArticles);
+document.addEventListener('DOMContentLoaded', function() {
+  loadSoloArticles();
+  const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
+  if (grid) {
+    const obs = new MutationObserver(function() {
+      if (grid.dataset.soloArchive !== '1' && !grid.querySelector('.solo-grid-card')) {
+        injectSoloIntoGrid();
+      }
+    });
+    obs.observe(grid, { childList: true });
+  }
+});
 </script>
 </body>
 </html>
