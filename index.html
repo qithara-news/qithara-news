@@ -1938,16 +1938,32 @@ function renderSoloSpotlight() {
   const readTime = Math.max(1, Math.ceil(latest.content.split(/\s+/).length / 180));
 
   container.innerHTML = `
-    <div class="solo-spotlight">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="solo-badge">🎻 عزف منفرد • آخر ما كُتب</span>
-        <button class="solo-btn" style="background:transparent; color:#fbbf24; border:1px solid #fbbf24;" onclick="openSoloArchive()">كل التدوينات (${soloArticles.length})</button>
+    <div class="solo-wrapper">
+      <div class="solo-side-ornament">
+        <div class="solo-side-line short"></div>
+        <div class="solo-side-note">♪ ─── 🎻</div>
+        <div class="solo-side-line"></div>
+        <div class="solo-side-line short"></div>
       </div>
-      <div class="solo-title">${latest.title}</div>
-      <div class="solo-excerpt">${displayText}</div>
-      <div class="solo-footer">
-        <span>📅 ${latest.date} • ⏱️ ${readTime} د قراءة</span>
-        ${isLong ? `<button class="solo-btn" onclick="openSoloModal(0)">اقرأ المقال كاملاً</button>` : ''}
+
+      <div class="solo-spotlight">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="solo-badge">🎻 عزف منفرد</span>
+          <button class="solo-btn" style="background:transparent; color:#b45309; border:1px solid #d97706;" onclick="openSoloArchive()">كل التدوينات (${soloArticles.length})</button>
+        </div>
+        <div class="solo-title">${latest.title}</div>
+        <div class="solo-excerpt">${displayText}</div>
+        <div class="solo-footer">
+          <span>📅 ${latest.date} • ⏱️ ${readTime} د قراءة</span>
+          ${isLong ? `<button class="solo-btn" onclick="openSoloModal(0)">اقرأ المقال كاملاً</button>` : ''}
+        </div>
+      </div>
+
+      <div class="solo-side-ornament">
+        <div class="solo-side-line short"></div>
+        <div class="solo-side-note">🎻 ─── ♪</div>
+        <div class="solo-side-line"></div>
+        <div class="solo-side-line short"></div>
       </div>
     </div>
   `;
