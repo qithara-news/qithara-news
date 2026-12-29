@@ -857,49 +857,71 @@
       gap: 6px;
     }
     body.dark .stat-pill { color: #34d399; }
-   /* === عرض خبرين مربعين في السطر الواحد على الموبايل === */
+   /* === تنسيقات الموبايل: بطاقات قصيرة + سطر واحد للوصف + عزف منفرد في السطر الأول يساراً === */
 @media (max-width: 768px) {
   #newsContainer, .news-container, #news-grid, .news-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
   }
+  /* ترتيب السطر الأول على الموبايل: أول خبر يميناً، وعزف منفرد يساراً */
+  #newsContainer > :first-child, .news-container > :first-child,
+  #news-grid > :first-child, .news-grid > :first-child {
+    order: -2 !important;
+  }
+  .solo-grid-card {
+    order: -1 !important;
+  }
   .news-card, .card, .solo-grid-card {
-    padding: 10px 9px !important;
+    padding: 9px 8px !important;
     border-radius: 14px !important;
-    min-height: 215px !important;
+    min-height: 175px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
   }
   .news-card img, .card img {
-    height: 92px !important;
+    height: 78px !important;
     object-fit: cover !important;
-    border-radius: 10px !important;
+    border-radius: 9px !important;
   }
   .news-card h3, .card h3, .solo-title {
-    font-size: 0.85rem !important;
-    line-height: 1.38 !important;
-    margin: 5px 0 !important;
-  }
-  .news-card p, .card p, .solo-excerpt {
-    font-size: 0.74rem !important;
-    line-height: 1.48 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.35 !important;
+    margin: 4px 0 !important;
     display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
+    -webkit-line-clamp: 2 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
   }
+  /* إظهار بضع كلمات فقط مع ثلاث نقاط ... تحت العنوان */
+  .news-card p, .card p, .solo-excerpt {
+    font-size: 0.72rem !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    margin: 2px 0 4px !important;
+  }
   .news-card button, .card button, .solo-btn {
     padding: 4px 8px !important;
-    font-size: 0.72rem !important;
+    font-size: 0.7rem !important;
   }
   .solo-badge, .solo-archive-link {
-    font-size: 0.65rem !important;
-    padding: 3px 7px !important;
+    font-size: 0.62rem !important;
+    padding: 2px 6px !important;
   }
-  .solo-sig-t { font-size: 0.95rem !important; }
-  .solo-sig-r { font-size: 0.8rem !important; }
+  .solo-sig-box {
+    margin-top: 4px !important;
+  }
+  .solo-sig-t { font-size: 0.88rem !important; }
+  .solo-sig-r { font-size: 0.74rem !important; }
+  .solo-footer {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+    font-size: 0.66rem !important;
+  }
 }
   </style>
 </head>
@@ -2160,6 +2182,28 @@ document.addEventListener('click', function(e) {
     }
     if (tries > 25) clearInterval(timer);
   }, 400);
+})();
+</script>
+  <script>
+// === إضافة قسم عزف منفرد تلقائياً إلى القائمة الجانبية ===
+(function addSoloToSidebar() {
+  const sidebar = document.getElementById('sidebar') || document.querySelector('.sidebar');
+  if (!sidebar || sidebar.querySelector('.solo-sidebar-item')) return;
+  const listContainer = sidebar.querySelector('ul, .sidebar-menu, .sidebar-list') || sidebar;
+  const item = document.createElement('div');
+  item.className = 'sidebar-item solo-sidebar-item';
+  item.style.cssText = 'cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 16px;margin:6px 10px;border-radius:12px;background:linear-gradient(135deg,#4a1533,#260a1a);color:#fde047;border:1px solid rgba(251,191,36,0.45);font-weight:800;';
+  item.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M4 3h4"/><path d="M4 21h14"/><path d="M6 4c6 0 11 3 12 9 1 5-1 8-4 8"/><path d="M9 4.5v16.5"/><path d="M12 6v15"/><path d="M15 8.5v12.5"/></svg><span>عزف منفرد</span>';
+  item.onclick = function() {
+    if (typeof toggleSidebar === 'function') toggleSidebar(false);
+    if (typeof openSoloArchive === 'function') openSoloArchive();
+  };
+  const head = sidebar.querySelector('.sidebar-head');
+  if (head && head.nextSibling) {
+    sidebar.insertBefore(item, head.nextSibling);
+  } else {
+    listContainer.appendChild(item);
+  }
 })();
 </script>
 </body>
