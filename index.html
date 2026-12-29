@@ -8,80 +8,96 @@
 <link rel="apple-touch-icon" href="Logo.png" />
   <link rel="stylesheet" href="https://fonts.//googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
   <style>
-/* === تنسيقات زاوية عزف منفرد (تصميم دفتر سلك بحواف ذهبية) === */
+/* === تنسيقات زاوية عزف منفرد (التصميم الملكي الفاخر Royal Edition) === */
 .solo-grid-card {
-  background-color: #fffdf7;
-  background-image: repeating-linear-gradient(
-    transparent,
-    transparent 29px,
-    rgba(217, 119, 6, 0.13) 30px
-  );
-  color: #0f293a;
-  border: 2px solid #d97706;
-  border-right: 6px solid #b45309;
-  border-radius: 14px 6px 6px 14px;
-  padding: 20px 26px 18px 18px;
-  box-shadow: 0 8px 22px rgba(180, 83, 9, 0.14), inset 0 0 12px rgba(251, 191, 36, 0.08);
+  background: linear-gradient(145deg, #fffdf9 0%, #fdf6e7 100%);
+  color: #0b1f33;
+  border: 2px solid #c59b27;
+  border-radius: 16px;
+  padding: 22px 20px 18px;
+  box-shadow:
+    0 10px 28px rgba(15, 41, 58, 0.12),
+    0 0 0 1px rgba(197, 155, 39, 0.25),
+    inset 0 0 0 5px #fffdf9,
+    inset 0 0 0 6px rgba(197, 155, 39, 0.45);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-/* حلقات السلك الذهبية على الجانب الأيمن */
+/* شريط تاج ذهبي علوي فاخر */
 .solo-grid-card::before {
   content: "";
   position: absolute;
-  top: 16px;
-  bottom: 16px;
-  right: -11px;
-  width: 18px;
-  background-image: radial-gradient(circle at 6px 10px, #f59e0b 4px, #78350f 5.5px, transparent 6.5px);
-  background-size: 18px 24px;
-  background-repeat: repeat-y;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #8a6417, #f5d061, #c59b27, #f5d061, #8a6417);
   z-index: 2;
+}
+/* لمعة خفيفة في الخلفية */
+.solo-grid-card::after {
+  content: "♛";
+  position: absolute;
+  bottom: -14px;
+  left: 12px;
+  font-size: 5.5rem;
+  color: rgba(197, 155, 39, 0.08);
   pointer-events: none;
+  line-height: 1;
 }
 .solo-grid-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(180, 83, 9, 0.22);
+  transform: translateY(-5px);
+  box-shadow:
+    0 16px 34px rgba(197, 155, 39, 0.24),
+    inset 0 0 0 5px #fffdf9,
+    inset 0 0 0 6.5px #c59b27;
 }
 body.dark-mode .solo-grid-card, [data-theme="dark"] .solo-grid-card {
-  background-color: #111c2e;
-  background-image: repeating-linear-gradient(
-    transparent,
-    transparent 29px,
-    rgba(251, 191, 36, 0.12) 30px
-  );
+  background: linear-gradient(155deg, #0b192c 0%, #122640 60%, #091322 100%);
   color: #f8fafc;
-  border-color: #f59e0b;
-  border-right-color: #d97706;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-color: #d4af37;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 5px #0d1d33,
+    inset 0 0 0 6px rgba(212, 175, 55, 0.45);
+}
+body.dark-mode .solo-grid-card:hover, [data-theme="dark"] .solo-grid-card:hover {
+  box-shadow:
+    0 16px 36px rgba(212, 175, 55, 0.25),
+    inset 0 0 0 5px #0d1d33,
+    inset 0 0 0 6.5px #f5d061;
 }
 .solo-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
 }
 .solo-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: #0f293a;
-  color: #fbbf24;
-  border: 1px solid #d97706;
-  padding: 4px 12px;
+  gap: 6px;
+  background: linear-gradient(135deg, #0b1f33 0%, #173759 100%);
+  color: #f5d061;
+  border: 1px solid #d4af37;
+  padding: 5px 14px;
   border-radius: 20px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(11, 31, 51, 0.2);
 }
 .solo-archive-link {
-  background: rgba(217, 119, 6, 0.12);
-  color: #b45309;
-  border: 1px solid #d97706;
-  padding: 3px 10px;
-  border-radius: 12px;
+  background: rgba(197, 155, 39, 0.12);
+  color: #8a6417;
+  border: 1px solid #c59b27;
+  padding: 4px 11px;
+  border-radius: 14px;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -89,28 +105,33 @@ body.dark-mode .solo-grid-card, [data-theme="dark"] .solo-grid-card {
   transition: all 0.2s ease;
 }
 .solo-archive-link:hover {
-  background: #d97706;
+  background: linear-gradient(135deg, #c59b27, #8a6417);
   color: #ffffff;
 }
 body.dark-mode .solo-archive-link, [data-theme="dark"] .solo-archive-link {
-  color: #fbbf24;
+  color: #f5d061;
+  border-color: rgba(245, 208, 97, 0.45);
 }
 .solo-title {
-  font-size: 1.14rem;
+  font-size: 1.16rem;
   font-weight: 800;
-  margin: 4px 0 8px;
-  color: #0f293a;
+  margin: 6px 0 10px;
+  color: #0b1f33;
   line-height: 1.5;
+  position: relative;
+  z-index: 1;
 }
 body.dark-mode .solo-title, [data-theme="dark"] .solo-title {
-  color: #fef3c7;
+  color: #f5d061;
 }
 .solo-excerpt {
   font-size: 0.95rem;
-  line-height: 30px;
+  line-height: 1.85;
   color: #1e293b;
   white-space: pre-line;
   flex-grow: 1;
+  position: relative;
+  z-index: 1;
 }
 body.dark-mode .solo-excerpt, [data-theme="dark"] .solo-excerpt {
   color: #e2e8f0;
@@ -119,28 +140,32 @@ body.dark-mode .solo-excerpt, [data-theme="dark"] .solo-excerpt {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(217, 119, 6, 0.45);
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(197, 155, 39, 0.35);
   font-size: 0.8rem;
-  color: #78350f;
+  color: #785513;
+  position: relative;
+  z-index: 1;
 }
 body.dark-mode .solo-footer, [data-theme="dark"] .solo-footer {
-  color: #fcd34d;
+  color: #d4af37;
 }
 .solo-btn {
-  background: #b45309;
-  color: #ffffff;
-  border: none;
-  padding: 5px 13px;
+  background: linear-gradient(135deg, #0b1f33 0%, #173759 100%);
+  color: #f5d061;
+  border: 1px solid #d4af37;
+  padding: 5px 14px;
   border-radius: 8px;
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
   font-family: inherit;
+  transition: all 0.2s ease;
 }
 .solo-btn:hover {
-  background: #92400e;
+  background: linear-gradient(135deg, #c59b27 0%, #8a6417 100%);
+  color: #ffffff;
 }
     
     @font-face {
