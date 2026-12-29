@@ -96,6 +96,10 @@
   line-height: 1.5;
   position: relative;
   z-index: 1;
+  display: inline-block;
+  width: fit-content;
+  border-bottom: 2px solid #fbbf24;
+  padding-bottom: 4px;
 }
 .solo-excerpt {
   font-size: 0.98rem;
@@ -857,72 +861,192 @@
       gap: 6px;
     }
     body.dark .stat-pill { color: #34d399; }
-   /* === تنسيقات الموبايل: بطاقات قصيرة + سطر واحد للوصف + عزف منفرد في السطر الأول يساراً === */
+ /* === 1 & 2 & 3: تعديلات الهيدر العلوي الدقيقة === */
+.brand-wrap {
+  display: flex !important;
+  align-items: center !important;
+}
+.menu-trigger {
+  align-self: center !important;
+  margin: 0 !important;
+}
+#refresh-btn {
+  display: none !important;
+}
+.header-top-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+/* ترتيب الساعة وتسجيل الدخول في السطر الأول، والزوار والتقييمات تحتهما */
+#header-user-pill { order: 1 !important; }
+#live-clock { order: 2 !important; }
+.header-top-actions > div:first-child {
+  order: 3 !important;
+  flex-basis: 100% !important;
+  width: fit-content !important;
+  margin-right: auto !important;
+}
+
+/* === 5: أزرار الإعجاب والتعليق المصغرة تحت الخط الفاصل يساراً === */
+.solo-footer {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+.solo-actions-bar {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-right: auto !important;
+}
+.solo-action-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(253, 224, 71, 0.45) !important;
+  color: #fef08a !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  font-family: inherit !important;
+  line-height: 1.3 !important;
+}
+.solo-action-btn:hover, .solo-action-btn.liked {
+  background: #fbbf24 !important;
+  color: #260a1a !important;
+}
+
+/* === 6: تنسيقات وضع الموبايل فقط === */
 @media (max-width: 768px) {
-  #newsContainer, .news-container, #news-grid, .news-grid {
+  .grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    gap: 9px !important;
+    align-items: stretch !important;
   }
-  /* ترتيب السطر الأول على الموبايل: أول خبر يميناً، وعزف منفرد يساراً */
-  #newsContainer > :first-child, .news-container > :first-child,
-  #news-grid > :first-child, .news-grid > :first-child {
+  /* ترتيب السطر الأول على الموبايل: أول خبر يميناً وعزف منفرد يساراً */
+  .grid > :first-child {
     order: -2 !important;
   }
   .solo-grid-card {
     order: -1 !important;
+    padding: 8px !important;
+    border-radius: 13px !important;
   }
-  .news-card, .card, .solo-grid-card {
-    padding: 9px 8px !important;
-    border-radius: 14px !important;
-    min-height: 175px !important;
+  .card {
+    border-radius: 13px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  /* صورة الخبر تأخذ نصف حجم البطاقة (الجزء العلوي) والكتابة في النصف الآخر */
+  .card img {
+    width: 100% !important;
+    height: 110px !important;
+    min-height: 110px !important;
+    max-height: 110px !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+  }
+  .card-body {
+    padding: 7px 8px !important;
+    flex: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
   }
-  .news-card img, .card img {
-    height: 78px !important;
-    object-fit: cover !important;
-    border-radius: 9px !important;
+  .card-top-meta {
+    margin-bottom: 5px !important;
+    gap: 4px !important;
   }
-  .news-card h3, .card h3, .solo-title {
-    font-size: 0.82rem !important;
+  /* تصغير شارة نوع الخبر (سياسة، اقتصاد...) */
+  .badge {
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+  }
+  .stats-inline, .card-like-btn {
+    font-size: 9.5px !important;
+    padding: 2px 5px !important;
+    gap: 4px !important;
+  }
+  /* إظهار عنوان الخبر كاملاً بدون اقتطاع */
+  .card h3 {
+    font-size: 0.78rem !important;
+    line-height: 1.38 !important;
+    margin-bottom: 4px !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  /* عرض بضع كلمات من تفاصيل الخبر متبوعة بـ ... */
+  .card p, .solo-excerpt {
+    font-size: 0.68rem !important;
     line-height: 1.35 !important;
-    margin: 4px 0 !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-  }
-  /* إظهار بضع كلمات فقط مع ثلاث نقاط ... تحت العنوان */
-  .news-card p, .card p, .solo-excerpt {
-    font-size: 0.72rem !important;
-    line-height: 1.4 !important;
+    margin-bottom: 6px !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
     display: block !important;
-    margin: 2px 0 4px !important;
+    flex: 0 0 auto !important;
   }
-  .news-card button, .card button, .solo-btn {
-    padding: 4px 8px !important;
-    font-size: 0.7rem !important;
+  /* تثبيت أسفل البطاقة بمستوى موحد في كل البطاقات + تصغير الزر والمصدر والتوقيت */
+  .card-footer {
+    padding-top: 6px !important;
+    margin-top: auto !important;
+    gap: 4px !important;
+    align-items: center !important;
+  }
+  .read-btn, .solo-btn {
+    padding: 4px 6px !important;
+    font-size: 9.5px !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .meta-col {
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+    overflow: hidden !important;
+  }
+  .time-ago {
+    font-size: 8.5px !important;
+    display: block !important;
+  }
+  /* ضبط بطاقة عزف منفرد على الموبايل */
+  .solo-title {
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+    display: inline-block !important;
+    width: fit-content !important;
+    border-bottom: 2px solid #fbbf24 !important;
+    padding-bottom: 3px !important;
   }
   .solo-badge, .solo-archive-link {
-    font-size: 0.62rem !important;
+    font-size: 9.5px !important;
     padding: 2px 6px !important;
   }
-  .solo-sig-box {
-    margin-top: 4px !important;
-  }
+  .solo-sig-box { margin-top: 2px !important; }
   .solo-sig-t { font-size: 0.88rem !important; }
   .solo-sig-r { font-size: 0.74rem !important; }
   .solo-footer {
     margin-top: 6px !important;
     padding-top: 6px !important;
-    font-size: 0.66rem !important;
+    font-size: 9px !important;
   }
-}
+  .solo-action-btn {
+    font-size: 9px !important;
+    padding: 2px 5px !important;
+  }
   </style>
 </head>
 
@@ -2184,27 +2308,104 @@ document.addEventListener('click', function(e) {
   }, 400);
 })();
 </script>
-  <script>
-// === إضافة قسم عزف منفرد تلقائياً إلى القائمة الجانبية ===
+<script>
+// === 4: ربط قسم عزف منفرد في القائمة الجانبية بفتح التدوينات مباشرة ===
 (function addSoloToSidebar() {
   const sidebar = document.getElementById('sidebar') || document.querySelector('.sidebar');
-  if (!sidebar || sidebar.querySelector('.solo-sidebar-item')) return;
-  const listContainer = sidebar.querySelector('ul, .sidebar-menu, .sidebar-list') || sidebar;
+  if (!sidebar) return;
+  const old = sidebar.querySelector('.solo-sidebar-item');
+  if (old) old.remove();
+
   const item = document.createElement('div');
   item.className = 'sidebar-item solo-sidebar-item';
   item.style.cssText = 'cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 16px;margin:6px 10px;border-radius:12px;background:linear-gradient(135deg,#4a1533,#260a1a);color:#fde047;border:1px solid rgba(251,191,36,0.45);font-weight:800;';
   item.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M4 3h4"/><path d="M4 21h14"/><path d="M6 4c6 0 11 3 12 9 1 5-1 8-4 8"/><path d="M9 4.5v16.5"/><path d="M12 6v15"/><path d="M15 8.5v12.5"/></svg><span>عزف منفرد</span>';
-  item.onclick = function() {
+  item.addEventListener('click', function(e) {
+    e.stopPropagation();
     if (typeof toggleSidebar === 'function') toggleSidebar(false);
+    document.querySelectorAll('button').forEach(function(b) {
+      if (b.innerText && b.innerText.includes('قراءة المزيد')) b.style.display = 'none';
+    });
     if (typeof openSoloArchive === 'function') openSoloArchive();
-  };
+  }, true);
+
   const head = sidebar.querySelector('.sidebar-head');
   if (head && head.nextSibling) {
     sidebar.insertBefore(item, head.nextSibling);
   } else {
-    listContainer.appendChild(item);
+    sidebar.appendChild(item);
   }
 })();
+
+// === 5: أزرار الإعجاب والتعليق المصغرة تحت الخط الفاصل في الزاوية السفلية اليسرى ===
+function toggleSoloLike(btn) {
+  const key = 'solo_liked_1';
+  const countKey = 'solo_likes_count_1';
+  let liked = localStorage.getItem(key) === '1';
+  let count = parseInt(localStorage.getItem(countKey) || '12', 10);
+  if (liked) {
+    liked = false;
+    count = Math.max(0, count - 1);
+    btn.classList.remove('liked');
+  } else {
+    liked = true;
+    count += 1;
+    btn.classList.add('liked');
+  }
+  localStorage.setItem(key, liked ? '1' : '0');
+  localStorage.setItem(countKey, String(count));
+  btn.querySelector('.like-num').innerText = count;
+}
+
+function openSoloComments() {
+  const commentsKey = 'solo_comments_list_1';
+  const list = JSON.parse(localStorage.getItem(commentsKey) || '[]');
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.82);z-index:10000;display:flex;align-items:center;justify-content:center;padding:15px;';
+  overlay.innerHTML =
+    '<div style="background:#1e0814;color:#f8fafc;max-width:480px;width:100%;border-radius:16px;padding:20px;border:1.5px solid #fbbf24;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+        '<h3 style="margin:0;color:#fde047;font-size:1.05rem;">💬 تعليقات الزوار على عزف منفرد</h3>' +
+        '<button onclick="this.closest(\'div[style*=fixed]\').remove()" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button>' +
+      '</div>' +
+      '<div style="max-height:220px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">' +
+        (list.length ? list.map(function(c) { return '<div style="background:rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;font-size:0.85rem;"><strong style="color:#fde047;">' + c.name + ':</strong> ' + c.text + '</div>'; }).join('') : '<div style="color:#94a3b8;font-size:0.85rem;">كن أول من يترك تعليقاً للكاتب...</div>') +
+      '</div>' +
+      '<input id="soloCName" placeholder="اسمك (اختياري)" style="width:100%;padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:8px;box-sizing:border-box;">' +
+      '<textarea id="soloCText" rows="2" placeholder="اكتب تعليقك هنا..." style="width:100%;padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:8px;box-sizing:border-box;"></textarea>' +
+      '<button id="soloCSend" style="width:100%;padding:9px;border-radius:8px;border:none;background:#fbbf24;color:#260a1a;font-weight:800;cursor:pointer;">نشر التعليق</button>' +
+    '</div>';
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+
+  document.getElementById('soloCSend').onclick = function() {
+    const name = (document.getElementById('soloCName').value || 'زائر قيثارة').trim();
+    const text = document.getElementById('soloCText').value.trim();
+    if (!text) return;
+    list.unshift({ name: name, text: text });
+    localStorage.setItem(commentsKey, JSON.stringify(list));
+    document.querySelectorAll('.comment-num').forEach(function(el) { el.innerText = list.length; });
+    overlay.remove();
+    openSoloComments();
+  };
+}
+
+setInterval(function() {
+  const card = document.querySelector('.solo-grid-card');
+  if (!card || card.querySelector('.solo-actions-bar')) return;
+  const footer = card.querySelector('.solo-footer');
+  if (!footer) return;
+  const liked = localStorage.getItem('solo_liked_1') === '1';
+  const count = localStorage.getItem('solo_likes_count_1') || '12';
+  const cCount = JSON.parse(localStorage.getItem('solo_comments_list_1') || '[]').length;
+
+  const bar = document.createElement('div');
+  bar.className = 'solo-actions-bar';
+  bar.innerHTML =
+    '<button class="solo-action-btn ' + (liked ? 'liked' : '') + '" onclick="toggleSoloLike(this)">❤️ <span class="like-num">' + count + '</span></button>' +
+    '<button class="solo-action-btn" onclick="openSoloComments()">💬 <span class="comment-num">' + cCount + '</span></button>';
+  footer.appendChild(bar);
+}, 500);
 </script>
 </body>
 </html>
