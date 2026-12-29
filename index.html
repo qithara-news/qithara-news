@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="Logo.png" />
   <link rel="stylesheet" href="https://fonts.//googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
   <style>
-/* === تنسيقات زاوية عزف منفرد النهائية === */
+/* === تنسيقات زاوية عزف منفرد (خلفية عنابية ملكية + توهج ذهبي نابض على الحواف) === */
 @keyframes goldenPulse {
   0%, 100% {
     box-shadow: 0 12px 30px rgba(43, 13, 30, 0.35), 0 0 12px rgba(251, 191, 36, 0.35), inset 0 0 12px rgba(251, 191, 36, 0.12);
@@ -43,18 +43,18 @@
   background: linear-gradient(90deg, #d97706 0%, #fef08a 50%, #d97706 100%);
   box-shadow: 0 2px 15px rgba(254, 240, 138, 0.85);
 }
+.solo-grid-card::after {
+  content: "🎻";
+  position: absolute;
+  bottom: -10px;
+  left: -5px;
+  font-size: 6.5rem;
+  opacity: 0.08;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
 .solo-grid-card:hover {
   transform: translateY(-6px);
-}
-.solo-bg-harp {
-  position: absolute;
-  bottom: 8px;
-  left: 12px;
-  width: 95px;
-  height: 95px;
-  color: #fde047;
-  opacity: 0.14;
-  pointer-events: none;
 }
 .solo-card-header {
   display: flex;
@@ -86,6 +86,7 @@
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
+  backdrop-filter: blur(4px);
   transition: all 0.2s ease;
 }
 .solo-archive-link:hover {
@@ -110,50 +111,11 @@
   position: relative;
   z-index: 1;
 }
-.solo-signature-box {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
-  position: relative;
-  z-index: 1;
-}
-.solo-signature {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 4px 10px;
-  text-align: center;
-  filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.35));
-}
-.solo-sig-nib {
-  color: #fde047;
-  margin-bottom: 2px;
-}
-.solo-sig-title {
-  font-family: 'Amiri', 'Traditional Arabic', 'DecoType Naskh', serif;
-  font-size: 1.18rem;
-  font-weight: 700;
-  font-style: italic;
-  background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 1.35;
-}
-.solo-sig-role {
-  font-family: 'Amiri', 'Traditional Arabic', 'DecoType Naskh', serif;
-  font-size: 0.98rem;
-  font-weight: 700;
-  font-style: italic;
-  background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 1.35;
-}
 .solo-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 14px;
+  margin-top: 18px;
   padding-top: 12px;
   border-top: 1px solid rgba(253, 224, 71, 0.2);
   font-size: 0.8rem;
@@ -172,6 +134,10 @@
   cursor: pointer;
   font-family: inherit;
   box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+  transition: transform 0.2s ease;
+}
+.solo-btn:hover {
+  transform: scale(1.04);
 }
     
     @font-face {
@@ -1873,35 +1839,126 @@
 })();
 </script>
   <script>
-const defaultSolo = [{
-  id: "solo-1",
-  title: "زاوية الكاتب.. صوتٌ يعزف منفرداً",
-  content: "زاويتي الخاصة بعيداً عن تسارع الأخبار العاجلة.. مساحة شخصية حرة أشارككم فيها آرائي وخواطري وأفكاري بصدق وعفوية، لتعزف نغمةً مستقلة على وترها الخاص.",
-  date: "2026-12-29 06:30",
-  image: ""
-}];
+let cachedMatchesData = null;
+let activeMatchDay = 'today';
 
-let soloArticles = defaultSolo;
+async function openMatchesView(btn) {
+  document.querySelectorAll('#nav-bar button').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+
+  const bar = document.getElementById('news-pagination-bar');
+  if (bar) bar.innerHTML = '';
+
+  const grid = document.getElementById('news-grid');
+  grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); font-size:16px;">⏳ جاري تحميل جدول المباريات والنتائج...</div>';
+
+  cachedMatchesData = await fetchJsonWithFallback('matches.json');
+  if (!cachedMatchesData) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); font-size:16px;">📅 تعذر تحميل بيانات المباريات حالياً.</div>';
+    return;
+  }
+
+  activeMatchDay = 'today';
+  renderMatchesDay('today');
+}
+
+function renderMatchesDay(dayKey) {
+  activeMatchDay = dayKey;
+  const grid = document.getElementById('news-grid');
+  const dayObj = cachedMatchesData[dayKey] || { date: '', leagues: [] };
+  const leagues = dayObj.leagues || [];
+
+  const tabStyle = function(k) {
+    return k === dayKey
+      ? 'background:#059669; color:#fff; font-weight:800; border:none; padding:8px 18px; border-radius:999px; cursor:pointer; font-size:14px;'
+      : 'background:var(--card); color:inherit; font-weight:700; border:1px solid rgba(128,128,128,0.28); padding:8px 18px; border-radius:999px; cursor:pointer; font-size:14px;';
+  };
+
+  let htmlOut = '<div style="grid-column:1/-1; display:flex; flex-direction:column; gap:18px;">';
+  htmlOut += '<div style="text-align:center; padding:14px; background:var(--card); border-radius:14px; border:1px solid rgba(128,128,128,0.18);">' +
+    '<h2 style="margin:0 0 6px; font-size:20px;">⚽ جدول المباريات والنتائج (' + escapeHtml(dayObj.date || '') + ')</h2>' +
+    '<div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">جميع الأوقات بتوقيت دمشق • يُحدَّث تلقائياً</div>' +
+    '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
+      '<button onclick="renderMatchesDay(\'yesterday\')" style="' + tabStyle('yesterday') + '">📅 نتائج الأمس</button>' +
+      '<button onclick="renderMatchesDay(\'today\')" style="' + tabStyle('today') + '">⚽ مباريات اليوم</button>' +
+      '<button onclick="renderMatchesDay(\'tomorrow\')" style="' + tabStyle('tomorrow') + '">⏭️ مباريات الغد</button>' +
+    '</div>' +
+  '</div>';
+
+  if (!leagues.length) {
+    htmlOut += '<div style="text-align:center; padding:36px; background:var(--card); border-radius:14px; color:var(--muted); font-size:15.5px;">📅 لا توجد مباريات مجدولة في الدوريات الكبرى لهذا اليوم.</div>';
+    htmlOut += '</div>';
+    grid.innerHTML = htmlOut;
+    return;
+  }
+
+  leagues.forEach(function(lg) {
+    htmlOut += '<div style="background:var(--card); border-radius:14px; overflow:hidden; border:1px solid rgba(128,128,128,0.18); box-shadow:0 4px 12px rgba(0,0,0,0.05);">' +
+      '<div style="background:linear-gradient(135deg, #065f46, #047857); color:#fff; padding:11px 16px; font-weight:800; font-size:15.5px;">' +
+        escapeHtml(lg.league) +
+      '</div>' +
+      '<div style="display:flex; flex-direction:column;">';
+
+    lg.matches.forEach(function(m, idx) {
+      const borderTop = idx > 0 ? 'border-top:1px solid rgba(128,128,128,0.14);' : '';
+      const isLive = m.state === 'in';
+      const isFinished = m.state === 'post';
+
+      let centerBox = '';
+      if (isLive || isFinished) {
+        const badgeBg = isLive ? '#dc2626' : '#334155';
+        const timeSub = m.timeDamascus ? '<span style="font-size:10.5px; color:var(--muted); margin-top:2px;">' + escapeHtml(m.timeDamascus) + '</span>' : '';
+        centerBox =
+          '<div style="display:flex; flex-direction:column; align-items:center; min-width:105px;">' +
+            '<div style="font-size:18px; font-weight:900; letter-spacing:1px;">' + escapeHtml(m.homeScore) + ' - ' + escapeHtml(m.awayScore) + '</div>' +
+            '<span style="background:' + badgeBg + '; color:#fff; font-size:11px; padding:2px 8px; border-radius:999px; margin-top:3px;">' + escapeHtml(m.statusText) + '</span>' +
+            timeSub +
+          '</div>';
+      } else {
+        centerBox =
+          '<div style="display:flex; flex-direction:column; align-items:center; min-width:105px;">' +
+            '<span style="background:rgba(6,95,70,0.12); color:#059669; font-weight:800; font-size:13px; padding:4px 12px; border-radius:999px;">' + escapeHtml(m.statusText || 'مجدولة') + '</span>' +
+          '</div>';
+      }
+
+      const hLogo = m.homeLogo ? '<img src="' + escapeHtml(m.homeLogo) + '" alt="" style="width:26px; height:26px; object-fit:contain;" />' : '🛡️';
+      const aLogo = m.awayLogo ? '<img src="' + escapeHtml(m.awayLogo) + '" alt="" style="width:26px; height:26px; object-fit:contain;" />' : '🛡️';
+
+      htmlOut +=
+        '<div style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; gap:10px; ' + borderTop + '">' +
+          '<div style="flex:1; display:flex; align-items:center; justify-content:flex-end; gap:8px; font-weight:700; font-size:14.5px; text-align:left;">' +
+            '<span>' + escapeHtml(m.home) + '</span>' + hLogo +
+          '</div>' +
+          centerBox +
+          '<div style="flex:1; display:flex; align-items:center; justify-content:flex-start; gap:8px; font-weight:700; font-size:14.5px; text-align:right;">' +
+            aLogo + '<span>' + escapeHtml(m.away) + '</span>' +
+          '</div>' +
+        '</div>';
+    });
+
+    htmlOut += '</div></div>';
+  });
+
+  htmlOut += '</div>';
+  grid.innerHTML = htmlOut;
+}
+
+</script>
+  <script>
+let soloArticles = [];
 let soloInjecting = false;
 
-const harpIconSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M4 3h4"/><path d="M4 21h14"/><path d="M6 4c6 0 11 3 12 9 1 5-1 8-4 8"/><path d="M9 4.5v16.5"/><path d="M12 6v15"/><path d="M15 8.5v12.5"/></svg>';
-
-const bgHarpSVG = '<svg class="solo-bg-harp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M4 3h4"/><path d="M4 21h14"/><path d="M6 4c6 0 11 3 12 9 1 5-1 8-4 8"/><path d="M9 4.5v16.5"/><path d="M12 6v15"/><path d="M15 8.5v12.5"/></svg>';
-
-const authorSignatureHTML = '<div class="solo-signature-box"><div class="solo-signature"><svg class="solo-sig-nib" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9 9l-5 11 8-4 8 4-5-11-3-7zm0 8.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg><span class="solo-sig-title">الكـــــاتِب</span><span class="solo-sig-role">مُؤسِّــــس قِيثــــــارَة</span></div></div>';
-
 async function loadSoloArticles() {
-  injectSoloIntoGrid();
   try {
     const res = await fetch('articles.json?v=' + Date.now());
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        soloArticles = data;
-        injectSoloIntoGrid();
-      }
-    }
-  } catch (e) {}
+    if (!res.ok) return;
+    soloArticles = await res.json();
+    injectSoloIntoGrid();
+  } catch (e) {
+    console.log('No solo articles yet');
+  }
 }
 
 function buildSoloCardHTML(art, idx, isArchiveMode) {
@@ -1909,19 +1966,21 @@ function buildSoloCardHTML(art, idx, isArchiveMode) {
   const isLong = art.content.length > limit;
   const displayText = isLong ? art.content.slice(0, limit) + '...' : art.content;
   const readTime = Math.max(1, Math.ceil(art.content.split(/\s+/).length / 180));
-  const topBtn = !isArchiveMode
-    ? '<button class="solo-archive-link" onclick="openSoloArchive()">كل التدوينات (' + soloArticles.length + ')</button>'
-    : '<button class="solo-archive-link" onclick="closeSoloArchive()">↩ العودة للأخبار</button>';
-  const readMoreBtn = isLong
-    ? '<button class="solo-btn" onclick="openSoloModal(' + idx + ')">اقرأ المزيد</button>'
-    : '';
 
-  return bgHarpSVG +
-    '<div class="solo-card-header"><span class="solo-badge">' + harpIconSVG + ' عزف منفرد</span>' + topBtn + '</div>' +
-    '<div class="solo-title">' + art.title + '</div>' +
-    '<div class="solo-excerpt">' + displayText + '</div>' +
-    authorSignatureHTML +
-    '<div class="solo-footer"><span>📅 ' + art.date + ' • ⏱️ ' + readTime + ' د</span>' + readMoreBtn + '</div>';
+  return `
+    <div class="solo-card-header">
+      <span class="solo-badge">🎻 عزف منفرد</span>
+      ${!isArchiveMode 
+        ? `<button class="solo-archive-link" onclick="openSoloArchive()">كل التدوينات (${soloArticles.length})</button>` 
+        : `<button class="solo-archive-link" onclick="closeSoloArchive()">↩ العودة للأخبار</button>`}
+    </div>
+    <div class="solo-title">${art.title}</div>
+    <div class="solo-excerpt">${displayText}</div>
+    <div class="solo-footer">
+      <span>📅 ${art.date} • ⏱️ ${readTime} د</span>
+      ${isLong ? `<button class="solo-btn" onclick="openSoloModal(${idx})">اقرأ المزيد</button>` : ''}
+    </div>
+  `;
 }
 
 function injectSoloIntoGrid() {
@@ -1957,18 +2016,17 @@ function openSoloModal(index) {
   const art = soloArticles[index];
   if (!art) return;
   const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;';
-  const imgHTML = art.image ? '<img src="' + art.image + '" style="width:100%;border-radius:10px;margin-bottom:16px;">' : '';
-  overlay.innerHTML =
-    '<div style="background:radial-gradient(circle at top right, #4a1533 0%, #260a1a 60%, #14050e 100%);color:#f8fafc;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;border-radius:18px;padding:26px;border:2px solid #fbbf24;position:relative;">' +
-      '<button onclick="this.parentElement.parentElement.remove()" style="position:sticky;top:0;float:left;background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:bold;">✕ إغلاق</button>' +
-      '<span class="solo-badge">' + harpIconSVG + ' عزف منفرد</span>' +
-      '<h2 style="margin:14px 0 8px;color:#fef08a;">' + art.title + '</h2>' +
-      '<div style="color:#cbd5e1;font-size:0.85rem;margin-bottom:16px;">📅 ' + art.date + '</div>' +
-      imgHTML +
-      '<div style="line-height:1.95;font-size:1.05rem;white-space:pre-line;color:#f8fafc;">' + art.content + '</div>' +
-      authorSignatureHTML +
-    '</div>';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;';
+  overlay.innerHTML = `
+    <div style="background:#fffdf7;color:#0f293a;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;border-radius:14px;padding:26px;border:2px solid #d97706;border-right:6px solid #b45309;position:relative;">
+      <button onclick="this.parentElement.parentElement.remove()" style="position:sticky;top:0;float:left;background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:bold;">✕ إغلاق</button>
+      <span class="solo-badge">🎻 عزف منفرد</span>
+      <h2 style="margin:12px 0;color:#0f293a;">${art.title}</h2>
+      <div style="color:#78350f;font-size:0.85rem;margin-bottom:15px;">📅 ${art.date}</div>
+      ${art.image ? `<img src="${art.image}" style="width:100%;border-radius:8px;margin-bottom:15px;">` : ''}
+      <div style="line-height:1.95;font-size:1.05rem;white-space:pre-line;color:#1e293b;">${art.content}</div>
+    </div>
+  `;
   overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
   document.body.appendChild(overlay);
 }
@@ -1977,16 +2035,18 @@ function openSoloArchive() {
   const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
   if (!grid) return;
   grid.dataset.soloArchive = '1';
-  grid.innerHTML = soloArticles.map(function(art, idx) {
-    return '<div class="solo-grid-card">' + buildSoloCardHTML(art, idx, true) + '</div>';
-  }).join('');
+  grid.innerHTML = soloArticles.map((art, idx) => `
+    <div class="solo-grid-card">
+      ${buildSoloCardHTML(art, idx, true)}
+    </div>
+  `).join('');
   window.scrollTo({ top: grid.offsetTop - 80, behavior: 'smooth' });
 }
 
 function closeSoloArchive() {
   const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
   if (grid) grid.dataset.soloArchive = '0';
-  const homeBtn = document.querySelector('.nav-btn, .sidebar-item, .cat-btn, [onclick*="الكل"]');
+  const homeBtn = document.querySelector('.nav-btn, .cat-btn, [onclick*="الكل"]');
   if (homeBtn) {
     homeBtn.click();
   } else {
@@ -2002,14 +2062,18 @@ document.addEventListener('click', function(e) {
   }
 });
 
-loadSoloArticles();
-setInterval(function() {
+document.addEventListener('DOMContentLoaded', function() {
+  loadSoloArticles();
   const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
-  if (grid && grid.dataset.soloArchive !== '1' && !grid.querySelector('.solo-grid-card')) {
-    injectSoloIntoGrid();
+  if (grid) {
+    const obs = new MutationObserver(function() {
+      if (grid.dataset.soloArchive !== '1' && !grid.querySelector('.solo-grid-card')) {
+        injectSoloIntoGrid();
+      }
+    });
+    obs.observe(grid, { childList: true });
   }
-}, 500);
+});
 </script>
 </body>
 </html>
-
