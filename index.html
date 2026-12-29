@@ -8,49 +8,72 @@
 <link rel="apple-touch-icon" href="Logo.png" />
   <link rel="stylesheet" href="https://fonts.//googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
   <style>
-/* === تنسيقات زاوية عزف منفرد (متناغمة مع النهاري والليلي) === */
+/* === تنسيقات زاوية عزف منفرد (إطار فني وسط الصفحة مع زينة جانبية) === */
+.solo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 1150px;
+  margin: 22px auto 26px;
+  padding: 0 15px;
+}
+.solo-side-ornament {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  opacity: 0.75;
+}
+.solo-side-line {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #d97706, transparent);
+}
+.solo-side-line.short { width: 65%; opacity: 0.6; }
+.solo-side-note {
+  color: #d97706;
+  font-size: 1.1rem;
+  letter-spacing: 6px;
+}
 .solo-spotlight {
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  flex: 0 1 680px;
+  width: 100%;
+  background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
   color: #0f293a;
-  border: 1px solid #e2e8f0;
-  border-right: 5px solid #d97706;
-  border-radius: 12px;
-  padding: 18px 22px;
-  margin: 15px auto 20px;
-  max-width: 1200px;
-  box-shadow: 0 3px 12px rgba(15, 41, 58, 0.06);
+  border: 1.5px solid #fcd34d;
+  border-top: 4px solid #0f293a;
+  border-radius: 16px;
+  padding: 18px 24px;
+  box-shadow: 0 8px 24px rgba(15, 41, 58, 0.08);
+  position: relative;
 }
 body.dark-mode .solo-spotlight, [data-theme="dark"] .solo-spotlight {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(145deg, #132238 0%, #0f172a 100%);
   color: #f8fafc;
-  border-color: #334155;
+  border-color: rgba(251, 191, 36, 0.35);
+  border-top-color: #f59e0b;
 }
 .solo-badge {
   display: inline-block;
-  background: #fef3c7;
-  color: #b45309;
-  border: 1px solid #fde68a;
-  padding: 3px 12px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-body.dark-mode .solo-badge, [data-theme="dark"] .solo-badge {
-  background: rgba(245, 158, 11, 0.15);
+  background: #0f293a;
   color: #fbbf24;
-  border-color: rgba(245, 158, 11, 0.4);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: bold;
 }
 .solo-title {
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 800;
-  margin: 5px 0 10px;
+  margin: 10px 0 8px;
   color: #0f293a;
 }
 body.dark-mode .solo-title, [data-theme="dark"] .solo-title { color: #ffffff; }
 .solo-excerpt {
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 0.98rem;
+  line-height: 1.8;
   color: #334155;
   white-space: pre-line;
 }
@@ -61,32 +84,27 @@ body.dark-mode .solo-excerpt, [data-theme="dark"] .solo-excerpt { color: #cbd5e1
   align-items: center;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid #e2e8f0;
-  font-size: 0.85rem;
+  border-top: 1px dashed rgba(217, 119, 6, 0.35);
+  font-size: 0.82rem;
   color: #64748b;
 }
-body.dark-mode .solo-footer, [data-theme="dark"] .solo-footer {
-  border-top-color: rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
-}
+body.dark-mode .solo-footer, [data-theme="dark"] .solo-footer { color: #94a3b8; }
 .solo-btn {
   background: #0f293a;
-  color: #ffffff;
-  border: none;
-  padding: 6px 14px;
+  color: #fbbf24;
+  border: 1px solid #0f293a;
+  padding: 5px 13px;
   border-radius: 8px;
   font-weight: bold;
+  font-size: 0.82rem;
   cursor: pointer;
   font-family: inherit;
 }
 .solo-btn:hover { background: #1e3a5f; }
-.solo-archive-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 18px;
-  margin-top: 15px;
+@media (max-width: 820px) {
+  .solo-side-ornament { display: none; }
 }
-
+    
     @font-face {
     font-family: 'Cairo';
     src: local('Cairo'), local('Cairo Regular'), local('Cairo-Regular');
