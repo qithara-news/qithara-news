@@ -7,6 +7,67 @@
   <link rel="icon" type="image/png" href="Logo.png" />
 <link rel="apple-touch-icon" href="Logo.png" />
   <link rel="stylesheet" href="https://fonts.//googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+  /* === تنسيقات زاوية عزف منفرد === */
+.solo-spotlight {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  border-right: 4px solid #f59e0b;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 15px auto 20px;
+  max-width: 1200px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+.solo-badge {
+  display: inline-block;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.solo-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 5px 0 10px;
+  color: #ffffff;
+}
+.solo-excerpt {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  white-space: pre-line;
+}
+.solo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+.solo-btn {
+  background: #f59e0b;
+  color: #0f172a;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+.solo-btn:hover { background: #fbbf24; }
+.solo-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  margin-top: 15px;
+}
   <style>
     @font-face {
     font-family: 'Cairo';
@@ -862,6 +923,8 @@
         </select>
       </div>
     </div>
+
+    <div id="solo-spotlight-container"></div>
 
     <div class="grid" id="news-grid"></div>
   </div>
@@ -1813,6 +1876,86 @@ function renderMatchesDay(dayKey) {
   grid.innerHTML = htmlOut;
 }
 
+</script>
+  <script>
+let soloArticles = [];
+
+async function loadSoloArticles() {
+  try {
+    const res = await fetch('articles.json?v=' + Date.now());
+    if (!res.ok) return;
+    soloArticles = await res.json();
+    renderSoloSpotlight();
+  } catch (e) {
+    console.log('No solo articles yet');
+  }
+}
+
+function renderSoloSpotlight() {
+  const container = document.getElementById('solo-spotlight-container');
+  if (!container) return;
+  if (!soloArticles.length) return;
+
+  const latest = soloArticles[0];
+  const isLong = latest.content.length > 220;
+  const displayText = isLong ? latest.content.slice(0, 220) + '...' : latest.content;
+  const readTime = Math.max(1, Math.ceil(latest.content.split(/\s+/).length / 180));
+
+  container.innerHTML = `
+    <div class="solo-spotlight">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="solo-badge">🎻 عزف منفرد • آخر ما كُتب</span>
+        <button class="solo-btn" style="background:transparent; color:#fbbf24; border:1px solid #fbbf24;" onclick="openSoloArchive()">كل التدوينات (${soloArticles.length})</button>
+      </div>
+      <div class="solo-title">${latest.title}</div>
+      <div class="solo-excerpt">${displayText}</div>
+      <div class="solo-footer">
+        <span>📅 ${latest.date} • ⏱️ ${readTime} د قراءة</span>
+        ${isLong ? `<button class="solo-btn" onclick="openSoloModal(0)">اقرأ المقال كاملاً</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function openSoloModal(index) {
+  const art = soloArticles[index];
+  if (!art) return;
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;';
+  overlay.innerHTML = `
+    <div style="background:#1e293b;color:#f8fafc;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;border-radius:12px;padding:24px;border-top:4px solid #f59e0b;position:relative;">
+      <button onclick="this.parentElement.parentElement.remove()" style="position:sticky;top:0;float:left;background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:bold;">✕ إغلاق</button>
+      <span class="solo-badge">🎻 عزف منفرد</span>
+      <h2 style="margin:10px 0;color:#fff;">${art.title}</h2>
+      <div style="color:#94a3b8;font-size:0.85rem;margin-bottom:15px;">📅 ${art.date}</div>
+      ${art.image ? `<img src="${art.image}" style="width:100%;border-radius:8px;margin-bottom:15px;">` : ''}
+      <div style="line-height:1.9;font-size:1.05rem;white-space:pre-line;color:#e2e8f0;">${art.content}</div>
+    </div>
+  `;
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+}
+
+function openSoloArchive() {
+  const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
+  if (!grid) return;
+  grid.innerHTML = soloArticles.map((art, idx) => `
+    <div class="solo-spotlight" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <span class="solo-badge">🎻 عزف منفرد</span>
+        <div class="solo-title">${art.title}</div>
+        <div class="solo-excerpt">${art.content.length > 180 ? art.content.slice(0, 180) + '...' : art.content}</div>
+      </div>
+      <div class="solo-footer">
+        <span>📅 ${art.date}</span>
+        <button class="solo-btn" onclick="openSoloModal(${idx})">قراءة</button>
+      </div>
+    </div>
+  `).join('');
+  window.scrollTo({ top: grid.offsetTop - 80, behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', loadSoloArticles);
 </script>
 </body>
 </html>
