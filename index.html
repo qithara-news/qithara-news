@@ -2091,18 +2091,14 @@ document.addEventListener('click', function(e) {
   }
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-  loadSoloArticles();
+loadSoloArticles();
+setInterval(function() {
   const grid = document.getElementById('news-grid') ? document.getElementById('news-grid') : document.querySelector('.news-grid');
-  if (grid) {
-    const obs = new MutationObserver(function() {
-      if (grid.dataset.soloArchive !== '1' && !grid.querySelector('.solo-grid-card')) {
-        injectSoloIntoGrid();
-      }
-    });
-    obs.observe(grid, { childList: true });
+  if (grid && grid.dataset.soloArchive !== '1' && !grid.querySelector('.solo-grid-card')) {
+    injectSoloIntoGrid();
   }
-});
+}, 500);
+      
 </script>
 </body>
 </html>
