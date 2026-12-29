@@ -8,164 +8,149 @@
 <link rel="apple-touch-icon" href="Logo.png" />
   <link rel="stylesheet" href="https://fonts.//googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
   <style>
-/* === تنسيقات زاوية عزف منفرد (التصميم الملكي الفاخر Royal Edition) === */
+/* === تنسيقات زاوية عزف منفرد (التصميم العصري الحديث Modern Editorial) === */
 .solo-grid-card {
-  background: linear-gradient(145deg, #fffdf9 0%, #fdf6e7 100%);
-  color: #0b1f33;
-  border: 2px solid #c59b27;
-  border-radius: 16px;
-  padding: 22px 20px 18px;
-  box-shadow:
-    0 10px 28px rgba(15, 41, 58, 0.12),
-    0 0 0 1px rgba(197, 155, 39, 0.25),
-    inset 0 0 0 5px #fffdf9,
-    inset 0 0 0 6px rgba(197, 155, 39, 0.45);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 41, 58, 0.1);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 30px -5px rgba(15, 41, 58, 0.08), 0 4px 10px -2px rgba(15, 41, 58, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* شريط تاج ذهبي علوي فاخر */
+/* لمسة لونية عصرية ناعمة في أعلى البطاقة */
 .solo-grid-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, #8a6417, #f5d061, #c59b27, #f5d061, #8a6417);
-  z-index: 2;
-}
-/* لمعة خفيفة في الخلفية */
-.solo-grid-card::after {
-  content: "♛";
-  position: absolute;
-  bottom: -14px;
-  left: 12px;
-  font-size: 5.5rem;
-  color: rgba(197, 155, 39, 0.08);
-  pointer-events: none;
-  line-height: 1;
+  height: 4px;
+  background: linear-gradient(90deg, #0f293a 0%, #0284c7 50%, #38bdf8 100%);
 }
 .solo-grid-card:hover {
   transform: translateY(-5px);
-  box-shadow:
-    0 16px 34px rgba(197, 155, 39, 0.24),
-    inset 0 0 0 5px #fffdf9,
-    inset 0 0 0 6.5px #c59b27;
+  box-shadow: 0 20px 35px -10px rgba(2, 132, 199, 0.18);
+  border-color: rgba(2, 132, 199, 0.35);
 }
 body.dark-mode .solo-grid-card, [data-theme="dark"] .solo-grid-card {
-  background: linear-gradient(155deg, #0b192c 0%, #122640 60%, #091322 100%);
+  background: linear-gradient(180deg, #162236 0%, #0f172a 100%);
   color: #f8fafc;
-  border-color: #d4af37;
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 5px #0d1d33,
-    inset 0 0 0 6px rgba(212, 175, 55, 0.45);
+  border-color: rgba(56, 189, 248, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 body.dark-mode .solo-grid-card:hover, [data-theme="dark"] .solo-grid-card:hover {
-  box-shadow:
-    0 16px 36px rgba(212, 175, 55, 0.25),
-    inset 0 0 0 5px #0d1d33,
-    inset 0 0 0 6.5px #f5d061;
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 36px rgba(2, 132, 199, 0.22);
 }
 .solo-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
-  position: relative;
-  z-index: 1;
+  margin-bottom: 14px;
 }
 .solo-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: linear-gradient(135deg, #0b1f33 0%, #173759 100%);
-  color: #f5d061;
-  border: 1px solid #d4af37;
-  padding: 5px 14px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  box-shadow: 0 2px 8px rgba(11, 31, 51, 0.2);
+  gap: 7px;
+  background: #0f293a;
+  color: #ffffff;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.solo-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+body.dark-mode .solo-badge, [data-theme="dark"] .solo-badge {
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
 .solo-archive-link {
-  background: rgba(197, 155, 39, 0.12);
-  color: #8a6417;
-  border: 1px solid #c59b27;
-  padding: 4px 11px;
-  border-radius: 14px;
-  font-size: 0.78rem;
+  background: #f1f5f9;
+  color: #0f293a;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s ease;
 }
 .solo-archive-link:hover {
-  background: linear-gradient(135deg, #c59b27, #8a6417);
+  background: #0284c7;
   color: #ffffff;
 }
 body.dark-mode .solo-archive-link, [data-theme="dark"] .solo-archive-link {
-  color: #f5d061;
-  border-color: rgba(245, 208, 97, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+body.dark-mode .solo-archive-link:hover, [data-theme="dark"] .solo-archive-link:hover {
+  background: #0284c7;
+  color: #ffffff;
 }
 .solo-title {
-  font-size: 1.16rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  margin: 6px 0 10px;
-  color: #0b1f33;
+  margin: 2px 0 10px;
+  color: #0f293a;
   line-height: 1.5;
-  position: relative;
-  z-index: 1;
 }
 body.dark-mode .solo-title, [data-theme="dark"] .solo-title {
-  color: #f5d061;
+  color: #ffffff;
 }
 .solo-excerpt {
   font-size: 0.95rem;
   line-height: 1.85;
-  color: #1e293b;
+  color: #475569;
   white-space: pre-line;
   flex-grow: 1;
-  position: relative;
-  z-index: 1;
 }
 body.dark-mode .solo-excerpt, [data-theme="dark"] .solo-excerpt {
-  color: #e2e8f0;
+  color: #94a3b8;
 }
 .solo-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(197, 155, 39, 0.35);
-  font-size: 0.8rem;
-  color: #785513;
-  position: relative;
-  z-index: 1;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.78rem;
+  color: #64748b;
 }
 body.dark-mode .solo-footer, [data-theme="dark"] .solo-footer {
-  color: #d4af37;
+  border-top-color: rgba(255, 255, 255, 0.07);
+  color: #64748b;
 }
 .solo-btn {
-  background: linear-gradient(135deg, #0b1f33 0%, #173759 100%);
-  color: #f5d061;
-  border: 1px solid #d4af37;
-  padding: 5px 14px;
-  border-radius: 8px;
+  background: #0f293a;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 10px;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease;
 }
 .solo-btn:hover {
-  background: linear-gradient(135deg, #c59b27 0%, #8a6417 100%);
-  color: #ffffff;
+  background: #0284c7;
 }
     
     @font-face {
