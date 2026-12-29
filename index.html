@@ -1977,13 +1977,19 @@ const bgHarpSVG = '<svg class="solo-bg-harp" viewBox="0 0 24 24" fill="none" str
 const authorSignatureHTML = '<div class="solo-signature-box"><div class="solo-signature"><svg class="solo-sig-nib" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9 9l-5 11 8-4 8 4-5-11-3-7zm0 8.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg><span class="solo-sig-title">الكـــــاتِب</span><span class="solo-sig-role">مُؤسِّــــس قِيثــــــارَة</span></div></div>';
 
 async function loadSoloArticles() {
-  try {
-    const res = await fetch('articles.json?v=' + Date.now());
-    if (!res.ok) return;
-    soloArticles = await res.json();
-    injectSoloIntoGrid();
-  } catch (e) {
-    console.log('No solo articles yet');
+  const urls = [
+    'articles.json?v=' + Date.now(),
+    'https://raw.githubusercontent.' + 'com/qithara-news/qithara-news/test/articles.json?v=' + Date.now()
+  ];
+  for (let i = 0; i < urls.length; i++) {
+    try {
+      const res = await fetch(urls[i]);
+      if (res.ok) {
+        soloArticles = await res.json();
+        injectSoloIntoGrid();
+        return;
+      }
+    } catch (e) {}
   }
 }
 
