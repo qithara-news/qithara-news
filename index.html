@@ -861,7 +861,7 @@
       gap: 6px;
     }
     body.dark .stat-pill { color: #34d399; }
-/* === 1 & 3: محاذاة أيقونة القائمة + ضبط عرض الزوار والتقييمات تحت الساعة وتسجيل الدخول === */
+/* === 1 & 2: ضبط محاذاة الشعار مع القائمة + إزاحة الوضع الليلي في الكمبيوتر === */
 .header-row-1 {
   display: flex !important;
   justify-content: space-between !important;
@@ -869,26 +869,39 @@
 }
 .brand-wrap {
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-start !important;
   gap: 10px !important;
 }
 .menu-trigger {
-  align-self: center !important;
-  margin: 0 !important;
+  margin-top: 2px !important;
   flex-shrink: 0 !important;
 }
 .brand-titles {
   display: flex !important;
   flex-direction: column !important;
-  justify-content: center !important;
+  align-items: flex-start !important;
 }
 .brand-titles h1 {
   display: flex !important;
   align-items: center !important;
+  gap: 10px !important;
   margin: 0 !important;
+}
+.site-logo {
+  margin-top: 0 !important;
+  align-self: center !important;
+}
+.brand-titles p {
+  margin: 4px 58px 0 0 !important;
 }
 #refresh-btn {
   display: none !important;
+}
+/* إزاحة زر الوضع الليلي لليسار في الكمبيوتر ليصبح تحت كلمة Qithara News */
+@media (min-width: 769px) {
+  .tools-group #dark-toggle {
+    margin-right: 175px !important;
+  }
 }
 .header-top-actions {
   display: inline-grid !important;
@@ -896,17 +909,8 @@
   gap: 6px !important;
   align-items: center !important;
 }
-#header-user-pill {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  justify-content: center !important;
-}
-#live-clock {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  justify-content: center !important;
-}
-/* الزوار والتقييمات تمتد من بداية تسجيل الدخول إلى نهاية توقيت دمشق تماماً */
+#header-user-pill { grid-column: 1 !important; grid-row: 1 !important; justify-content: center !important; }
+#live-clock { grid-column: 2 !important; grid-row: 1 !important; justify-content: center !important; }
 .header-top-actions > div:first-child {
   grid-column: 1 / 3 !important;
   grid-row: 2 !important;
@@ -916,104 +920,124 @@
   padding: 5px 10px !important;
 }
 
-/* === 5: أزرار الإعجاب والتعليق المصغرة تحت الخط الفاصل يساراً === */
+/* === 5: أزرار الإعجاب والتعليق بجانب التاريخ في نفس السطر === */
 .solo-footer {
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
 }
 .solo-actions-bar {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 5px !important;
+  gap: 4px !important;
   margin-right: auto !important;
+  flex-shrink: 0 !important;
 }
 .solo-action-btn {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(253, 224, 71, 0.45) !important;
   color: #fef08a !important;
-  padding: 2px 7px !important;
+  padding: 2px 6px !important;
   border-radius: 999px !important;
-  font-size: 0.65rem !important;
+  font-size: 0.62rem !important;
   font-weight: 700 !important;
   cursor: pointer !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 3px !important;
   font-family: inherit !important;
-  line-height: 1.3 !important;
+  line-height: 1.25 !important;
 }
 .solo-action-btn:hover, .solo-action-btn.liked {
   background: #fbbf24 !important;
   color: #260a1a !important;
 }
 
-/* === 4 & 6: تنسيقات وضع الموبايل فقط === */
+/* === 3: تنسيقات وضع الموبايل الدقيقة === */
 @media (max-width: 768px) {
-  /* تصغير اسم الموقع ليكتب كله بجانب الشعار وعلى محاذاة أيقونة القائمة */
   .brand-wrap {
     width: 100% !important;
+    align-items: center !important;
     gap: 8px !important;
   }
   .menu-trigger {
-    width: 36px !important;
-    height: 36px !important;
+    width: 38px !important;
+    height: 38px !important;
     font-size: 18px !important;
+    margin-top: 0 !important;
   }
   .site-logo {
-    width: 36px !important;
-    height: 36px !important;
+    width: 38px !important;
+    height: 38px !important;
   }
   .brand-titles h1 {
-    font-size: 14px !important;
+    font-size: 13.5px !important;
     white-space: nowrap !important;
-    gap: 6px !important;
+    gap: 7px !important;
   }
+  /* عبارة صدى المواقع الإخبارية تحت اسم الموقع تماماً */
   .brand-titles p {
-    font-size: 10.5px !important;
-    margin: 2px 42px 0 0 !important;
+    font-size: 10px !important;
+    margin: 3px 45px 0 0 !important;
   }
 
-  /* ترتيب الهيدر في الموبايل: بحث + دخول + دمشق في صف، وتحتهم الزوار + الوضع الليلي */
+  /* إضافة مساحة واضحة بين اسم الموقع وصفوف البحث والتسجيل والتوقيت والزوار */
   .header-top-actions {
     display: flex !important;
     flex-wrap: wrap !important;
     width: 100% !important;
-    gap: 5px !important;
+    margin-top: 12px !important;
+    gap: 6px !important;
     justify-content: space-between !important;
+    align-items: center !important;
   }
+  /* توحيد ارتفاع البحث مع تسجيل الدخول وتوقيت دمشق تماماً */
   .header-top-actions #search-box {
     order: 1 !important;
     flex: 1 1 32% !important;
     width: auto !important;
     min-width: 90px !important;
-    padding: 5px 10px !important;
+    height: 30px !important;
+    padding: 0 10px !important;
     font-size: 11px !important;
+    box-sizing: border-box !important;
   }
   .header-top-actions #header-user-pill {
     order: 2 !important;
-    padding: 5px 8px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
     font-size: 11px !important;
+    display: inline-flex !important;
+    align-items: center !important;
   }
   .header-top-actions #live-clock {
     order: 3 !important;
-    padding: 5px 8px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
     font-size: 11px !important;
+    display: inline-flex !important;
+    align-items: center !important;
   }
   .header-top-actions > div:first-child {
     order: 4 !important;
     flex: 1 1 auto !important;
     width: auto !important;
-    padding: 5px 8px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
     font-size: 10.5px !important;
     margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
   }
   .header-top-actions #dark-toggle {
     order: 5 !important;
-    padding: 5px 8px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
     font-size: 11px !important;
+    display: inline-flex !important;
+    align-items: center !important;
   }
 
   /* شبكة الأخبار على الموبايل */
@@ -1062,7 +1086,8 @@
     overflow: visible !important;
     white-space: normal !important;
   }
-  .card p, .solo-excerpt {
+  /* بطاقات الأخبار العادية: بضع كلمات مع ... */
+  .card p {
     font-size: 0.68rem !important;
     line-height: 1.35 !important;
     margin-bottom: 6px !important;
@@ -1072,24 +1097,34 @@
     display: block !important;
     flex: 0 0 auto !important;
   }
+  /* نص زاوية الكاتب يظهر كاملاً بدون نقص وبخط صغير متناسق */
+  .solo-excerpt {
+    font-size: 0.66rem !important;
+    line-height: 1.48 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    display: block !important;
+    margin: 4px 0 !important;
+  }
   .card-footer { padding-top: 6px !important; margin-top: auto !important; gap: 4px !important; align-items: center !important; }
   .read-btn, .solo-btn { padding: 4px 6px !important; font-size: 9.5px !important; border-radius: 6px !important; white-space: nowrap !important; flex-shrink: 0 !important; }
   .meta-col { font-size: 9px !important; line-height: 1.25 !important; text-align: left !important; overflow: hidden !important; }
   .time-ago { font-size: 8.5px !important; display: block !important; }
   .solo-title {
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
     line-height: 1.35 !important;
     display: inline-block !important;
     width: fit-content !important;
     border-bottom: 2px solid #fbbf24 !important;
     padding-bottom: 3px !important;
   }
-  .solo-badge, .solo-archive-link { font-size: 9.5px !important; padding: 2px 6px !important; }
+  .solo-badge, .solo-archive-link { font-size: 9px !important; padding: 2px 6px !important; }
   .solo-sig-box { margin-top: 2px !important; }
-  .solo-sig-t { font-size: 0.88rem !important; }
-  .solo-sig-r { font-size: 0.74rem !important; }
-  .solo-footer { margin-top: 6px !important; padding-top: 6px !important; font-size: 9px !important; }
-  .solo-action-btn { font-size: 9px !important; padding: 2px 5px !important; }
+  .solo-sig-t { font-size: 0.85rem !important; }
+  .solo-sig-r { font-size: 0.72rem !important; }
+  .solo-footer { margin-top: 5px !important; padding-top: 5px !important; font-size: 8.5px !important; }
+  .solo-action-btn { font-size: 8.5px !important; padding: 2px 5px !important; }
 }
   </style>
 </head>
@@ -2378,7 +2413,6 @@ document.addEventListener('click', function(e) {
     if (typeof openSoloArchive === 'function') openSoloArchive();
   }, true);
 
-  // إدراجها بين قسم "إعدادات العرض (حجم الخط)" وقسم "الأقسام الإخبارية"
   const sections = sidebar.querySelectorAll('.sidebar-section');
   let inserted = false;
   for (let i = 0; i < sections.length; i++) {
@@ -2391,7 +2425,7 @@ document.addEventListener('click', function(e) {
   if (!inserted) sidebar.appendChild(wrapper);
 })();
 
-// === 4: ترتيب عناصر الهيدر في وضع الموبايل (البحث + الدخول + دمشق / ثم الزوار + الوضع الليلي) ===
+// === 4: ترتيب عناصر الهيدر في وضع الموبايل ===
 (function arrangeMobileHeader() {
   if (window.innerWidth > 768) return;
   const topActions = document.querySelector('.header-top-actions');
@@ -2403,12 +2437,12 @@ document.addEventListener('click', function(e) {
   }
 })();
 
-// === 5: أزرار الإعجاب والتعليق المصغرة تحت الخط الفاصل في الزاوية السفلية اليسرى ===
+// === 5: أزرار الإعجاب (تبدأ من 0 حقيقي) والتعليق + إزالة الساعة 06:30 من التاريخ ===
 function toggleSoloLike(btn) {
-  const key = 'solo_liked_1';
-  const countKey = 'solo_likes_count_1';
+  const key = 'solo_liked_v2';
+  const countKey = 'solo_likes_count_v2';
   let liked = localStorage.getItem(key) === '1';
-  let count = parseInt(localStorage.getItem(countKey) || '12', 10);
+  let count = parseInt(localStorage.getItem(countKey) || '0', 10);
   if (liked) {
     liked = false;
     count = Math.max(0, count - 1);
@@ -2458,11 +2492,19 @@ function openSoloComments() {
 
 setInterval(function() {
   const card = document.querySelector('.solo-grid-card');
-  if (!card || card.querySelector('.solo-actions-bar')) return;
+  if (!card) return;
   const footer = card.querySelector('.solo-footer');
   if (!footer) return;
-  const liked = localStorage.getItem('solo_liked_1') === '1';
-  const count = localStorage.getItem('solo_likes_count_1') || '12';
+
+  // إزالة الساعة 06:30 من التاريخ إن وجدت
+  const dateSpan = footer.querySelector('span');
+  if (dateSpan && dateSpan.innerHTML.includes('06:30')) {
+    dateSpan.innerHTML = dateSpan.innerHTML.replace(/\s*\d{2}:\d{2}/g, '');
+  }
+
+  if (card.querySelector('.solo-actions-bar')) return;
+  const liked = localStorage.getItem('solo_liked_v2') === '1';
+  const count = localStorage.getItem('solo_likes_count_v2') || '0';
   const cCount = JSON.parse(localStorage.getItem('solo_comments_list_1') || '[]').length;
 
   const bar = document.createElement('div');
@@ -2471,7 +2513,7 @@ setInterval(function() {
     '<button class="solo-action-btn ' + (liked ? 'liked' : '') + '" onclick="toggleSoloLike(this)">❤️ <span class="like-num">' + count + '</span></button>' +
     '<button class="solo-action-btn" onclick="openSoloComments()">💬 <span class="comment-num">' + cCount + '</span></button>';
   footer.appendChild(bar);
-}, 500);
+}, 400);
 </script>
 </body>
 </html>
