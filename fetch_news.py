@@ -377,16 +377,45 @@ def update_rates():
 def translate_ar(text):
     if not text or not re.search(r"[A-Za-z]{4,}", text):
         return text
-    try:
-        api = "https://translate." + "googleapis" + ".com/translate_a/single"
-        chunks = [text[i:i+1500] for i in range(0, min(len(text), 4500), 1500)]
-        out_parts = []
-        for ch in chunks:
-            res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": ch}, timeout=6).json()
-            out_parts.append("".join(part[0] for part in res[0] if part[0]))
-        return "".join(out_parts)
-    except Exception:
-        return text
+
+    chunks = [text[i:i+1400] for i in range(0, min(len(text), 4200), 1400)]
+    out_parts = []
+    api = "https://translate." + "googleapis" + ".com/translate_a/single"
+
+    for ch in chunks:
+        translated_chunk = None
+        for attempt in range(2):
+            try:
+                time.sleep(0.35)
+                res = requests.get(
+                    api,
+                    params={"client": "gtx", "sl": "en", "tl": "ar", "dt": "t", "q": ch},
+                    headers=HDR,
+                    timeout=8
+                )
+                if res.ok:
+                    data = res.json()
+                    translated_chunk = "".join(part[0] for part in data[0] if part[0])
+                    break
+                elif res.status_code == 429:
+                    time.sleep(2)
+            except Exception:
+                time.sleep(1)
+
+        if not translated_chunk:
+            try:
+                mm = requests.get(
+                    "https://translated.net",
+                    params={"q": ch[:500], "langpair": "en|ar"},
+                    timeout=8
+                ).json()
+                translated_chunk = mm.get("responseData", {}).get("translatedText")
+            except Exception:
+                pass
+
+        out_parts.append(translated_chunk if translated_chunk else ch)
+
+    return "".join(out_parts)
 
 def get_img(entry):
     if entry.get("media_content"):
@@ -537,15 +566,18 @@ if __name__ == "__main__":
     print(f"Fetched {len(unique)} unique articles")
 
     if len(unique) > 0:
-        def enrich_and_tr(x):
+                def enrich_and_tr(x):
             x["content"] = fetch_article_page(x["url"], x["content"])
             x["title"] = translate_ar(x["title"])
-            x["summary"] = translate_ar(x["summary"])
             x["content"] = translate_ar(x["content"])
+            if x["content"]:
+                x["summary"] = x["content"].replace("\n", " ")[:220]
+            else:
+                x["summary"] = translate_ar(x["summary"])
             x["category"] = smart_classify(x["title"], x["summary"], x["category"])
             return x
 
-        unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=35).map(enrich_and_tr, unique))
+        unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=6).map(enrich_and_tr, unique))
         os.makedirs("archive", exist_ok=True)
         day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
