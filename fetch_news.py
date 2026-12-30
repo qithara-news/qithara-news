@@ -565,8 +565,8 @@ if __name__ == "__main__":
     unique = [x for x in all_arts if not (x["id"] in seen or seen.add(x["id"]))][:250]
     print(f"Fetched {len(unique)} unique articles")
 
-    if len(unique) > 0:
-                def enrich_and_tr(x):
+        if len(unique) > 0:
+        def enrich_and_tr(x):
             x["content"] = fetch_article_page(x["url"], x["content"])
             x["title"] = translate_ar(x["title"])
             x["content"] = translate_ar(x["content"])
