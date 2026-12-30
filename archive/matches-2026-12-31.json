@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-31",
+  "leagues": [
+    {
+      "league": "🇸🇦 دوري روشن السعودي",
+      "matches": [
+        {
+          "home": "الاتفاق",
+          "away": "Al Fayha",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 04:10 م",
+          "timeDamascus": "04:10 م"
+        },
+        {
+          "home": "Al Kholood",
+          "away": "Al Hazem",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 06:10 م",
+          "timeDamascus": "06:10 م"
+        },
+        {
+          "home": "الاتحاد",
+          "away": "التعاون",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 08:00 م",
+          "timeDamascus": "08:00 م"
+        }
+      ]
+    }
+  ]
+}
