@@ -9,10 +9,10 @@
           "away": "Brentford",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-          "homeScore": "0",
-          "awayScore": "0",
+          "homeScore": "1",
+          "awayScore": "2",
           "state": "in",
-          "statusText": "🔴 مباشر (1')",
+          "statusText": "🔴 مباشر (HT)",
           "timeDamascus": "10:30 م"
         },
         {
@@ -23,7 +23,7 @@
           "homeScore": "0",
           "awayScore": "0",
           "state": "in",
-          "statusText": "🔴 مباشر (1')",
+          "statusText": "🔴 مباشر (HT)",
           "timeDamascus": "10:30 م"
         },
         {
@@ -31,10 +31,10 @@
           "away": "أرسنال",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-          "homeScore": "0",
-          "awayScore": "0",
+          "homeScore": "1",
+          "awayScore": "2",
           "state": "in",
-          "statusText": "🔴 مباشر (1')",
+          "statusText": "🔴 مباشر (HT)",
           "timeDamascus": "10:30 م"
         },
         {
@@ -42,10 +42,10 @@
           "away": "Sunderland",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-          "homeScore": "0",
+          "homeScore": "1",
           "awayScore": "0",
           "state": "in",
-          "statusText": "🔴 مباشر (1')",
+          "statusText": "🔴 مباشر (HT)",
           "timeDamascus": "10:30 م"
         },
         {
@@ -53,10 +53,10 @@
           "away": "Nottm Forest",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-          "homeScore": "0",
+          "homeScore": "2",
           "awayScore": "0",
           "state": "in",
-          "statusText": "🔴 مباشر (1')",
+          "statusText": "🔴 مباشر (HT)",
           "timeDamascus": "10:30 م"
         },
         {
@@ -66,8 +66,8 @@
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
           "homeScore": "0",
           "awayScore": "0",
-          "state": "pre",
-          "statusText": "⏰ 11:15 م",
+          "state": "in",
+          "statusText": "🔴 مباشر (8')",
           "timeDamascus": "11:15 م"
         },
         {
@@ -77,8 +77,8 @@
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
           "homeScore": "0",
           "awayScore": "0",
-          "state": "pre",
-          "statusText": "⏰ 11:15 م",
+          "state": "in",
+          "statusText": "🔴 مباشر (9')",
           "timeDamascus": "11:15 م"
         }
       ]
