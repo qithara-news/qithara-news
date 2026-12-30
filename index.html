@@ -2027,19 +2027,6 @@
         reactions.append(button);
       });
 
-      const share = document.createElement('button');
-      share.textContent = '🔗 نسخ رابط الخبر';
-      share.onclick = async () => {
-        const link = location.href.split('#')[0] + '#story-' + encodeURIComponent(item.id);
-        try {
-          await navigator.clipboard.writeText(link);
-          share.textContent = '✅ تم نسخ الرابط';
-        } catch {
-          prompt('انسخ الرابط:', link);
-        }
-      };
-      reactions.append(share);
-
       document.getElementById('article-modal').style.display = 'block';
 
       const currentRemote = (await fbGet('stats/articles/' + id + '/views')) || 0;
@@ -2510,7 +2497,7 @@ setInterval(function() {
   const dateSpan = footer.querySelector('span');
   if (dateSpan && typeof soloArticles !== 'undefined' && soloArticles[0]) {
     const rawDate = soloArticles[0].date || '';
-    dateSpan.innerHTML = '📅 ' + rawDate.split(' ')[0] + ' • ⏱️ ' + getLiveElapsedLabel(rawDate);
+    dateSpan.innerHTML = '📅 ' + rawDate.split(' ')[0] + (window.innerWidth <= 768 ? '<br>⏱️ ' : ' • ⏱️ ') + getLiveElapsedLabel(rawDate);
   }
   if (card.querySelector('.solo-actions-bar')) return;
   const liked = localStorage.getItem('solo_liked_v2') === '1';
