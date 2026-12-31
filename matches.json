@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T13:42:14.980594+00:00",
+  "updated": "2026-12-31T14:32:21.473669+00:00",
   "yesterday": {
     "date": "2026-12-30",
     "leagues": [
@@ -98,10 +98,10 @@
             "away": "Al Fayha",
             "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-            "homeScore": "1",
+            "homeScore": "2",
             "awayScore": "0",
             "state": "in",
-            "statusText": "🔴 مباشر (32')",
+            "statusText": "🔴 مباشر (63')",
             "timeDamascus": "04:10 م"
           },
           {
