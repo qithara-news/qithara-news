@@ -1158,6 +1158,292 @@
   .solo-footer { margin-top: 5px !important; padding-top: 5px !important; font-size: 8.5px !important; }
   .solo-action-btn { font-size: 8.5px !important; padding: 2px 5px !important; }
 }
+    /* ================= تنسيقات هيدر الموبايل الفاخر فقط ================= */
+.qithara-mobile-wrap {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-header-view {
+    display: none !important;
+  }
+
+  header {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .qithara-mobile-wrap {
+    display: block;
+    --gold-main: #d4af37;
+    --gold-light: #facc15;
+    --gold-bg: rgba(212, 175, 55, 0.16);
+    --gold-border: rgba(212, 175, 55, 0.55);
+    --header-bg: linear-gradient(180deg, #06131c 0%, #0a202d 55%, #050f16 100%);
+  }
+
+  .qithara-header {
+    position: relative;
+    background: var(--header-bg) !important;
+    padding: 12px 12px 15px;
+    overflow: hidden;
+    color: #ffffff;
+    direction: rtl;
+  }
+
+  /* خريطة العالم في خلفية الهيدر */
+  .qithara-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1000 500'%3E%3Cg fill='%23ffffff' fill-opacity='0.16'%3E%3Cpath d='M165,95 L235,85 L285,125 L265,185 L215,215 L180,195 L145,140 Z M265,245 L325,265 L345,335 L305,415 L275,395 L255,310 Z M455,95 L535,85 L565,135 L525,165 L465,155 Z M465,185 L545,185 L585,255 L545,355 L495,345 L465,265 Z M575,95 L765,85 L845,145 L815,225 L685,235 L585,185 Z M755,285 L835,285 L845,345 L775,355 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 118% auto;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* التوهج الذهبي خلف الشعار */
+  .qithara-header::after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 185px;
+    height: 185px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.32) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .qithara-header .m-header-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 0;
+  }
+
+  .icon-btn.menu-sq {
+    border-radius: 10px;
+  }
+
+  .gold-pill-btn {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 18px;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fde68a;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .m-search-box-wrap {
+    display: none;
+    margin: 8px 0;
+    position: relative;
+    z-index: 5;
+  }
+  .m-search-box-wrap.active {
+    display: block;
+  }
+  .m-search-box-wrap input {
+    width: 100%;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(6, 19, 28, 0.95);
+    border: 1px solid var(--gold-main);
+    color: #fff;
+    padding: 0 12px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .brand-center {
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 14px;
+  }
+
+  .logo-ring {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: #fdfbf7;
+    border: 2.5px solid var(--gold-main);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .logo-ring img {
+    width: 86%;
+    height: 86%;
+    object-fit: contain;
+  }
+
+  .site-title {
+    font-size: 27px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .site-en {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-main);
+    letter-spacing: 1.5px;
+    margin: 3px 0 4px;
+  }
+
+  .site-en::before,
+  .site-en::after {
+    content: "";
+    width: 20px;
+    height: 1px;
+    background: var(--gold-main);
+    opacity: 0.75;
+  }
+
+  .site-subtitle {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-bottom: 9px;
+  }
+
+  .stats-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
+
+  .stats-pill .star {
+    color: var(--gold-light);
+  }
+
+  /* بطاقات أسعار الصرف والذهب الزجاجية */
+  .rates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .rate-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 12px;
+    padding: 8px 5px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  }
+
+  .rate-card.usd { border-color: rgba(52, 211, 153, 0.55); }
+  .rate-card.eur { border-color: rgba(56, 189, 248, 0.55); }
+  .rate-card.gold {
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border-color: rgba(250, 204, 21, 0.58);
+  }
+
+  .rate-label {
+    font-size: 10.5px;
+    color: #f1f5f9;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-weight: 600;
+  }
+
+  .rate-new {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .rate-card.usd .rate-new { color: #34d399; }
+  .rate-card.eur .rate-new { color: #38bdf8; }
+  .rate-card.gold .rate-new { color: #facc15; }
+
+  .rate-old {
+    font-size: 10px;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  .gold-divider {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, #926c15 0%, #facc15 50%, #926c15 100%);
+    box-shadow: 0 1px 8px rgba(250, 204, 21, 0.35);
+  }
+}
   </style>
 </head>
 
@@ -1222,45 +1508,190 @@
   </aside>
 
   <header>
-    <div class="header-inner">
-      <div class="header-row-1">
-        <div class="brand-wrap">
-          <button class="menu-trigger" onclick="toggleSidebar(true)" title="القائمة والإعدادات">☰</button>
-          <div class="brand-titles">
-            <h1 style="display:flex; align-items:center; gap:10px; margin:0;">
-              <img src="Logo.png" alt="قيثارة نيوز" class="site-logo" />
-              <span>قيثارة نيوز | Qithara News</span>
-            </h1>
-            <p>صدى المواقع الإخبارية | السورية والعالمية</p>
-          </div>
-          
-        </div>
-        <div class="header-top-actions">
-          <div class="glass-pill" onclick="openStatsModal()" title="عرض إحصائيات الزوار والمقيمين">
-            <span>📊 الزوار والتقييمات:</span>
-            <b id="header-rating-summary">👥 0 | ⭐ 0.0 (0)</b>
-          </div>
-          <div class="glass-pill" onclick="toggleSidebar(true)" id="header-user-pill">
-            👤 تسجيل الدخول
-          </div>
-          <div class="glass-pill clock-pill" id="live-clock">دمشق --:--:--</div>
+  <!-- تصميم الكمبيوتر الأصلي كما هو تماماً -->
+  <div class="header-inner desktop-header-view">
+    <div class="header-row-1">
+      <div class="brand-wrap">
+        <button class="menu-trigger" onclick="toggleSidebar(true)" title="القائمة والإعدادات">☰</button>
+        <div class="brand-titles">
+          <h1 style="display:flex; align-items:center; gap:10px; margin:0;">
+            <img src="Logo.png" alt="قيثارة نيوز" class="site-logo" />
+            <span>قيثارة نيوز | Qithara News</span>
+          </h1>
+          <p>صدى المواقع الإخبارية | السورية والعالمية</p>
         </div>
       </div>
-
-      <div class="header-row-2">
-        <div class="tools-group">
-          <input type="text" id="search-box" class="search-input" placeholder="🔍 ابحث في الأخبار..." onkeyup="searchNews()" />
-          <button class="glass-pill" id="refresh-btn" onclick="manualRefreshAll()">🔄 تحديث الأخبار</button>
-          <button class="glass-pill" onclick="toggleDark()" id="dark-toggle">🌙 الوضع الليلي</button>
+      <div class="header-top-actions">
+        <div class="glass-pill" onclick="openStatsModal()" title="عرض إحصائيات الزوار والمقيمين">
+          <span>📊 الزوار والتقييمات:</span>
+          <b id="header-rating-summary">👥 0 | ⭐ 0.0 (0)</b>
         </div>
-        <div class="rates-strip">
-          <div class="rate-chip">💵 الدولار: <b id="rate-usd">جاري التحديث...</b></div>
-          <div class="rate-chip">💶 اليورو: <b id="rate-eur">جاري التحديث...</b></div>
-          <div class="rate-chip">🪙 غرام الذهب 21: <b id="rate-gold">جاري التحديث...</b></div>
+        <div class="glass-pill" onclick="toggleSidebar(true)" id="header-user-pill">
+          👤 تسجيل الدخول
         </div>
+        <div class="glass-pill clock-pill" id="live-clock">دمشق --:--:--</div>
       </div>
     </div>
-  </header>
+
+    <div class="header-row-2">
+      <div class="tools-group">
+        <input type="text" id="search-box" class="search-input" placeholder="🔍 ابحث في الأخبار..." onkeyup="searchNews()" />
+        <button class="glass-pill" id="refresh-btn" onclick="manualRefreshAll()">🔄 تحديث الأخبار</button>
+        <button class="glass-pill" onclick="toggleDark()" id="dark-toggle">🌙 الوضع الليلي</button>
+      </div>
+      <div class="rates-strip">
+        <div class="rate-chip">💵 الدولار: <b id="rate-usd">جاري التحديث...</b></div>
+        <div class="rate-chip">💶 اليورو: <b id="rate-eur">جاري التحديث...</b></div>
+        <div class="rate-chip">🪙 غرام الذهب 21: <b id="rate-gold">جاري التحديث...</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- تصميم الموبايل الفاخر -->
+  <div class="qithara-mobile-wrap">
+    <div class="qithara-header">
+      <div class="m-header-inner">
+        
+        <div class="top-controls">
+          <div class="controls-group">
+            <button class="icon-btn menu-sq" id="menuBtn" onclick="toggleSidebar(true)" aria-label="القائمة">☰</button>
+            <div class="gold-pill-btn" id="damascusClock">
+              <span>🕒</span>
+              <span id="clockText">دمشق --:--</span>
+            </div>
+          </div>
+
+          <div class="controls-group">
+            <button class="gold-pill-btn" id="userBtn" onclick="toggleSidebar(true)">
+              <span id="mUserName">تسجيل الدخول</span>
+              <span>👤</span>
+            </button>
+            <button class="icon-btn" id="themeToggle" onclick="toggleDark(); syncMobileHeader();" aria-label="تبديل الوضع" title="الوضع النهاري / الليلي">☀️</button>
+            <button class="icon-btn" id="searchBtn" onclick="toggleMobileSearchBox()" aria-label="بحث">🔍</button>
+          </div>
+        </div>
+
+        <div class="m-search-box-wrap" id="mSearchWrap">
+          <input type="text" id="mSearchInput" placeholder="🔍 ابحث في الأخبار..." onkeyup="document.getElementById('search-box').value = this.value; searchNews();" />
+        </div>
+
+        <div class="brand-center">
+          <div class="logo-ring">
+            <img src="Logo.png" alt="شعار قيثارة نيوز">
+          </div>
+          <h1 class="site-title">قيثارة نيوز</h1>
+          <div class="site-en">QITHARA NEWS</div>
+          <p class="site-subtitle">صدى المواقع الإخبارية | السورية والعالمية</p>
+          
+          <div class="stats-pill" onclick="openStatsModal()" id="mStatsPill">
+            <span>👥 الزوار والتقييمات: <strong id="visitorCount">0</strong></span>
+            <span>|</span>
+            <span><span class="star">★</span> <strong id="mRatingVal">0.0 (0)</strong></span>
+          </div>
+        </div>
+
+        <div class="rates-grid">
+          <div class="rate-card usd">
+            <div class="rate-label">💵 الدولار الأمريكي</div>
+            <div class="rate-new" id="usdNew">جاري التحديث...</div>
+            <div class="rate-old" id="usdOld">-- ل.س قديمة</div>
+          </div>
+
+          <div class="rate-card eur">
+            <div class="rate-label">💶 اليورو الأوروبي</div>
+            <div class="rate-new" id="eurNew">جاري التحديث...</div>
+            <div class="rate-old" id="eurOld">-- ل.س قديمة</div>
+          </div>
+
+          <div class="rate-card gold">
+            <div class="rate-label">🪙 غرام الذهب عيار 21</div>
+            <div class="rate-new" id="goldNew">جاري التحديث...</div>
+            <div class="rate-old" id="goldOld">-- ل.س قديمة</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="gold-divider"></div>
+  </div>
+</header>
+
+<script>
+  function toggleMobileSearchBox() {
+    const wrap = document.getElementById('mSearchWrap');
+    wrap.classList.toggle('active');
+    if (wrap.classList.contains('active')) {
+      document.getElementById('mSearchInput').focus();
+    }
+  }
+
+  function updateDamascusClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-GB', {
+      timeZone: 'Asia/Damascus',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    const el = document.getElementById('clockText');
+    if (el) el.textContent = `دمشق ${timeStr}`;
+  }
+
+  function syncMobileHeader() {
+    const isLight = document.body.classList.contains('light-mode') || document.body.classList.contains('light');
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.textContent = isLight ? '🌙' : '☀️';
+
+    const desktopUser = document.getElementById('header-user-pill');
+    const mobileUser = document.getElementById('mUserName');
+    if (desktopUser && mobileUser) {
+      mobileUser.textContent = desktopUser.textContent.replace('👤', '').trim();
+    }
+
+    const desktopStats = document.getElementById('header-rating-summary');
+    if (desktopStats) {
+      const text = desktopStats.textContent.replace('👥', '').trim();
+      const parts = text.split('|');
+      if (parts.length === 2) {
+        document.getElementById('visitorCount').textContent = parts[0].trim();
+        document.getElementById('mRatingVal').textContent = parts[1].replace('⭐', '').trim();
+      }
+    }
+
+    const mapRate = (srcId, newId, oldId) => {
+      const src = document.getElementById(srcId);
+      if (!src) return;
+      const txt = src.textContent.trim();
+      if (!txt || txt.includes('جاري')) return;
+
+      const numMatch = txt.replace(/,/g, '').match(/[\d.]+/);
+      if (numMatch) {
+        const val = parseFloat(numMatch[0]);
+        if ((newId !== 'goldNew' && val > 500) || (newId === 'goldNew' && val > 50000)) {
+          const newVal = (val / 100).toLocaleString('en-US', { minimumFractionDigits: newId === 'goldNew' ? 0 : 2, maximumFractionDigits: 2 });
+          const oldVal = Math.round(val).toLocaleString('en-US');
+          document.getElementById(newId).textContent = `${newVal} ${newId === 'goldNew' ? 'ل.س جديدة' : 'جديدة'}`;
+          document.getElementById(oldId).textContent = `${oldVal} ل.س قديمة`;
+        } else {
+          const newVal = val.toLocaleString('en-US', { minimumFractionDigits: newId === 'goldNew' ? 0 : 2, maximumFractionDigits: 2 });
+          const oldVal = Math.round(val * 100).toLocaleString('en-US');
+          document.getElementById(newId).textContent = `${newVal} ${newId === 'goldNew' ? 'ل.س جديدة' : 'جديدة'}`;
+          document.getElementById(oldId).textContent = `${oldVal} ل.س قديمة`;
+        }
+      }
+    };
+
+    mapRate('rate-usd', 'usdNew', 'usdOld');
+    mapRate('rate-eur', 'eurNew', 'eurOld');
+    mapRate('rate-gold', 'goldNew', 'goldOld');
+  }
+
+  updateDamascusClock();
+  syncMobileHeader();
+  setInterval(() => {
+    updateDamascusClock();
+    syncMobileHeader();
+  }, 1500);
+</script>
 
   <nav id="nav-bar">
     <button class="active" onclick="filterCategory('الكل', this)">الرئيسية</button>
