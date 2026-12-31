@@ -1,0 +1,59 @@
+{
+  "date": "2027-01-01",
+  "leagues": [
+    {
+      "league": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي الممتاز",
+      "matches": [
+        {
+          "home": "Leeds",
+          "away": "Everton",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 11:00 م",
+          "timeDamascus": "11:00 م"
+        }
+      ]
+    },
+    {
+      "league": "🇸🇦 دوري روشن السعودي",
+      "matches": [
+        {
+          "home": "Abha",
+          "away": "الفتح",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 03:50 م",
+          "timeDamascus": "03:50 م"
+        },
+        {
+          "home": "Neom SC",
+          "away": "الأهلي",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 05:00 م",
+          "timeDamascus": "05:00 م"
+        },
+        {
+          "home": "النصر",
+          "away": "الهلال",
+          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "homeScore": "0",
+          "awayScore": "0",
+          "state": "pre",
+          "statusText": "⏰ 07:30 م",
+          "timeDamascus": "07:30 م"
+        }
+      ]
+    }
+  ]
+}
