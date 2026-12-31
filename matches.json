@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:31:32.491177+00:00",
+  "updated": "2026-12-31T19:25:31.347956+00:00",
   "yesterday": {
     "date": "2026-12-30",
     "leagues": [
@@ -120,10 +120,10 @@
             "away": "التعاون",
             "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-            "homeScore": "1",
-            "awayScore": "1",
-            "state": "in",
-            "statusText": "🔴 مباشر (68')",
+            "homeScore": "2",
+            "awayScore": "2",
+            "state": "post",
+            "statusText": "انتهت",
             "timeDamascus": "08:00 م"
           }
         ]

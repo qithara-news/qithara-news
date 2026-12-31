@@ -31,10 +31,10 @@
           "away": "التعاون",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-          "homeScore": "1",
-          "awayScore": "1",
-          "state": "in",
-          "statusText": "🔴 مباشر (68')",
+          "homeScore": "2",
+          "awayScore": "2",
+          "state": "post",
+          "statusText": "انتهت",
           "timeDamascus": "08:00 م"
         }
       ]
