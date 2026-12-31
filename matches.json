@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T16:15:51.792181+00:00",
+  "updated": "2026-12-31T17:12:51.657320+00:00",
   "yesterday": {
     "date": "2026-12-30",
     "leagues": [
@@ -109,10 +109,10 @@
             "away": "Al Hazem",
             "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-            "homeScore": "0",
-            "awayScore": "1",
-            "state": "in",
-            "statusText": "🔴 مباشر (HT)",
+            "homeScore": "1",
+            "awayScore": "3",
+            "state": "post",
+            "statusText": "انتهت",
             "timeDamascus": "06:10 م"
           },
           {
@@ -122,8 +122,8 @@
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
             "homeScore": "0",
             "awayScore": "0",
-            "state": "pre",
-            "statusText": "⏰ 08:00 م",
+            "state": "in",
+            "statusText": "🔴 مباشر (11')",
             "timeDamascus": "08:00 م"
           }
         ]
