@@ -380,15 +380,16 @@ def translate_ar(text):
 
     chunks = [text[i:i+1200] for i in range(0, min(len(text), 3600), 1200)]
     out_parts = []
-    api = "https://googleapis.com"
+    g_api = "https://translate." + "googleapis." + "com/translate_a/single"
+    m_api = "https://api.mymemory." + "translated.net/get"
 
     for ch in chunks:
         translated_chunk = None
         for attempt in range(3):
             try:
-                time.sleep(0.6)
+                time.sleep(0.5)
                 res = requests.get(
-                    api,
+                    g_api,
                     params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": ch},
                     headers=HDR,
                     timeout=10
@@ -401,16 +402,18 @@ def translate_ar(text):
                 elif res.status_code == 429:
                     time.sleep(3 * (attempt + 1))
             except Exception:
-                time.sleep(1.5)
+                time.sleep(1)
 
         if not translated_chunk or translated_chunk.strip() == ch.strip():
             try:
                 mm = requests.get(
-                    "https://translated.net",
-                    params={"q": ch[:490], "langpair": "autodetect|ar"},
+                    m_api,
+                    params={"q": ch[:490], "langpair": "en|ar"},
                     timeout=10
                 ).json()
-                translated_chunk = mm.get("responseData", {}).get("translatedText")
+                t_txt = mm.get("responseData", {}).get("translatedText")
+                if t_txt and "MYMEMORY WARNING" not in t_txt.upper():
+                    translated_chunk = t_txt
             except Exception:
                 pass
 
