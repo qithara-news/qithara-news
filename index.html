@@ -3783,8 +3783,12 @@ setInterval(function() {
     const res = await fetch('crossword.json?t=' + Date.now(), { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
-      if (data && data.today && data.yesterday) {
-        window.DYNAMIC_CW_DATA = data;
+      if (data && data.today) {
+    window.DYNAMIC_CW_DATA = {
+        date: data.date,
+        today: data.today,
+        yesterday: data.yesterday || data.today
+    };
       }
     }
   } catch (e) {}
