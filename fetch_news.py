@@ -616,7 +616,7 @@ def fetch_wikipedia_clues(target_count=45):
                     continue
 
                 nw = normalize_ar_word(raw_title)
-                if not (3 <= len(nw) <= 8) or nw in seen_words:
+                if not (2 <= len(nw) <= 9) or nw in seen_words:
                     continue
 
                 # استخراج جملة تعريفية واضحة ومفيدة وتحتاج تفكيراً
@@ -643,12 +643,12 @@ def fetch_wikipedia_clues(target_count=45):
 
     return wiki_items
 
-def generate_valid_crossword(size=8):
+def generate_valid_crossword(size=10):
     words_pool = fetch_wikipedia_clues(50)
     best_puzzle = None
     best_score = -1
 
-    for _ in range(90):
+    for _ in range(200):
         grid = [["#" for _ in range(size)] for _ in range(size)]
         placed = []
         pool = words_pool[:]
@@ -662,7 +662,7 @@ def generate_valid_crossword(size=8):
         placed.append({"word": first_nw, "dir": "across", "r": start_r, "c": start_c, "clue": first_clue})
 
         for nw, raw_w, clue in pool:
-            if len(placed) >= 12:
+            if len(placed) >= 18:
                 break
             placed_flag = False
             random.shuffle(placed)
@@ -770,8 +770,8 @@ def update_daily_crossword():
     if existing.get("date") == today_str and existing.get("today"):
         return
 
-    yesterday_puzzle = existing.get("today") or generate_valid_crossword(8)
-    today_puzzle = generate_valid_crossword(8)
+    yesterday_puzzle = existing.get("today") or generate_valid_crossword(10)
+    today_puzzle = generate_valid_crossword(10)
 
     out_data = {
         "date": today_str,
