@@ -45,6 +45,6 @@ jobs:
             echo "No changes"
           else
             git commit -m "Update latest news, rates and archive"
-            git pull --rebase origin main
+            git pull --rebase origin test
             git push
           fi
