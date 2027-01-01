@@ -562,16 +562,29 @@ def grab_feed(item):
 FALLBACK_CW_BANK = [
     ("دمشق", "أقدم عاصمة مأهولة في التاريخ وعاصمة سوريا"),
     ("تدمر", "لؤلؤة البادية السورية ومملكة زنوبيا"),
+    ("اوغاريت", "مملكة أثرية على الساحل السوري اكتُشفت فيها أقدم أبجدية"),
     ("المريخ", "يُعرف بالكوكب الأحمر في مجموعتنا الشمسية"),
     ("المتنبي", "شاعر العرب الأكبر وصاحب الخيل والليل والبيداء"),
-    ("الخوارزمي", "عالم مسلم مؤسس علم الجبر"),
+    ("المعري", "شاعر وفيلسوف سوري لُقّب برهين المحبسين"),
+    ("الخوارزمي", "عالم مسلم مؤسس علم الجبر ومنه اشتُق اسم الخوارزمية"),
     ("الزئبق", "المعدن الوحيد السائل في درجة حرارة الغرفة"),
-    ("ايفرست", "أعلى قمة جبلية في العالم"),
-    ("البوصلة", "أداة لتحديد الاتجاهات الجغرافية الأربعة"),
-    ("الاندلس", "الاسم التاريخي لشبه الجزيرة الإيبيرية قديماً"),
+    ("ايفرست", "أعلى قمة جبلية في العالم ضمن سلسلة الهملايا"),
+    ("ماريانا", "أعمق خندق محيطي معروف في القشرة الأرضية"),
+    ("البوصلة", "أداة ملاحية لتحديد الاتجاهات الجغرافية الأربعة"),
+    ("الاسطرلاب", "آلة فلكية قديمة طورها المسلمون لرصد مواقع النجوم"),
+    ("الاندلس", "الاسم التاريخي لشبه الجزيرة الإيبيرية في العصر الإسلامي"),
     ("الشطرنج", "لعبة ذهنية تُعرف بلعبة الملوك وتُلعب على 64 مربعاً"),
     ("نبتون", "أبعد كواكب المجموعة الشمسية عن الشمس"),
-    ("قرطبة", "عاصمة الخلافة الأموية في الأندلس")
+    ("قرطبة", "عاصمة الخلافة الأموية في الأندلس"),
+    ("البيروني", "عالم موسوعي قاس محيط الأرض بدقة مذهلة قديماً"),
+    ("النيتروجين", "الغاز الأكثر وفرة في الغلاف الجوي للأرض بنسبة 78%"),
+    ("الماراثون", "سباق جري طويل تبلغ مسافته 42.195 كيلومتراً"),
+    ("اثينا", "عاصمة اليونان ومهد الفلسفة والألعاب الأولمبية القديمة"),
+    ("القيروان", "أول مدينة إسلامية شُيدت في بلاد المغرب العربي"),
+    ("الزهرة", "أشد كواكب المجموعة الشمسية حرارة ويدور عكس اتجاه الأرض"),
+    ("انجل", "أعلى شلالات غير متقطعة في العالم وتقع في فنزويلا"),
+    ("عطارد", "أقرب الكواكب إلى الشمس وأصغرها حجماً"),
+    ("الفرات", "أطول نهر في غرب آسيا وينبع من مرتفعات أرمينيا")
 ]
 
 def normalize_ar_word(w):
@@ -580,13 +593,15 @@ def normalize_ar_word(w):
     w = w.replace("ة", "ه").replace("ى", "ي")
     return w
 
-def fetch_wikipedia_clues(target_count=45):
+def fetch_wikipedia_clues(target_count=180, excluded_words=None):
+    if excluded_words is None:
+        excluded_words = set()
     wiki_items = []
-    seen_words = set()
+    seen_words = set(excluded_words)
     api_url = "https://ar.wikipedia." + "org/w/api.php"
     headers = {"User-Agent": "QitharaNewsBot/1.0 (https://github.io)"}
 
-    for _ in range(3):  # 3 دفعات عشوائية من مقالات ويكيبيديا المعرفية
+    for _ in range(10):
         if len(wiki_items) >= target_count:
             break
         try:
@@ -595,7 +610,7 @@ def fetch_wikipedia_clues(target_count=45):
                 "format": "json",
                 "generator": "random",
                 "grnnamespace": 0,
-                "grnlimit": 30,
+                "grnlimit": 45,
                 "prop": "extracts",
                 "exintro": 1,
                 "explaintext": 1,
@@ -609,32 +624,28 @@ def fetch_wikipedia_clues(target_count=45):
                 raw_title = page.get("title", "").strip()
                 extract = page.get("extract", "").strip()
 
-                # استبعاد العناوين المركبة أو التواريخ أو القوائم
                 if "(" in raw_title or ":" in raw_title or any(ch.isdigit() for ch in raw_title):
                     continue
-                if " " in raw_title:  # كلمة واحدة فقط لتناسب الكلمات المتقاطعة
+                if " " in raw_title:
                     continue
 
                 nw = normalize_ar_word(raw_title)
                 if not (2 <= len(nw) <= 9) or nw in seen_words:
                     continue
 
-                # استخراج جملة تعريفية واضحة ومفيدة وتحتاج تفكيراً
-                if not extract or len(extract) < 25:
+                if not extract or len(extract) < 35:
                     continue
                 first_sentence = extract.split(".")[0].strip()
-                # إزالة الكلمة نفسها من التعريف حتى لا ينكشف الحل
                 clue_text = re.sub(re.escape(raw_title), "___", first_sentence)
                 clue_text = re.sub(r"\([^)]*\)", "", clue_text).strip()
                 clue_text = re.sub(r"\s+", " ", clue_text)
 
-                if 18 <= len(clue_text) <= 115 and "قد يشير" not in clue_text and "توضيح" not in clue_text:
+                if 28 <= len(clue_text) <= 135 and "قد يشير" not in clue_text and "توضيح" not in clue_text:
                     seen_words.add(nw)
                     wiki_items.append((nw, raw_title, clue_text))
         except Exception:
             pass
 
-    # دمج احتياطي ذكي لضمان كفاية الكلمات دائماً
     for raw_w, clue in FALLBACK_CW_BANK:
         nw = normalize_ar_word(raw_w)
         if nw not in seen_words:
@@ -643,31 +654,33 @@ def fetch_wikipedia_clues(target_count=45):
 
     return wiki_items
 
-def generate_valid_crossword(size=10):
-    words_pool = fetch_wikipedia_clues(90)
+def generate_valid_crossword(size=10, excluded_words=None):
+    words_pool = fetch_wikipedia_clues(180, excluded_words)
     best_puzzle = None
-    best_score = -1
+    best_score = -999999
 
-    for _ in range(500):
+    for _ in range(1500):
         grid = [["#" for _ in range(size)] for _ in range(size)]
         placed = []
         pool = words_pool[:]
         random.shuffle(pool)
-        pool.sort(key=lambda x: len(x[0]), reverse=True)
+        long_w = [w for w in pool if len(w[0]) >= 5]
+        short_w = [w for w in pool if len(w[0]) < 5]
+        pool = long_w + short_w
 
         first_nw, first_raw, first_clue = pool.pop(0)
-        start_r = 1
+        start_r = random.choice([0, 1])
         start_c = (size - len(first_nw)) // 2
         for i, ch in enumerate(first_nw):
             grid[start_r][start_c + i] = ch
         placed.append({"word": first_nw, "dir": "across", "r": start_r, "c": start_c, "clue": first_clue})
 
-        for _pass in range(2):
+        for _pass in range(3):
             for nw, raw_w, clue in pool:
-                if any(p["word"] == nw for p in placed):
-                    continue
                 if len(placed) >= 20:
                     break
+                if any(p["word"] == nw for p in placed):
+                    continue
                 placed_flag = False
                 random.shuffle(placed)
                 for p in placed:
@@ -734,9 +747,17 @@ def generate_valid_crossword(size=10):
                                 placed_flag = True
                                 break
 
-        if len(placed) > best_score:
-            best_score = len(placed)
+        black_cells = sum(row.count("#") for row in grid)
+        black_ratio = black_cells / (size * size)
+        ratio_penalty = abs(black_ratio - 0.225) * 100
+        score = (len(placed) * 15) - ratio_penalty
+
+        if score > best_score:
+            best_score = score
             best_puzzle = (grid, placed)
+
+        if len(placed) == 20 and 0.20 <= black_ratio <= 0.25:
+            break
 
     grid, placed = best_puzzle
     starts = sorted(list({(p["r"], p["c"]) for p in placed}))
@@ -757,23 +778,8 @@ def generate_valid_crossword(size=10):
         "rows": size,
         "cols": size,
         "grid": ["".join(row) for row in grid],
-        "clues": clues_out
-    }
-    for p in sorted(placed, key=lambda x: (num_lookup[(x["r"], x["c"])], 0 if x["dir"] == "across" else 1)):
-        clues_out.append({
-            "num": num_lookup[(p["r"], p["c"])],
-            "dir": p["dir"],
-            "r": p["r"],
-            "c": p["c"],
-            "text": p["clue"]
-        })
-
-    return {
-        "title": "تحدي قيثارة اليومي (ويكيبيديا)",
-        "rows": size,
-        "cols": size,
-        "grid": ["".join(row) for row in grid],
-        "clues": clues_out
+        "clues": clues_out,
+        "words": [p["word"] for p in placed]
     }
 
 def update_daily_crossword():
@@ -783,23 +789,34 @@ def update_daily_crossword():
     existing = {}
     if os.path.exists("crossword.json"):
         try:
-            existing = json.load(open("crossword.json", "r", encoding="utf-8"))
+                        existing = json.load(open("crossword.json", "r", encoding="utf-8"))
         except Exception:
             existing = {}
 
     if existing.get("date") == today_str and existing.get("today"):
         return
 
-    yesterday_puzzle = existing.get("today") or generate_valid_crossword(10)
-    today_puzzle = generate_valid_crossword(10)
+    used_words = list(existing.get("used_words", []))
+    excluded_set = set(used_words)
+
+    yesterday_puzzle = existing.get("today")
+    if not yesterday_puzzle:
+        yesterday_puzzle = generate_valid_crossword(10, excluded_set)
+        excluded_set.update(yesterday_puzzle.get("words", []))
+        used_words.extend(yesterday_puzzle.get("words", []))
+
+    today_puzzle = generate_valid_crossword(10, excluded_set)
+    used_words.extend(today_puzzle.get("words", []))
+    used_words = used_words[-1500:]
 
     out_data = {
         "date": today_str,
         "today": today_puzzle,
-        "yesterday": yesterday_puzzle
+        "yesterday": yesterday_puzzle,
+        "used_words": used_words
     }
     json.dump(out_data, open("crossword.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(f"Generated Wikipedia daily crossword for {today_str} with {len(today_puzzle['clues'])} clues")
+    print(f"Generated unique daily crossword for {today_str} with {len(today_puzzle['clues'])} clues")
 
 if __name__ == "__main__":
     update_rates()
