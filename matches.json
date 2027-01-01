@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T12:42:43.171370+00:00",
+  "updated": "2027-01-01T13:40:51.200881+00:00",
   "yesterday": {
     "date": "2026-12-31",
     "leagues": [
@@ -70,10 +70,10 @@
             "away": "الفتح",
             "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
-            "homeScore": "0",
+            "homeScore": "2",
             "awayScore": "0",
-            "state": "pre",
-            "statusText": "⏰ 03:50 م",
+            "state": "in",
+            "statusText": "🔴 مباشر (HT)",
             "timeDamascus": "03:50 م"
           },
           {
