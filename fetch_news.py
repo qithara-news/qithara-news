@@ -605,12 +605,12 @@ def clean_wiki_clue(title, extract):
 
     if any(bw in first_sent for bw in BAD_CLUE_WORDS):
         return None
-    if len(first_sent) < 14 or len(first_sent) > 95:
+    if len(first_sent) < 8 or len(first_sent) > 95:
         return None
 
     clue = re.sub(re.escape(title), '___', first_sent, flags=re.IGNORECASE).strip()
     clue = re.sub(r'^___\s*(هو|هي|هم|تعد|يعد|تعتبر|يعتبر)\s+', '', clue).strip()
-    if not clue or clue == '___' or len(clue) < 10:
+    if not clue or clue == '___' or len(clue) < 6:
         return None
     return clue
 
@@ -913,18 +913,16 @@ def _fetch_wiki_query(params):
         pass
     return res
 
-def fetch_wiki_massive_parallel():
+ef fetch_wiki_massive_parallel():
     tasks = []
-    # 30 دفعة عشوائية من كل مجالات ويكيبيديا
-    for _ in range(30):
+    for _ in range(80):
         tasks.append({
             'action': 'query', 'generator': 'random', 'grnnamespace': 0,
             'grnfilterredir': 'nonredirects', 'grnlimit': 50,
             'prop': 'extracts', 'exintro': 1, 'explaintext': 1,
             'exsentences': 1, 'format': 'json'
         })
-    # 20 تصنيفاً متنوعاً من مجالات الحياة
-    for cat in random.sample(LIFE_TOPICS, min(20, len(LIFE_TOPICS))):
+    for cat in LIFE_TOPICS:
         tasks.append({
             'action': 'query', 'generator': 'categorymembers',
             'gcmtitle': cat, 'gcmtype': 'page', 'gcmlimit': 50,
@@ -933,9 +931,9 @@ def fetch_wiki_massive_parallel():
         })
 
     combined = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=15) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=25) as ex:
         futures = [ex.submit(_fetch_wiki_query, p) for p in tasks]
-        for fut in concurrent.futures.as_completed(futures, timeout=20):
+        for fut in concurrent.futures.as_completed(futures, timeout=25):
             try:
                 combined.update(fut.result())
             except Exception:
