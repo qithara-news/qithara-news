@@ -913,7 +913,7 @@ def _fetch_wiki_query(params):
         pass
     return res
 
-ef fetch_wiki_massive_parallel():
+def fetch_wiki_massive_parallel():
     tasks = []
     for _ in range(80):
         tasks.append({
