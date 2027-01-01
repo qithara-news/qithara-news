@@ -3726,5 +3726,42 @@ setInterval(function() {
   }
 })();
 </script>
+  <script>
+(function() {
+  let hints = 3;
+  const origReveal = window.revealCwHint;
+  const origClear = window.clearCrossword;
+  const origSwitch = window.switchCwTab;
+
+  function updateBtn() {
+    const b = document.querySelector('.cw-btn.hint');
+    if (b) { b.textContent = `💡 كشف حرف (${hints})`; b.disabled = hints <= 0; b.style.opacity = hints > 0 ? '1' : '0.45'; }
+  }
+
+  window.revealCwHint = function() {
+    if (hints <= 0) return alert('⚠️ استنفدت محاولات كشف الحروف الـ 3!');
+    const inp = document.querySelector('#cwGrid input:focus') || document.querySelector('#cwGrid input.highlight-word:not(.correct)');
+    if (!inp || inp.value.trim() === inp.dataset.ans) return alert('اضغط على مربع فارغ أو خاطئ أولاً!');
+    inp.value = inp.dataset.ans; inp.classList.add('correct');
+    hints--; updateBtn();
+  };
+
+  window.clearCrossword = function() { if (origClear) origClear(); hints = 3; updateBtn(); };
+  window.switchCwTab = function(t) { if (origSwitch) origSwitch(t); if (t === 'today') { hints = 3; updateBtn(); } };
+
+  setInterval(() => {
+    const sb = document.getElementById('sidebar');
+    if (sb && !document.getElementById('cw-sb-btn')) {
+      const btn = document.createElement('div');
+      btn.id = 'cw-sb-btn';
+      btn.className = 'sidebar-item';
+      btn.style.cssText = 'cursor:pointer; color:#fde047; font-weight:800; padding:11px 14px; margin:8px 14px; border-radius:10px; background:rgba(212,175,55,0.14); border:1px solid rgba(212,175,55,0.45);';
+      btn.innerHTML = '🧩 قسم الترفيه والألغاز';
+      btn.onclick = () => { if (typeof toggleSidebar === 'function') toggleSidebar(false); window.openCrossword(); };
+      sb.appendChild(btn);
+    }
+  }, 1000);
+})();
+</script>
 </body>
 </html>
