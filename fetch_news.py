@@ -805,39 +805,67 @@ def build_dynamic_crossword(word_dict, used_words):
         if 2 <= len(w) <= 10 and w not in used_words:
             by_len[len(w)].append((w, clue))
 
-    for _ in range(80):
+    # فهرسة سريعة حسب (الطول، الموضع، الحرف) لتسريع التقاطع 100 مرة
+    index_map = {}
+    for length, items in by_len.items():
+        for w, clue in items:
+            for pos, ch in enumerate(w):
+                index_map.setdefault((length, pos, ch), []).append((w, clue))
+
+    for _ in range(150):
         template, slots = generate_dynamic_grid(
             rows=10, cols=10, max_black_ratio=0.25, min_across=10, min_down=10
         )
         if not template:
             continue
 
-        slots.sort(key=lambda s: -s['len'])
         board = [['#' if ch == '#' else '' for ch in row] for row in template]
         placed = []
         used_in_puzzle = set()
+        remaining = list(slots)
         steps = [0]
 
-        def solve(idx):
+        def get_candidates(s):
+            constraints = []
+            for i in range(s['len']):
+                rr = s['r'] + (i if s['dir'] == 'down' else 0)
+                cc = s['c'] + (i if s['dir'] == 'across' else 0)
+                if board[rr][cc] != '':
+                    constraints.append((i, board[rr][cc]))
+            if not constraints:
+                cands = list(by_len.get(s['len'], []))
+                random.shuffle(cands)
+                return cands[:40]
+            # البدء بأصغر قائمة تطابق
+            sets = [set(index_map.get((s['len'], pos, ch), [])) for pos, ch in constraints]
+            sets.sort(key=len)
+            valid = [item for item in sets[0] if all(item in st for st in sets[1:])]
+            random.shuffle(valid)
+            return valid
+
+        def solve():
             steps[0] += 1
-            if steps[0] > 25000:
+            if steps[0] > 8000:
                 return False
-            if idx == len(slots):
+            if not remaining:
                 return True
-            s = slots[idx]
-            candidates = list(by_len.get(s['len'], []))
-            random.shuffle(candidates)
-            for w, clue in candidates:
-                if w in used_in_puzzle:
-                    continue
-                ok = True
-                for i, ch in enumerate(w):
-                    rr = s['r'] + (i if s['dir'] == 'down' else 0)
-                    cc = s['c'] + (i if s['dir'] == 'across' else 0)
-                    if board[rr][cc] != '' and board[rr][cc] != ch:
-                        ok = False
+
+            # اختيار الخانة الأكثر تقييداً أولاً (MRV)
+            best_idx = -1
+            best_cands = None
+            for idx, s in enumerate(remaining):
+                cands = get_candidates(s)
+                if not cands:
+                    return False
+                if best_cands is None or len(cands) < len(best_cands):
+                    best_cands = cands
+                    best_idx = idx
+                    if len(best_cands) <= 2:
                         break
-                if not ok:
+
+            s = remaining.pop(best_idx)
+            for w, clue in best_cands:
+                if w in used_in_puzzle:
                     continue
                 changed = []
                 for i, ch in enumerate(w):
@@ -848,15 +876,17 @@ def build_dynamic_crossword(word_dict, used_words):
                         changed.append((rr, cc))
                 used_in_puzzle.add(w)
                 placed.append((s, w, clue))
-                if solve(idx + 1):
+                if solve():
                     return True
                 placed.pop()
                 used_in_puzzle.remove(w)
                 for rr, cc in changed:
                     board[rr][cc] = ''
+
+            remaining.insert(best_idx, s)
             return False
 
-        if solve(0):
+        if solve():
             return board, placed
 
     return None, None
@@ -878,20 +908,19 @@ def update_daily_crossword():
         return
 
     auto_dict = existing.get('auto_dictionary', {})
-    new_random = fetch_random_wiki_batch(batches=12)
-    new_topics = fetch_topic_wiki_batch(topics_count=8)
-    auto_dict.update(new_random)
-    auto_dict.update(new_topics)
+    # سحب دفعة كبيرة ومتنوعة من ويكيبيديا العربية
+    auto_dict.update(fetch_random_wiki_batch(batches=20))
+    auto_dict.update(fetch_topic_wiki_batch(topics_count=15))
 
-    if len(auto_dict) > 4000:
-        keys_to_keep = list(auto_dict.keys())[-4000:]
+    if len(auto_dict) > 5000:
+        keys_to_keep = list(auto_dict.keys())[-5000:]
         auto_dict = {k: auto_dict[k] for k in keys_to_keep}
 
     used_words = set(existing.get('used_words', []))
     board, placed = build_dynamic_crossword(auto_dict, used_words)
 
     if not board:
-        auto_dict.update(fetch_random_wiki_batch(batches=15))
+        auto_dict.update(fetch_random_wiki_batch(batches=25))
         board, placed = build_dynamic_crossword(auto_dict, used_words)
 
     if not board:
@@ -899,13 +928,15 @@ def update_daily_crossword():
         board, placed = build_dynamic_crossword(auto_dict, used_words)
 
     if not board:
-        print("Could not generate dynamic crossword this run; will retry next hour.")
+        # حفظ القاموس المسحوب على الأقل حتى لا يضيع ولا يفشل git add
+        existing['auto_dictionary'] = auto_dict
+        with open('crossword.json', 'w', encoding='utf-8') as f:
+            json.dump(existing, f, ensure_ascii=False, indent=2)
+        print(f"Saved {len(auto_dict)} wiki words to dictionary; will retry grid next run.")
         return
 
     rows, cols = len(board), len(board[0])
-    start_cells = {}
-    for s, w, clue in placed:
-        start_cells[(s['r'], s['c'])] = True
+    start_cells = {(s['r'], s['c']): True for s, w, clue in placed}
 
     cell_num = {}
     counter = 1
@@ -915,8 +946,7 @@ def update_daily_crossword():
                 cell_num[(r, c)] = counter
                 counter += 1
 
-    across_list = []
-    down_list = []
+    across_list, down_list = [], []
     for s, w, clue in placed:
         num = cell_num[(s['r'], s['c'])]
         item = {
