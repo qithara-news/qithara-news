@@ -3457,6 +3457,7 @@ setInterval(function() {
       ? (cwTab === 'today' ? window.DYNAMIC_CW_DATA.today : window.DYNAMIC_CW_DATA.yesterday)
       : QITHARA_PUZZLES_8X8[puzzleIdx];
     const gridEl = document.getElementById('cwGrid');
+    gridEl.style.gridTemplateColumns = `repeat(${p.cols}, 1fr)`;
     gridEl.innerHTML = '';
 
     const numMap = {};
