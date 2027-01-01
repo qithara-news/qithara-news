@@ -842,7 +842,7 @@ def build_dynamic_crossword(word_dict, used_words):
                 changed = []
                 for i, ch in enumerate(w):
                     rr = s['r'] + (i if s['dir'] == 'down' else 0)
-                                        cc = s['c'] + (i if s['dir'] == 'across' else 0)
+                    cc = s['c'] + (i if s['dir'] == 'across' else 0)
                     if board[rr][cc] == '':
                         board[rr][cc] = ch
                         changed.append((rr, cc))
