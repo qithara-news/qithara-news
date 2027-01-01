@@ -36,10 +36,10 @@
           "away": "الأهلي",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
-          "homeScore": "1",
+          "homeScore": "2",
           "awayScore": "2",
-          "state": "in",
-          "statusText": "🔴 مباشر (72')",
+          "state": "post",
+          "statusText": "انتهت",
           "timeDamascus": "05:00 م"
         },
         {
