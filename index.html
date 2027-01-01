@@ -1444,6 +1444,251 @@
     box-shadow: 0 1px 8px rgba(250, 204, 21, 0.35);
   }
 }
+    /* ================= تنسيقات قسم الترفيه والكلمات المتقاطعة ================= */
+.cw-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 11, 17, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  direction: rtl;
+  box-sizing: border-box;
+}
+.cw-modal-overlay.active { display: flex; }
+
+.cw-box {
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #071722 0%, #0b2232 100%);
+  border: 1.5px solid #d4af37;
+  border-radius: 18px;
+  width: 95vw;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 12px;
+  color: #f8fafc;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+.cw-box * { box-sizing: border-box; }
+
+.cw-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.cw-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #facc15;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cw-close {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cw-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cw-tab {
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cw-tab.active {
+  background: linear-gradient(135deg, #d4af37 0%, #f59e0b 100%);
+  color: #06131c;
+  border-color: #fde047;
+}
+
+.cw-active-clue {
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fef08a;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cw-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 12px;
+  background: #040b11;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.cw-cell {
+  aspect-ratio: 1 / 1;
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.cw-cell.block {
+  background: #0f2536;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.cw-cell input {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(212, 175, 55, 0.4);
+  border-radius: 5px;
+  background: #ffffff;
+  color: #06131c;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+  padding: 0;
+}
+.cw-cell input.highlight-word { background: #fef9c3; border-color: #eab308; }
+.cw-cell input:focus { background: #fde047; border-color: #b45309; }
+.cw-cell input.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+.cw-cell input.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+.cw-cell input.solved-view { background: #f0fdf4; color: #15803d; border-color: #22c55e; }
+
+.cw-num {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 8px;
+  font-weight: 800;
+  color: #b45309;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.cw-btn {
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: none;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cw-btn.check { background: #10b981; color: #fff; }
+.cw-btn.hint { background: #f59e0b; color: #06131c; }
+.cw-btn.clear { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+.cw-btn.share { background: #0ea5e9; color: #fff; display: none; }
+
+.cw-win-box {
+  display: none;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid #34d399;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.cw-win-box input {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #d4af37;
+  background: #06131c;
+  color: #fff;
+  font-size: 13px;
+  margin-left: 6px;
+  outline: none;
+  max-width: 170px;
+}
+.cw-win-box button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #facc15;
+  color: #06131c;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cw-leaderboard-box {
+  display: none;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+.cw-lb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+}
+.cw-lb-row:last-child { border-bottom: none; }
+.cw-lb-rank { font-weight: 800; color: #facc15; width: 32px; }
+.cw-lb-name { flex: 1; font-weight: 700; color: #f8fafc; }
+.cw-lb-time { font-weight: 800; color: #34d399; direction: ltr; }
+
+.cw-clues-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 10px;
+  border-radius: 10px;
+}
+.cw-clues-col h4 {
+  color: #facc15;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(250, 204, 21, 0.25);
+  padding-bottom: 3px;
+}
+.cw-clue-item {
+  padding: 3px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+.cw-clue-item:hover { background: rgba(212, 175, 55, 0.2); color: #ffffff; }
+@media (max-width: 480px) { .cw-clues-list { grid-template-columns: 1fr; } }
   </style>
 </head>
 
@@ -2987,6 +3232,497 @@ setInterval(function() {
       }
       if (attempts > 30) clearInterval(finder);
     }, 350);
+  }
+})();
+</script>
+  <!-- نافذة قسم الترفيه والكلمات المتقاطعة الشاملة 8x8 -->
+<div class="cw-modal-overlay" id="cwModal" onclick="if(event.target===this) closeCrossword()">
+  <div class="cw-box">
+    <div class="cw-header">
+      <div class="cw-title">🧩 كلمات قيثارة المتقاطعة</div>
+      <button class="cw-close" onclick="closeCrossword()">✕ إغلاق</button>
+    </div>
+
+    <div class="cw-tabs">
+      <button class="cw-tab active" id="tabToday" onclick="switchCwTab('today')">📅 لغز اليوم</button>
+      <button class="cw-tab" id="tabYesterday" onclick="switchCwTab('yesterday')">✅ حل الأمس</button>
+      <button class="cw-tab" id="tabLeaderboard" onclick="switchCwTab('leaderboard')">🏆 المتصدرون</button>
+    </div>
+
+    <div id="cwPlayArea">
+      <div class="cw-active-clue">
+        <span id="cwClueText">اضغط على أي مربع للبدء...</span>
+        <span id="cwTimer" style="font-size:12px; color:#38bdf8; white-space:nowrap;">⏱️ 00:00</span>
+      </div>
+
+      <div class="cw-win-box" id="cwWinBox">
+        <div style="font-weight:800; color:#fde047; margin-bottom:8px;">🎉 بطل! سجّل اسمك في لوحة متصدري اليوم:</div>
+        <input type="text" id="cwPlayerName" placeholder="اكتب اسمك هنا..." />
+        <button onclick="submitCwScore()">حفظ الترتيب 🏆</button>
+      </div>
+
+      <div class="cw-grid" id="cwGrid"></div>
+
+      <div class="cw-actions" id="cwControls">
+        <button class="cw-btn check" onclick="checkCrossword()">✔️ تحقق من الحل</button>
+        <button class="cw-btn hint" onclick="revealCwHint()">💡 كشف حرف</button>
+        <button class="cw-btn clear" onclick="clearCrossword()">🔄 إعادة المحاولة</button>
+        <button class="cw-btn share" id="cwShareBtn" onclick="shareCwWin()">📤 مشاركة النتيجة</button>
+      </div>
+
+      <div class="cw-clues-list">
+        <div class="cw-clues-col">
+          <h4>⬅️ أفقياً</h4>
+          <div id="cwAcrossList"></div>
+        </div>
+        <div class="cw-clues-col">
+          <h4>⬇️ عمودياً</h4>
+          <div id="cwDownList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cw-leaderboard-box" id="cwLeaderboardArea">
+      <h4 style="color:#facc15; text-align:center; margin-bottom:10px;">🏆 أسرع الزوار حلاً للغز اليوم</h4>
+      <div id="cwLeaderboardList" style="text-align:center; color:#94a3b8; padding:15px;">جاري تحميل الترتيب...</div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const QITHARA_PUZZLES_8X8 = [
+    {
+      title: "الشبكة الشاملة - 1",
+      rows: 8, cols: 8,
+      grid: [
+        "دمشق#حلب",
+        "ج#قمر#ي#",
+        "ل#ي#ي#ر#",
+        "ة#ث#م#و#",
+        "#نار#تاج",
+        "بحر#فأس#",
+        "#و#نيل#م",
+        "قلم#شمس#"
+      ],
+      clues: [
+        { num: 1, dir: "across", r: 0, c: 0, text: "عاصمة سوريا وأقدم عاصمة مأهولة" },
+        { num: 2, dir: "across", r: 0, c: 5, text: "الشهباء وثاني أكبر المدن السورية" },
+        { num: 3, dir: "across", r: 1, c: 2, text: "جرم سماوي يدور حول الأرض" },
+        { num: 4, dir: "across", r: 4, c: 1, text: "ضد الماء وتشتعل بالحطب" },
+        { num: 5, dir: "across", r: 4, c: 5, text: "يضعه الملك على رأسه" },
+        { num: 6, dir: "across", r: 5, c: 0, text: "مسطح مائي مالح واسع" },
+        { num: 7, dir: "across", r: 5, c: 4, text: "أداة لقطع الأشجار" },
+        { num: 8, dir: "across", r: 6, c: 3, text: "أطول نهر في أفريقيا" },
+        { num: 9, dir: "across", r: 7, c: 0, text: "أداة للكتابة" },
+        { num: 10, dir: "across", r: 7, c: 4, text: "نجم مجموعتنا الشمسية" },
+        { num: 1, dir: "down", r: 0, c: 0, text: "نهر عظيم يمر في العراق" },
+        { num: 11, dir: "down", r: 0, c: 2, text: "اسم موقعنا الإخباري (دون تاء)" },
+        { num: 12, dir: "down", r: 0, c: 6, text: "عاصمة لبنان" },
+        { num: 13, dir: "down", r: 5, c: 1, text: "كائن يسبح في الماء" }
+      ]
+    },
+    {
+      title: "الشبكة الشاملة - 2",
+      rows: 8, cols: 8,
+      grid: [
+        "عرب#ذهب#",
+        "ل#ا#ه#ر#",
+        "م#ب#ر#د#",
+        "#شمس#ب##",
+        "سيف#عسل#",
+        "#ر#نهر#ي",
+        "وطن#حلم#",
+        "#ر#نور#ل"
+      ],
+      clues: [
+        { num: 1, dir: "across", r: 0, c: 0, text: "أمة لغتها الضاد" },
+        { num: 2, dir: "across", r: 0, c: 4, text: "معدن نفيس أصفر اللون" },
+        { num: 3, dir: "across", r: 3, c: 1, text: "تشرق صباحاً وتغيب مساءً" },
+        { num: 4, dir: "across", r: 4, c: 0, text: "سلاح الفارس قديماً" },
+        { num: 5, dir: "across", r: 4, c: 4, text: "يصنعه النحل وفيه شفاء" },
+        { num: 6, dir: "across", r: 5, c: 3, text: "مجرى مائي عذب" },
+        { num: 7, dir: "across", r: 6, c: 0, text: "البلد الذي ننتمي إليه" },
+        { num: 8, dir: "across", r: 6, c: 4, text: "ما يراه النائم" },
+        { num: 9, dir: "across", r: 7, c: 3, text: "ضد الظلام" },
+        { num: 1, dir: "down", r: 0, c: 0, text: "نقيض الجهل" },
+        { num: 10, dir: "down", r: 0, c: 2, text: "مدخل البيت" },
+        { num: 2, dir: "down", r: 0, c: 4, text: "مئة عام" },
+        { num: 11, dir: "down", r: 1, c: 6, text: "نهر دمشق الشهير" },
+        { num: 12, dir: "down", r: 5, c: 7, text: "نقيض النهار" }
+      ]
+    },
+    {
+      title: "الشبكة الشاملة - 3",
+      rows: 8, cols: 8,
+      grid: [
+        "شعر#فجر#",
+        "م#ي#م#ب#",
+        "س#ح#ل#ي#",
+        "#عين#ع##",
+        "كتاب#دار",
+        "#ر#صقر#ي",
+        "غاب#تاج#",
+        "#م#نحل#ح"
+      ],
+      clues: [
+        { num: 1, dir: "across", r: 0, c: 0, text: "كلام موزون ومقفّى" },
+        { num: 2, dir: "across", r: 0, c: 4, text: "بداية الصباح وأول الصلوات" },
+        { num: 3, dir: "across", r: 3, c: 1, text: "عضو الإبصار أو نبع الماء" },
+        { num: 4, dir: "across", r: 4, c: 0, text: "خير جليس في الزمان" },
+        { num: 5, dir: "across", r: 4, c: 5, text: "منزل أو مسكن" },
+        { num: 6, dir: "across", r: 5, c: 3, text: "طائر جارح حاد البصر" },
+        { num: 7, dir: "across", r: 6, c: 0, text: "سهل سوري خصب مشهور" },
+        { num: 8, dir: "across", r: 6, c: 4, text: "يضعه الملك على رأسه" },
+        { num: 9, dir: "across", r: 7, c: 3, text: "حشرة منتجة للعسل" },
+        { num: 1, dir: "down", r: 0, c: 0, text: "نجم النهار" },
+        { num: 10, dir: "down", r: 0, c: 2, text: "هواء متحرك" },
+        { num: 2, dir: "down", r: 0, c: 4, text: "سفينة الصحراء" },
+        { num: 11, dir: "down", r: 1, c: 6, text: "فصل الأزهار والاعتدال" }
+      ]
+    }
+  ];
+
+  let cwTab = 'today';
+  let cwCurrentDir = 'across';
+  let cwSelectedCell = { r: 0, c: 0 };
+  let cwSeconds = 0;
+  let cwTimerInt = null;
+  let cwScoreSaved = false;
+
+  function getDamascusDayKey() {
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const damascus = new Date(utc + (3600000 * 3));
+    return damascus.toISOString().split('T')[0];
+  }
+
+  function getDayIndex() {
+    const daysSinceEpoch = Math.floor((Date.now() + 10800000) / 86400000);
+    return daysSinceEpoch % QITHARA_PUZZLES_8X8.length;
+  }
+
+  window.openCrossword = function() {
+    const modal = document.getElementById('cwModal');
+    if (modal) {
+      modal.classList.add('active');
+      switchCwTab('today');
+    }
+  };
+
+  window.closeCrossword = function() {
+    const modal = document.getElementById('cwModal');
+    if (modal) modal.classList.remove('active');
+    clearInterval(cwTimerInt);
+  };
+  window.switchCwTab = function(tab) {
+    cwTab = tab;
+    document.getElementById('tabToday').classList.toggle('active', tab === 'today');
+    document.getElementById('tabYesterday').classList.toggle('active', tab === 'yesterday');
+    document.getElementById('tabLeaderboard').classList.toggle('active', tab === 'leaderboard');
+
+    const playArea = document.getElementById('cwPlayArea');
+    const lbArea = document.getElementById('cwLeaderboardArea');
+
+    if (tab === 'leaderboard') {
+      playArea.style.display = 'none';
+      lbArea.style.display = 'block';
+      loadCwLeaderboard();
+      return;
+    }
+
+    playArea.style.display = 'block';
+    lbArea.style.display = 'none';
+    document.getElementById('cwControls').style.display = tab === 'today' ? 'flex' : 'none';
+    document.getElementById('cwTimer').style.display = tab === 'today' ? 'inline' : 'none';
+    document.getElementById('cwWinBox').style.display = 'none';
+
+    clearInterval(cwTimerInt);
+    if (tab === 'today') {
+      cwSeconds = 0;
+      cwScoreSaved = false;
+      cwTimerInt = setInterval(() => {
+        cwSeconds++;
+        const m = String(Math.floor(cwSeconds / 60)).padStart(2, '0');
+        const s = String(cwSeconds % 60).padStart(2, '0');
+        document.getElementById('cwTimer').textContent = `⏱️ ${m}:${s}`;
+      }, 1000);
+    }
+    renderCrossword();
+  };
+
+  function renderCrossword() {
+    const todayIdx = getDayIndex();
+    const puzzleIdx = cwTab === 'today' ? todayIdx : (todayIdx - 1 + QITHARA_PUZZLES_8X8.length) % QITHARA_PUZZLES_8X8.length;
+    const p = QITHARA_PUZZLES_8X8[puzzleIdx];
+    const gridEl = document.getElementById('cwGrid');
+    gridEl.innerHTML = '';
+
+    const numMap = {};
+    p.clues.forEach(cl => { numMap[`${cl.r},${cl.c}`] = cl.num; });
+
+    for (let r = 0; r < p.rows; r++) {
+      for (let c = 0; c < p.cols; c++) {
+        const ch = p.grid[r][c];
+        const cell = document.createElement('div');
+        if (ch === '#') {
+          cell.className = 'cw-cell block';
+        } else {
+          cell.className = 'cw-cell';
+          if (numMap[`${r},${c}`]) {
+            const numSpan = document.createElement('span');
+            numSpan.className = 'cw-num';
+            numSpan.textContent = numMap[`${r},${c}`];
+            cell.appendChild(numSpan);
+          }
+          const inp = document.createElement('input');
+          inp.maxLength = 1;
+          inp.dataset.r = r;
+          inp.dataset.c = c;
+          inp.dataset.ans = ch;
+
+          if (cwTab === 'yesterday') {
+            inp.value = ch;
+            inp.readOnly = true;
+            inp.className = 'solved-view';
+          } else {
+            inp.addEventListener('focus', () => selectCwCell(r, c, p));
+            inp.addEventListener('click', () => {
+              if (cwSelectedCell.r === r && cwSelectedCell.c === c) {
+                cwCurrentDir = cwCurrentDir === 'across' ? 'down' : 'across';
+                selectCwCell(r, c, p);
+              }
+            });
+            inp.addEventListener('input', (e) => {
+              inp.classList.remove('correct', 'wrong');
+              if (e.target.value.trim()) moveNextCwCell(r, c);
+            });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Backspace' && !inp.value) movePrevCwCell(r, c);
+            });
+          }
+          cell.appendChild(inp);
+        }
+        gridEl.appendChild(cell);
+      }
+    }
+
+    const acrossEl = document.getElementById('cwAcrossList');
+    const downEl = document.getElementById('cwDownList');
+    acrossEl.innerHTML = '';
+    downEl.innerHTML = '';
+
+    p.clues.forEach(cl => {
+      const div = document.createElement('div');
+      div.className = 'cw-clue-item';
+      div.textContent = `${cl.num}. ${cl.text}`;
+      div.onclick = () => {
+        cwCurrentDir = cl.dir;
+        const targetInp = gridEl.querySelector(`input[data-r="${cl.r}"][data-c="${cl.c}"]`);
+        if (targetInp) targetInp.focus();
+      };
+      if (cl.dir === 'across') acrossEl.appendChild(div);
+      else downEl.appendChild(div);
+    });
+
+    document.getElementById('cwClueText').textContent = cwTab === 'yesterday'
+      ? `✅ حل لغز الأمس (${p.title})`
+      : `اختر مربعاً للبدء في (${p.title})`;
+  }
+
+  function selectCwCell(r, c, p) {
+    cwSelectedCell = { r, c };
+    document.querySelectorAll('#cwGrid input').forEach(i => i.classList.remove('highlight-word'));
+
+    let activeClue = null;
+    p.clues.forEach(cl => {
+      if (cl.dir !== cwCurrentDir) return;
+      if (cwCurrentDir === 'across' && cl.r === r && c >= cl.c) activeClue = cl;
+      else if (cwCurrentDir === 'down' && cl.c === c && r >= cl.r) activeClue = cl;
+    });
+
+    if (!activeClue) {
+      cwCurrentDir = cwCurrentDir === 'across' ? 'down' : 'across';
+      p.clues.forEach(cl => {
+        if (cl.dir !== cwCurrentDir) return;
+        if (cwCurrentDir === 'across' && cl.r === r && c >= cl.c) activeClue = cl;
+        else if (cwCurrentDir === 'down' && cl.c === c && r >= cl.r) activeClue = cl;
+      });
+    }
+
+    if (activeClue) {
+      document.getElementById('cwClueText').textContent = `${activeClue.num} (${cwCurrentDir === 'across' ? 'أفقي' : 'عمودي'}): ${activeClue.text}`;
+      let cr = activeClue.r, cc = activeClue.c;
+      while (cr < p.rows && cc < p.cols && p.grid[cr][cc] !== '#') {
+        const box = document.querySelector(`#cwGrid input[data-r="${cr}"][data-c="${cc}"]`);
+        if (box) box.classList.add('highlight-word');
+        if (cwCurrentDir === 'across') cc++; else cr++;
+      }
+    }
+  }
+
+  function moveNextCwCell(r, c) {
+    let nr = cwCurrentDir === 'down' ? r + 1 : r;
+    let nc = cwCurrentDir === 'across' ? c + 1 : c;
+    const next = document.querySelector(`#cwGrid input[data-r="${nr}"][data-c="${nc}"]`);
+    if (next) next.focus();
+  }
+
+  function movePrevCwCell(r, c) {
+    let pr = cwCurrentDir === 'down' ? r - 1 : r;
+    let pc = cwCurrentDir === 'across' ? c - 1 : c;
+    const prev = document.querySelector(`#cwGrid input[data-r="${pr}"][data-c="${pc}"]`);
+    if (prev) prev.focus();
+  }
+
+  window.checkCrossword = function() {
+    const inputs = document.querySelectorAll('#cwGrid input');
+    let allRight = true;
+    inputs.forEach(inp => {
+      const val = inp.value.trim().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+      const ans = inp.dataset.ans.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+      if (val === ans) {
+        inp.classList.add('correct');
+        inp.classList.remove('wrong');
+      } else {
+        inp.classList.add('wrong');
+        inp.classList.remove('correct');
+        allRight = false;
+      }
+    });
+
+    if (allRight) {
+      clearInterval(cwTimerInt);
+      document.getElementById('cwClueText').textContent = '🎉 أحسنت! لقد حللت اللغز الشامل بنجاح!';
+      document.getElementById('cwShareBtn').style.display = 'inline-block';
+      if (!cwScoreSaved) {
+        const winBox = document.getElementById('cwWinBox');
+        winBox.style.display = 'block';
+        const user = JSON.parse(localStorage.getItem('ghaba_user') || 'null');
+        if (user && user.name) {
+          document.getElementById('cwPlayerName').value = user.name;
+        }
+      }
+    }
+  };
+
+  window.revealCwHint = function() {
+    const focused = document.querySelector(`#cwGrid input[data-r="${cwSelectedCell.r}"][data-c="${cwSelectedCell.c}"]`);
+    if (focused) {
+      focused.value = focused.dataset.ans;
+      focused.classList.add('correct');
+      cwSeconds += 15;
+    }
+  };
+
+  window.clearCrossword = function() {
+    document.querySelectorAll('#cwGrid input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'wrong');
+    });
+    document.getElementById('cwShareBtn').style.display = 'none';
+    document.getElementById('cwWinBox').style.display = 'none';
+  };
+
+  window.submitCwScore = async function() {
+    if (cwScoreSaved) return;
+    const nameInp = document.getElementById('cwPlayerName');
+    const playerName = (nameInp.value || 'زائر قيثارة').trim().slice(0, 25);
+    const dayKey = getDamascusDayKey();
+    const payload = {
+      name: playerName,
+      seconds: cwSeconds,
+      timeLabel: document.getElementById('cwTimer').textContent.replace('⏱️', '').trim(),
+      ts: Date.now()
+    };
+
+    try {
+      if (typeof fbPost === 'function') {
+        await fbPost(`crossword/leaderboard/${dayKey}`, payload);
+      } else if (typeof FIREBASE_URL !== 'undefined') {
+        await fetch(`${FIREBASE_URL}/crossword/leaderboard/${dayKey}.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }
+      cwScoreSaved = true;
+      document.getElementById('cwWinBox').innerHTML = `<div style="color:#34d399; font-weight:800;">✅ تم تسجيل اسمك (${playerName}) في لوحة المتصدرين!</div>`;
+      setTimeout(() => switchCwTab('leaderboard'), 1000);
+    } catch (e) {
+      alert('تعذر الاتصال بقاعدة البيانات، حاول مجدداً.');
+    }
+  };
+
+  async function loadCwLeaderboard() {
+    const listEl = document.getElementById('cwLeaderboardList');
+    listEl.innerHTML = 'جاري تحميل الترتيب...';
+    const dayKey = getDamascusDayKey();
+    try {
+      const baseUrl = (typeof FIREBASE_URL !== 'undefined') ? FIREBASE_URL : 'https://firebasedatabase.app';
+      const res = await fetch(`${baseUrl}/crossword/leaderboard/${dayKey}.json?t=${Date.now()}`);
+      const data = await res.json();
+      if (!data) {
+        listEl.innerHTML = 'لم يقم أحد بحل لغز اليوم بعد.. كن أول المتصدرين! 🥇';
+        return;
+      }
+      const entries = Object.values(data).sort((a, b) => Number(a.seconds) - Number(b.seconds));
+      listEl.innerHTML = entries.slice(0, 20).map((item, idx) => {
+        const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+        return `<div class="cw-lb-row"><span class="cw-lb-rank">${medal}</span><span class="cw-lb-name">${typeof escapeHtml === 'function' ? escapeHtml(item.name) : item.name}</span><span class="cw-lb-time">⏱️ ${item.timeLabel}</span></div>`;
+      }).join('');
+    } catch (e) {
+      listEl.innerHTML = 'تعذر تحميل الترتيب حالياً.';
+    }
+  }
+
+  window.shareCwWin = function() {
+    const timeTxt = document.getElementById('cwTimer').textContent.replace('⏱️', '').trim();
+    const msg = `🧩 حللت لغز كلمات قيثارة المتقاطعة اليوم في وقت ${timeTxt}! نافسني على الصدارة الآن: ${window.location.origin}${window.location.pathname}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg);
+    alert('✅ تم نسخ نتيجتك للمشاركة!');
+  };
+
+  function injectEntertainmentMenu() {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && !document.getElementById('cw-sidebar-item')) {
+      const item = document.createElement('div');
+      item.id = 'cw-sidebar-item';
+      item.className = 'sidebar-item';
+      item.style.cssText = 'cursor:pointer; color:#fde047; font-weight:800;';
+      item.innerHTML = '🧩 ترفيه وألغاز (كلمات متقاطعة)';
+      item.onclick = function() {
+        if (typeof toggleSidebar === 'function') toggleSidebar(false);
+        window.openCrossword();
+      };
+      const matchesItem = Array.from(sidebar.querySelectorAll('.sidebar-item')).find(el => el.textContent.includes('مباريات اليوم'));
+      if (matchesItem && matchesItem.parentElement) {
+        matchesItem.parentElement.appendChild(item);
+      } else {
+        sidebar.appendChild(item);
+      }
+    }
+
+    const navItems = document.querySelectorAll('nav button, nav a, .nav-btn, .cat-btn');
+    if (navItems.length > 0 && !document.getElementById('cw-nav-item')) {
+      const lastNav = navItems[navItems.length - 1];
+      const clone = lastNav.cloneNode(true);
+      clone.id = 'cw-nav-item';
+      clone.removeAttribute('onclick');
+      clone.classList.remove('active');
+      clone.innerHTML = '🧩 ترفيه وألغاز';
+      clone.style.color = '#facc15';
+      clone.onclick = function(e) {
+        e.preventDefault();
+        window.openCrossword();
+      };
+      lastNav.parentElement.appendChild(clone);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectEntertainmentMenu);
+  } else {
+    injectEntertainmentMenu();
   }
 })();
 </script>
