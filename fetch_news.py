@@ -941,7 +941,7 @@ def fetch_wiki_massive_parallel():
             except Exception:
                 pass
     return combined
-    def is_connected(grid):
+def is_connected(grid):
     rows, cols = len(grid), len(grid[0])
     white_cells = [(r, c) for r in range(rows) for c in range(cols) if grid[r][c] != '#']
     if not white_cells:
