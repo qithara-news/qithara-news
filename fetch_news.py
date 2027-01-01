@@ -583,7 +583,7 @@ def normalize_ar_word(w):
 def fetch_wikipedia_clues(target_count=45):
     wiki_items = []
     seen_words = set()
-    api_url = "https://wikipedia.org"
+    api_url = "https://ar.wikipedia." + "org/w/api.php"
     headers = {"User-Agent": "QitharaNewsBot/1.0 (https://github.io)"}
 
     for _ in range(3):  # 3 دفعات عشوائية من مقالات ويكيبيديا المعرفية
