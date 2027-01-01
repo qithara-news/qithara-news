@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T21:03:01.740515+00:00",
+  "updated": "2027-01-01T21:41:38.510275+00:00",
   "yesterday": {
     "date": "2027-01-01",
     "leagues": [
@@ -14,7 +14,7 @@
             "homeScore": "3",
             "awayScore": "0",
             "state": "in",
-            "statusText": "🔴 مباشر (HT)",
+            "statusText": "🔴 مباشر (81')",
             "timeDamascus": "11:00 م"
           }
         ]
