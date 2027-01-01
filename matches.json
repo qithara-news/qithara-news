@@ -1,49 +1,6 @@
 {
-  "updated": "2027-01-01T20:18:30.927792+00:00",
+  "updated": "2027-01-01T21:03:01.740515+00:00",
   "yesterday": {
-    "date": "2026-12-31",
-    "leagues": [
-      {
-        "league": "🇸🇦 دوري روشن السعودي",
-        "matches": [
-          {
-            "home": "الاتفاق",
-            "away": "Al Fayha",
-            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
-            "homeScore": "2",
-            "awayScore": "1",
-            "state": "post",
-            "statusText": "انتهت",
-            "timeDamascus": "04:10 م"
-          },
-          {
-            "home": "Al Kholood",
-            "away": "Al Hazem",
-            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-            "homeScore": "1",
-            "awayScore": "3",
-            "state": "post",
-            "statusText": "انتهت",
-            "timeDamascus": "06:10 م"
-          },
-          {
-            "home": "الاتحاد",
-            "away": "التعاون",
-            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-            "homeScore": "2",
-            "awayScore": "2",
-            "state": "post",
-            "statusText": "انتهت",
-            "timeDamascus": "08:00 م"
-          }
-        ]
-      }
-    ]
-  },
-  "today": {
     "date": "2027-01-01",
     "leagues": [
       {
@@ -54,10 +11,10 @@
             "away": "Everton",
             "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-            "homeScore": "1",
+            "homeScore": "3",
             "awayScore": "0",
             "state": "in",
-            "statusText": "🔴 مباشر (18')",
+            "statusText": "🔴 مباشر (HT)",
             "timeDamascus": "11:00 م"
           }
         ]
@@ -102,7 +59,7 @@
       }
     ]
   },
-  "tomorrow": {
+  "today": {
     "date": "2027-01-02",
     "leagues": [
       {
@@ -391,6 +348,207 @@
             "state": "pre",
             "statusText": "⏰ 07:30 م",
             "timeDamascus": "07:30 م"
+          }
+        ]
+      }
+    ]
+  },
+  "tomorrow": {
+    "date": "2027-01-03",
+    "leagues": [
+      {
+        "league": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي الممتاز",
+        "matches": [
+          {
+            "home": "تشيلسي",
+            "away": "Newcastle",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 05:00 م",
+            "timeDamascus": "05:00 م"
+          },
+          {
+            "home": "Man City",
+            "away": "Spurs",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 07:30 م",
+            "timeDamascus": "07:30 م"
+          }
+        ]
+      },
+      {
+        "league": "🇪🇸 الدوري الإسباني",
+        "matches": [
+          {
+            "home": "Villarreal",
+            "away": "Sevilla",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 04:00 م",
+            "timeDamascus": "04:00 م"
+          },
+          {
+            "home": "ريال مدريد",
+            "away": "Getafe",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 06:15 م",
+            "timeDamascus": "06:15 م"
+          },
+          {
+            "home": "Málaga",
+            "away": "Elche",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 08:30 م",
+            "timeDamascus": "08:30 م"
+          },
+          {
+            "home": "Racing",
+            "away": "Athletic",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 08:30 م",
+            "timeDamascus": "08:30 م"
+          },
+          {
+            "home": "Celta Vigo",
+            "away": "Deportivo",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 11:00 م",
+            "timeDamascus": "11:00 م"
+          }
+        ]
+      },
+      {
+        "league": "🇮🇹 الدوري الإيطالي",
+        "matches": [
+          {
+            "home": "إنتر ميلان",
+            "away": "Sassuolo",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 02:30 م",
+            "timeDamascus": "02:30 م"
+          },
+          {
+            "home": "Como",
+            "away": "Lecce",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 05:00 م",
+            "timeDamascus": "05:00 م"
+          },
+          {
+            "home": "Udinese",
+            "away": "أتالانتا",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 05:00 م",
+            "timeDamascus": "05:00 م"
+          },
+          {
+            "home": "Parma",
+            "away": "نابولي",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 08:00 م",
+            "timeDamascus": "08:00 م"
+          },
+          {
+            "home": "Bologna",
+            "away": "يوفنتوس",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 10:45 م",
+            "timeDamascus": "10:45 م"
+          }
+        ]
+      },
+      {
+        "league": "🇫🇷 الدوري الفرنسي",
+        "matches": [
+          {
+            "home": "Le Mans",
+            "away": "ليون",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 05:00 م",
+            "timeDamascus": "05:00 م"
+          },
+          {
+            "home": "Lille",
+            "away": "Strasbourg",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 07:15 م",
+            "timeDamascus": "07:15 م"
+          },
+          {
+            "home": "Paris FC",
+            "away": "Le Havre AC",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 07:15 م",
+            "timeDamascus": "07:15 م"
+          },
+          {
+            "home": "Lens",
+            "away": "PSG",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+            "homeScore": "0",
+            "awayScore": "0",
+            "state": "pre",
+            "statusText": "⏰ 10:45 م",
+            "timeDamascus": "10:45 م"
           }
         ]
       }
