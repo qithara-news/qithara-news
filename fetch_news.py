@@ -644,91 +644,95 @@ def fetch_wikipedia_clues(target_count=45):
     return wiki_items
 
 def generate_valid_crossword(size=10):
-    words_pool = fetch_wikipedia_clues(50)
+    words_pool = fetch_wikipedia_clues(90)
     best_puzzle = None
     best_score = -1
 
-    for _ in range(200):
+    for _ in range(500):
         grid = [["#" for _ in range(size)] for _ in range(size)]
         placed = []
         pool = words_pool[:]
         random.shuffle(pool)
+        pool.sort(key=lambda x: len(x[0]), reverse=True)
 
         first_nw, first_raw, first_clue = pool.pop(0)
-        start_r = size // 2
+        start_r = 1
         start_c = (size - len(first_nw)) // 2
         for i, ch in enumerate(first_nw):
             grid[start_r][start_c + i] = ch
         placed.append({"word": first_nw, "dir": "across", "r": start_r, "c": start_c, "clue": first_clue})
 
-        for nw, raw_w, clue in pool:
-            if len(placed) >= 18:
-                break
-            placed_flag = False
-            random.shuffle(placed)
-            for p in placed:
-                if placed_flag:
+        for _pass in range(2):
+            for nw, raw_w, clue in pool:
+                if any(p["word"] == nw for p in placed):
+                    continue
+                if len(placed) >= 20:
                     break
-                new_dir = "down" if p["dir"] == "across" else "across"
-                for i, ch_existing in enumerate(p["word"]):
+                placed_flag = False
+                random.shuffle(placed)
+                for p in placed:
                     if placed_flag:
                         break
-                    er = p["r"] + (i if p["dir"] == "down" else 0)
-                    ec = p["c"] + (i if p["dir"] == "across" else 0)
+                    new_dir = "down" if p["dir"] == "across" else "across"
+                    for i, ch_existing in enumerate(p["word"]):
+                        if placed_flag:
+                            break
+                        er = p["r"] + (i if p["dir"] == "down" else 0)
+                        ec = p["c"] + (i if p["dir"] == "across" else 0)
 
-                    for j, ch_new in enumerate(nw):
-                        if ch_existing != ch_new:
-                            continue
-                        nr = er - (j if new_dir == "down" else 0)
-                        nc = ec - (j if new_dir == "across" else 0)
+                        for j, ch_new in enumerate(nw):
+                            if ch_existing != ch_new:
+                                continue
+                            nr = er - (j if new_dir == "down" else 0)
+                            nc = ec - (j if new_dir == "across" else 0)
 
-                        if nr < 0 or nc < 0:
-                            continue
-                        if new_dir == "across" and nc + len(nw) > size:
-                            continue
-                        if new_dir == "down" and nr + len(nw) > size:
-                            continue
-
-                        if new_dir == "across":
-                            if nc > 0 and grid[nr][nc - 1] != "#":
+                            if nr < 0 or nc < 0:
                                 continue
-                            if nc + len(nw) < size and grid[nr][nc + len(nw)] != "#":
+                            if new_dir == "across" and nc + len(nw) > size:
                                 continue
-                        else:
-                            if nr > 0 and grid[nr - 1][nc] != "#":
-                                continue
-                            if nr + len(nw) < size and grid[nr + len(nw)][nc] != "#":
+                            if new_dir == "down" and nr + len(nw) > size:
                                 continue
 
-                        can_place = True
-                        intersections = 0
-                        for k, c_char in enumerate(nw):
-                            cr = nr + (k if new_dir == "down" else 0)
-                            cc = nc + (k if new_dir == "across" else 0)
-                            curr = grid[cr][cc]
-                            if curr != "#":
-                                if curr != c_char:
-                                    can_place = False
-                                    break
-                                intersections += 1
+                            if new_dir == "across":
+                                if nc > 0 and grid[nr][nc - 1] != "#":
+                                    continue
+                                if nc + len(nw) < size and grid[nr][nc + len(nw)] != "#":
+                                    continue
                             else:
-                                if new_dir == "across":
-                                    if (cr > 0 and grid[cr - 1][cc] != "#") or (cr + 1 < size and grid[cr + 1][cc] != "#"):
-                                        can_place = False
-                                        break
-                                else:
-                                    if (cc > 0 and grid[cr][cc - 1] != "#") or (cc + 1 < size and grid[cr][cc + 1] != "#"):
-                                        can_place = False
-                                        break
+                                if nr > 0 and grid[nr - 1][nc] != "#":
+                                    continue
+                                if nr + len(nw) < size and grid[nr + len(nw)][nc] != "#":
+                                    continue
 
-                        if can_place and intersections >= 1:
+                            can_place = True
+                            intersections = 0
                             for k, c_char in enumerate(nw):
                                 cr = nr + (k if new_dir == "down" else 0)
                                 cc = nc + (k if new_dir == "across" else 0)
-                                grid[cr][cc] = c_char
-                            placed.append({"word": nw, "dir": new_dir, "r": nr, "c": nc, "clue": clue})
-                            placed_flag = True
-                            break
+                                curr = grid[cr][cc]
+                                if curr != "#":
+                                    if curr != c_char:
+                                        can_place = False
+                                        break
+                                    intersections += 1
+                                else:
+                                    if new_dir == "across":
+                                        if (cr > 0 and grid[cr - 1][cc] != "#") or (cr + 1 < size and grid[cr + 1][cc] != "#"):
+                                            can_place = False
+                                            break
+                                    else:
+                                        if (cc > 0 and grid[cr][cc - 1] != "#") or (cc + 1 < size and grid[cr][cc + 1] != "#"):
+                                            can_place = False
+                                            break
+
+                            if can_place and intersections >= 1:
+                                for k, c_char in enumerate(nw):
+                                    cr = nr + (k if new_dir == "down" else 0)
+                                    cc = nc + (k if new_dir == "across" else 0)
+                                    grid[cr][cc] = c_char
+                                placed.append({"word": nw, "dir": new_dir, "r": nr, "c": nc, "clue": clue})
+                                placed_flag = True
+                                break
 
         if len(placed) > best_score:
             best_score = len(placed)
@@ -739,6 +743,22 @@ def generate_valid_crossword(size=10):
     num_lookup = {pos: idx + 1 for idx, pos in enumerate(starts)}
 
     clues_out = []
+    for p in sorted(placed, key=lambda x: (num_lookup[(x["r"], x["c"])], 0 if x["dir"] == "across" else 1)):
+        clues_out.append({
+            "num": num_lookup[(p["r"], p["c"])],
+            "dir": p["dir"],
+            "r": p["r"],
+            "c": p["c"],
+            "text": p["clue"]
+        })
+
+    return {
+        "title": "تحدي قيثارة اليومي الشامل",
+        "rows": size,
+        "cols": size,
+        "grid": ["".join(row) for row in grid],
+        "clues": clues_out
+    }
     for p in sorted(placed, key=lambda x: (num_lookup[(x["r"], x["c"])], 0 if x["dir"] == "across" else 1)):
         clues_out.append({
             "num": num_lookup[(p["r"], p["c"])],
