@@ -891,6 +891,259 @@ def build_dynamic_crossword(word_dict, used_words):
 
     return None, None
 
+import concurrent.futures
+
+def _fetch_wiki_query(params):
+    res = {}
+    try:
+        url = f"{WIKI_API}?{urllib.parse.urlencode(params)}"
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+        for page in data.get('query', {}).get('pages', {}).values():
+            title = page.get('title', '').strip()
+            if '(' in title or ':' in title or '-' in title or '،' in title:
+                continue
+            norm = normalize_ar_word(title)
+            if 2 <= len(norm) <= 10:
+                clue = clean_wiki_clue(title, page.get('extract', ''))
+                if clue:
+                    res[norm] = clue
+    except Exception:
+        pass
+    return res
+
+def fetch_wiki_massive_parallel():
+    tasks = []
+    # 30 دفعة عشوائية من كل مجالات ويكيبيديا
+    for _ in range(30):
+        tasks.append({
+            'action': 'query', 'generator': 'random', 'grnnamespace': 0,
+            'grnfilterredir': 'nonredirects', 'grnlimit': 50,
+            'prop': 'extracts', 'exintro': 1, 'explaintext': 1,
+            'exsentences': 1, 'format': 'json'
+        })
+    # 20 تصنيفاً متنوعاً من مجالات الحياة
+    for cat in random.sample(LIFE_TOPICS, min(20, len(LIFE_TOPICS))):
+        tasks.append({
+            'action': 'query', 'generator': 'categorymembers',
+            'gcmtitle': cat, 'gcmtype': 'page', 'gcmlimit': 50,
+            'prop': 'extracts', 'exintro': 1, 'explaintext': 1,
+            'exsentences': 1, 'format': 'json'
+        })
+
+    combined = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=15) as ex:
+        futures = [ex.submit(_fetch_wiki_query, p) for p in tasks]
+        for fut in concurrent.futures.as_completed(futures, timeout=20):
+            try:
+                combined.update(fut.result())
+            except Exception:
+                pass
+    return combined
+    def is_connected(grid):
+    rows, cols = len(grid), len(grid[0])
+    white_cells = [(r, c) for r in range(rows) for c in range(cols) if grid[r][c] != '#']
+    if not white_cells:
+        return False
+    visited = {white_cells[0]}
+    q = deque([white_cells[0]])
+    while q:
+        r, c = q.popleft()
+        for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != '#' and (nr, nc) not in visited:
+                visited.add((nr, nc))
+                q.append((nr, nc))
+    return len(visited) == len(white_cells)
+
+def has_single_letter_runs(grid):
+    rows, cols = len(grid), len(grid[0])
+    for r in range(rows):
+        run = 0
+        for c in range(cols):
+            if grid[r][c] != '#':
+                run += 1
+            else:
+                if run == 1:
+                    return True
+                run = 0
+        if run == 1:
+            return True
+    for c in range(cols):
+        run = 0
+        for r in range(rows):
+            if grid[r][c] != '#':
+                run += 1
+            else:
+                if run == 1:
+                    return True
+                run = 0
+        if run == 1:
+            return True
+    return False
+
+def extract_slots(grid):
+    rows, cols = len(grid), len(grid[0])
+    slots = []
+    for r in range(rows):
+        c = 0
+        while c < cols:
+            if grid[r][c] != '#':
+                start = c
+                while c < cols and grid[r][c] != '#':
+                    c += 1
+                if c - start >= 2:
+                    slots.append({'dir': 'across', 'r': r, 'c': start, 'len': c - start})
+            else:
+                c += 1
+    for c in range(cols):
+        r = 0
+        while r < rows:
+            if grid[r][c] != '#':
+                start = r
+                while r < rows and grid[r][c] != '#':
+                    r += 1
+                if r - start >= 2:
+                    slots.append({'dir': 'down', 'r': start, 'c': c, 'len': r - start})
+            else:
+                r += 1
+    return slots
+
+def generate_dynamic_grid(rows=10, cols=10, max_black_ratio=0.25, min_across=10, min_down=10):
+    total_cells = rows * cols
+    max_blacks = int(total_cells * max_black_ratio)
+    min_blacks = int(total_cells * 0.16)
+
+    for _ in range(5000):
+        grid = [['.' for _ in range(cols)] for _ in range(rows)]
+        target_blacks = random.randint(min_blacks, max_blacks)
+        placed_blacks = 0
+
+        attempts = 0
+        while placed_blacks < target_blacks and attempts < 100:
+            attempts += 1
+            r = random.randint(0, rows - 1)
+            c = random.randint(0, cols - 1)
+            sr, sc = rows - 1 - r, cols - 1 - c
+
+            if grid[r][c] == '#':
+                continue
+
+            added = 1 if (r == sr and c == sc) else 2
+            if placed_blacks + added > max_blacks:
+                continue
+
+            grid[r][c] = '#'
+            grid[sr][sc] = '#'
+
+            if has_single_letter_runs(grid) or not is_connected(grid):
+                grid[r][c] = '.'
+                grid[sr][sc] = '.'
+            else:
+                placed_blacks += added
+
+        if placed_blacks < min_blacks:
+            continue
+
+        slots = extract_slots(grid)
+        across_cnt = sum(1 for s in slots if s['dir'] == 'across')
+        down_cnt = sum(1 for s in slots if s['dir'] == 'down')
+
+        if across_cnt >= min_across and down_cnt >= min_down:
+            return [''.join(row) for row in grid], slots
+
+    return None, None
+
+def build_dynamic_crossword(word_dict, used_words):
+    by_len = {i: [] for i in range(2, 11)}
+    for w, clue in word_dict.items():
+        if 2 <= len(w) <= 10 and w not in used_words:
+            by_len[len(w)].append((w, clue))
+
+    index_map = {}
+    for length, items in by_len.items():
+        for w, clue in items:
+            for pos, ch in enumerate(w):
+                index_map.setdefault((length, pos, ch), []).append((w, clue))
+
+    for _ in range(150):
+        template, slots = generate_dynamic_grid(
+            rows=10, cols=10, max_black_ratio=0.25, min_across=10, min_down=10
+        )
+        if not template:
+            continue
+
+        board = [['#' if ch == '#' else '' for ch in row] for row in template]
+        placed = []
+        used_in_puzzle = set()
+        remaining = list(slots)
+        steps = [0]
+
+        def get_candidates(s):
+            constraints = []
+            for i in range(s['len']):
+                rr = s['r'] + (i if s['dir'] == 'down' else 0)
+                cc = s['c'] + (i if s['dir'] == 'across' else 0)
+                if board[rr][cc] != '':
+                    constraints.append((i, board[rr][cc]))
+            if not constraints:
+                cands = list(by_len.get(s['len'], []))
+                random.shuffle(cands)
+                return cands[:40]
+            sets = [set(index_map.get((s['len'], pos, ch), [])) for pos, ch in constraints]
+            sets.sort(key=len)
+            valid = [item for item in sets[0] if all(item in st for st in sets[1:])]
+            random.shuffle(valid)
+            return valid
+
+        def solve():
+            steps[0] += 1
+            if steps[0] > 8000:
+                return False
+            if not remaining:
+                return True
+
+            best_idx = -1
+            best_cands = None
+            for idx, s in enumerate(remaining):
+                cands = get_candidates(s)
+                if not cands:
+                    return False
+                if best_cands is None or len(cands) < len(best_cands):
+                    best_cands = cands
+                    best_idx = idx
+                    if len(best_cands) <= 2:
+                        break
+
+            s = remaining.pop(best_idx)
+            for w, clue in best_cands:
+                if w in used_in_puzzle:
+                    continue
+                changed = []
+                for i, ch in enumerate(w):
+                    rr = s['r'] + (i if s['dir'] == 'down' else 0)
+                    cc = s['c'] + (i if s['dir'] == 'across' else 0)
+                    if board[rr][cc] == '':
+                        board[rr][cc] = ch
+                        changed.append((rr, cc))
+                used_in_puzzle.add(w)
+                placed.append((s, w, clue))
+                if solve():
+                    return True
+                placed.pop()
+                used_in_puzzle.remove(w)
+                for rr, cc in changed:
+                    board[rr][cc] = ''
+
+            remaining.insert(best_idx, s)
+            return False
+
+        if solve():
+            return board, placed
+
+    return None, None
+
 def update_daily_crossword():
     damascus_tz = timezone(timedelta(hours=3))
     today_str = datetime.now(damascus_tz).strftime('%Y-%m-%d')
@@ -908,9 +1161,7 @@ def update_daily_crossword():
         return
 
     auto_dict = existing.get('auto_dictionary', {})
-    # سحب دفعة كبيرة ومتنوعة من ويكيبيديا العربية
-    auto_dict.update(fetch_random_wiki_batch(batches=20))
-    auto_dict.update(fetch_topic_wiki_batch(topics_count=15))
+    auto_dict.update(fetch_wiki_massive_parallel())
 
     if len(auto_dict) > 5000:
         keys_to_keep = list(auto_dict.keys())[-5000:]
@@ -920,15 +1171,10 @@ def update_daily_crossword():
     board, placed = build_dynamic_crossword(auto_dict, used_words)
 
     if not board:
-        auto_dict.update(fetch_random_wiki_batch(batches=25))
-        board, placed = build_dynamic_crossword(auto_dict, used_words)
-
-    if not board:
         used_words = set()
         board, placed = build_dynamic_crossword(auto_dict, used_words)
 
     if not board:
-        # حفظ القاموس المسحوب على الأقل حتى لا يضيع ولا يفشل git add
         existing['auto_dictionary'] = auto_dict
         with open('crossword.json', 'w', encoding='utf-8') as f:
             json.dump(existing, f, ensure_ascii=False, indent=2)
