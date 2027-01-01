@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T13:43:12.293051+00:00",
+  "updated": "2027-01-01T14:02:27.143030+00:00",
   "yesterday": {
     "date": "2026-12-31",
     "leagues": [
@@ -73,7 +73,7 @@
             "homeScore": "2",
             "awayScore": "0",
             "state": "in",
-            "statusText": "🔴 مباشر (HT)",
+            "statusText": "🔴 مباشر (54')",
             "timeDamascus": "03:50 م"
           },
           {
@@ -83,8 +83,8 @@
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
             "homeScore": "0",
             "awayScore": "0",
-            "state": "pre",
-            "statusText": "⏰ 05:00 م",
+            "state": "in",
+            "statusText": "🔴 مباشر (2')",
             "timeDamascus": "05:00 م"
           },
           {
