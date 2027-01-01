@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T18:12:53.233818+00:00",
+  "updated": "2027-01-01T18:57:07.014071+00:00",
   "yesterday": {
     "date": "2026-12-31",
     "leagues": [
@@ -94,8 +94,8 @@
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
             "homeScore": "0",
             "awayScore": "1",
-            "state": "in",
-            "statusText": "🔴 مباشر (83')",
+            "state": "post",
+            "statusText": "انتهت",
             "timeDamascus": "07:30 م"
           }
         ]
