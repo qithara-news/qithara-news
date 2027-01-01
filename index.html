@@ -3453,7 +3453,9 @@ setInterval(function() {
   function renderCrossword() {
     const todayIdx = getDayIndex();
     const puzzleIdx = cwTab === 'today' ? todayIdx : (todayIdx - 1 + QITHARA_PUZZLES_8X8.length) % QITHARA_PUZZLES_8X8.length;
-    const p = QITHARA_PUZZLES_8X8[puzzleIdx];
+    const p = (window.DYNAMIC_CW_DATA)
+      ? (cwTab === 'today' ? window.DYNAMIC_CW_DATA.today : window.DYNAMIC_CW_DATA.yesterday)
+      : QITHARA_PUZZLES_8X8[puzzleIdx];
     const gridEl = document.getElementById('cwGrid');
     gridEl.innerHTML = '';
 
@@ -3772,6 +3774,19 @@ setInterval(function() {
       sb.appendChild(btn);
     }
   }, 1000);
+})();
+</script>
+  <script>
+(async function loadWikiCrossword() {
+  try {
+    const res = await fetch('crossword.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.today && data.yesterday) {
+        window.DYNAMIC_CW_DATA = data;
+      }
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
