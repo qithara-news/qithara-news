@@ -27,8 +27,8 @@
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
           "homeScore": "2",
           "awayScore": "0",
-          "state": "in",
-          "statusText": "🔴 مباشر (85')",
+          "state": "post",
+          "statusText": "انتهت",
           "timeDamascus": "03:50 م"
         },
         {
@@ -36,10 +36,10 @@
           "away": "الأهلي",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
-          "homeScore": "0",
-          "awayScore": "1",
-          "state": "in",
-          "statusText": "🔴 مباشر (33')",
+          "homeScore": "2",
+          "awayScore": "2",
+          "state": "post",
+          "statusText": "انتهت",
           "timeDamascus": "05:00 م"
         },
         {
