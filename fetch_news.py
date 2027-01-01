@@ -1,5 +1,6 @@
 import os, json, time, calendar, re, hashlib, concurrent.futures
 import feedparser, requests
+import random
 from bs4 import BeautifulSoup
 from datetime import datetime, timezone, timedelta
 
@@ -558,6 +559,227 @@ def grab_feed(item):
     except Exception as e:
         print(f"Error in {src}: {e}")
     return out
+FALLBACK_CW_BANK = [
+    ("دمشق", "أقدم عاصمة مأهولة في التاريخ وعاصمة سوريا"),
+    ("تدمر", "لؤلؤة البادية السورية ومملكة زنوبيا"),
+    ("المريخ", "يُعرف بالكوكب الأحمر في مجموعتنا الشمسية"),
+    ("المتنبي", "شاعر العرب الأكبر وصاحب الخيل والليل والبيداء"),
+    ("الخوارزمي", "عالم مسلم مؤسس علم الجبر"),
+    ("الزئبق", "المعدن الوحيد السائل في درجة حرارة الغرفة"),
+    ("ايفرست", "أعلى قمة جبلية في العالم"),
+    ("البوصلة", "أداة لتحديد الاتجاهات الجغرافية الأربعة"),
+    ("الاندلس", "الاسم التاريخي لشبه الجزيرة الإيبيرية قديماً"),
+    ("الشطرنج", "لعبة ذهنية تُعرف بلعبة الملوك وتُلعب على 64 مربعاً"),
+    ("نبتون", "أبعد كواكب المجموعة الشمسية عن الشمس"),
+    ("قرطبة", "عاصمة الخلافة الأموية في الأندلس")
+]
+
+def normalize_ar_word(w):
+    w = re.sub(r"[^ء-ي]", "", w)
+    w = re.sub(r"[أإآ]", "ا", w)
+    w = w.replace("ة", "ه").replace("ى", "ي")
+    return w
+
+def fetch_wikipedia_clues(target_count=45):
+    wiki_items = []
+    seen_words = set()
+    api_url = "https://wikipedia.org"
+    headers = {"User-Agent": "QitharaNewsBot/1.0 (https://github.io)"}
+
+    for _ in range(3):  # 3 دفعات عشوائية من مقالات ويكيبيديا المعرفية
+        if len(wiki_items) >= target_count:
+            break
+        try:
+            params = {
+                "action": "query",
+                "format": "json",
+                "generator": "random",
+                "grnnamespace": 0,
+                "grnlimit": 30,
+                "prop": "extracts",
+                "exintro": 1,
+                "explaintext": 1,
+                "exsentences": 2
+            }
+            res = requests.get(api_url, params=params, headers=headers, timeout=10)
+            if not res.ok:
+                continue
+            pages = res.json().get("query", {}).get("pages", {})
+            for page in pages.values():
+                raw_title = page.get("title", "").strip()
+                extract = page.get("extract", "").strip()
+
+                # استبعاد العناوين المركبة أو التواريخ أو القوائم
+                if "(" in raw_title or ":" in raw_title or any(ch.isdigit() for ch in raw_title):
+                    continue
+                if " " in raw_title:  # كلمة واحدة فقط لتناسب الكلمات المتقاطعة
+                    continue
+
+                nw = normalize_ar_word(raw_title)
+                if not (3 <= len(nw) <= 8) or nw in seen_words:
+                    continue
+
+                # استخراج جملة تعريفية واضحة ومفيدة وتحتاج تفكيراً
+                if not extract or len(extract) < 25:
+                    continue
+                first_sentence = extract.split(".")[0].strip()
+                # إزالة الكلمة نفسها من التعريف حتى لا ينكشف الحل
+                clue_text = re.sub(re.escape(raw_title), "___", first_sentence)
+                clue_text = re.sub(r"\([^)]*\)", "", clue_text).strip()
+                clue_text = re.sub(r"\s+", " ", clue_text)
+
+                if 18 <= len(clue_text) <= 115 and "قد يشير" not in clue_text and "توضيح" not in clue_text:
+                    seen_words.add(nw)
+                    wiki_items.append((nw, raw_title, clue_text))
+        except Exception:
+            pass
+
+    # دمج احتياطي ذكي لضمان كفاية الكلمات دائماً
+    for raw_w, clue in FALLBACK_CW_BANK:
+        nw = normalize_ar_word(raw_w)
+        if nw not in seen_words:
+            seen_words.add(nw)
+            wiki_items.append((nw, raw_w, clue))
+
+    return wiki_items
+
+def generate_valid_crossword(size=8):
+    words_pool = fetch_wikipedia_clues(50)
+    best_puzzle = None
+    best_score = -1
+
+    for _ in range(90):
+        grid = [["#" for _ in range(size)] for _ in range(size)]
+        placed = []
+        pool = words_pool[:]
+        random.shuffle(pool)
+
+        first_nw, first_raw, first_clue = pool.pop(0)
+        start_r = size // 2
+        start_c = (size - len(first_nw)) // 2
+        for i, ch in enumerate(first_nw):
+            grid[start_r][start_c + i] = ch
+        placed.append({"word": first_nw, "dir": "across", "r": start_r, "c": start_c, "clue": first_clue})
+
+        for nw, raw_w, clue in pool:
+            if len(placed) >= 12:
+                break
+            placed_flag = False
+            random.shuffle(placed)
+            for p in placed:
+                if placed_flag:
+                    break
+                new_dir = "down" if p["dir"] == "across" else "across"
+                for i, ch_existing in enumerate(p["word"]):
+                    if placed_flag:
+                        break
+                    er = p["r"] + (i if p["dir"] == "down" else 0)
+                    ec = p["c"] + (i if p["dir"] == "across" else 0)
+
+                    for j, ch_new in enumerate(nw):
+                        if ch_existing != ch_new:
+                            continue
+                        nr = er - (j if new_dir == "down" else 0)
+                        nc = ec - (j if new_dir == "across" else 0)
+
+                        if nr < 0 or nc < 0:
+                            continue
+                        if new_dir == "across" and nc + len(nw) > size:
+                            continue
+                        if new_dir == "down" and nr + len(nw) > size:
+                            continue
+
+                        if new_dir == "across":
+                            if nc > 0 and grid[nr][nc - 1] != "#":
+                                continue
+                            if nc + len(nw) < size and grid[nr][nc + len(nw)] != "#":
+                                continue
+                        else:
+                            if nr > 0 and grid[nr - 1][nc] != "#":
+                                continue
+                            if nr + len(nw) < size and grid[nr + len(nw)][nc] != "#":
+                                continue
+
+                        can_place = True
+                        intersections = 0
+                        for k, c_char in enumerate(nw):
+                            cr = nr + (k if new_dir == "down" else 0)
+                            cc = nc + (k if new_dir == "across" else 0)
+                            curr = grid[cr][cc]
+                            if curr != "#":
+                                if curr != c_char:
+                                    can_place = False
+                                    break
+                                intersections += 1
+                            else:
+                                if new_dir == "across":
+                                    if (cr > 0 and grid[cr - 1][cc] != "#") or (cr + 1 < size and grid[cr + 1][cc] != "#"):
+                                        can_place = False
+                                        break
+                                else:
+                                    if (cc > 0 and grid[cr][cc - 1] != "#") or (cc + 1 < size and grid[cr][cc + 1] != "#"):
+                                        can_place = False
+                                        break
+
+                        if can_place and intersections >= 1:
+                            for k, c_char in enumerate(nw):
+                                cr = nr + (k if new_dir == "down" else 0)
+                                cc = nc + (k if new_dir == "across" else 0)
+                                grid[cr][cc] = c_char
+                            placed.append({"word": nw, "dir": new_dir, "r": nr, "c": nc, "clue": clue})
+                            placed_flag = True
+                            break
+
+        if len(placed) > best_score:
+            best_score = len(placed)
+            best_puzzle = (grid, placed)
+
+    grid, placed = best_puzzle
+    starts = sorted(list({(p["r"], p["c"]) for p in placed}))
+    num_lookup = {pos: idx + 1 for idx, pos in enumerate(starts)}
+
+    clues_out = []
+    for p in sorted(placed, key=lambda x: (num_lookup[(x["r"], x["c"])], 0 if x["dir"] == "across" else 1)):
+        clues_out.append({
+            "num": num_lookup[(p["r"], p["c"])],
+            "dir": p["dir"],
+            "r": p["r"],
+            "c": p["c"],
+            "text": p["clue"]
+        })
+
+    return {
+        "title": "تحدي قيثارة اليومي (ويكيبيديا)",
+        "rows": size,
+        "cols": size,
+        "grid": ["".join(row) for row in grid],
+        "clues": clues_out
+    }
+
+def update_daily_crossword():
+    damascus_now = datetime.now(timezone.utc) + timedelta(hours=3)
+    today_str = damascus_now.strftime("%Y-%m-%d")
+
+    existing = {}
+    if os.path.exists("crossword.json"):
+        try:
+            existing = json.load(open("crossword.json", "r", encoding="utf-8"))
+        except Exception:
+            existing = {}
+
+    if existing.get("date") == today_str and existing.get("today"):
+        return
+
+    yesterday_puzzle = existing.get("today") or generate_valid_crossword(8)
+    today_puzzle = generate_valid_crossword(8)
+
+    out_data = {
+        "date": today_str,
+        "today": today_puzzle,
+        "yesterday": yesterday_puzzle
+    }
+    json.dump(out_data, open("crossword.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"Generated Wikipedia daily crossword for {today_str} with {len(today_puzzle['clues'])} clues")
 
 if __name__ == "__main__":
     update_rates()
@@ -568,6 +790,7 @@ if __name__ == "__main__":
     seen = set()
     unique = [x for x in all_arts if not (x["id"] in seen or seen.add(x["id"]))][:250]
     print(f"Fetched {len(unique)} unique articles")
+        update_daily_crossword()
 
     if len(unique) > 0:
         def enrich_and_tr(x):
