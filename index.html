@@ -3728,26 +3728,37 @@ setInterval(function() {
 </script>
   <script>
 (function() {
-  let hints = 3;
-  const origReveal = window.revealCwHint;
+  const dayKey = new Date(Date.now() + 10800000).toISOString().split('T')[0];
+  const storageKey = 'cw_hints_' + dayKey;
+  if (localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, '3');
+
+  const getHints = () => parseInt(localStorage.getItem(storageKey) || '0', 10);
   const origClear = window.clearCrossword;
   const origSwitch = window.switchCwTab;
 
   function updateBtn() {
+    const h = getHints();
     const b = document.querySelector('.cw-btn.hint');
-    if (b) { b.textContent = `💡 كشف حرف (${hints})`; b.disabled = hints <= 0; b.style.opacity = hints > 0 ? '1' : '0.45'; }
+    if (b) {
+      b.textContent = `💡 كشف حرف (${h})`;
+      b.disabled = h <= 0;
+      b.style.opacity = h > 0 ? '1' : '0.45';
+    }
   }
 
   window.revealCwHint = function() {
-    if (hints <= 0) return alert('⚠️ استنفدت محاولات كشف الحروف الـ 3!');
+    let h = getHints();
+    if (h <= 0) return alert('⚠️ استنفدت محاولات كشف الحروف الـ 3 المسموحة لليوم!');
     const inp = document.querySelector('#cwGrid input:focus') || document.querySelector('#cwGrid input.highlight-word:not(.correct)');
     if (!inp || inp.value.trim() === inp.dataset.ans) return alert('اضغط على مربع فارغ أو خاطئ أولاً!');
-    inp.value = inp.dataset.ans; inp.classList.add('correct');
-    hints--; updateBtn();
+    inp.value = inp.dataset.ans;
+    inp.classList.add('correct');
+    localStorage.setItem(storageKey, String(h - 1));
+    updateBtn();
   };
 
-  window.clearCrossword = function() { if (origClear) origClear(); hints = 3; updateBtn(); };
-  window.switchCwTab = function(t) { if (origSwitch) origSwitch(t); if (t === 'today') { hints = 3; updateBtn(); } };
+  window.clearCrossword = function() { if (origClear) origClear(); updateBtn(); };
+  window.switchCwTab = function(t) { if (origSwitch) origSwitch(t); if (t === 'today') updateBtn(); };
 
   setInterval(() => {
     const sb = document.getElementById('sidebar');
