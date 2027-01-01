@@ -790,7 +790,7 @@ if __name__ == "__main__":
     seen = set()
     unique = [x for x in all_arts if not (x["id"] in seen or seen.add(x["id"]))][:250]
     print(f"Fetched {len(unique)} unique articles")
-        update_daily_crossword()
+    update_daily_crossword()
 
     if len(unique) > 0:
         def enrich_and_tr(x):
