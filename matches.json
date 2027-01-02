@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T03:54:21.399654+00:00",
+  "updated": "2027-01-02T04:35:47.900297+00:00",
   "yesterday": {
     "date": "2027-01-01",
     "leagues": [
@@ -90,8 +90,8 @@
           {
             "home": "Brentford",
             "away": "C Palace",
-            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+            "homeLogo": "",
+            "awayLogo": "",
             "homeScore": "0",
             "awayScore": "0",
             "state": "pre",
@@ -531,7 +531,7 @@
           {
             "home": "Paris FC",
             "away": "Le Havre AC",
-            "homeLogo": "",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
             "homeScore": "0",
             "awayScore": "0",

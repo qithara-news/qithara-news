@@ -29,8 +29,8 @@
         {
           "home": "Brentford",
           "away": "C Palace",
-          "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-          "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "homeLogo": "",
+          "awayLogo": "",
           "homeScore": "0",
           "awayScore": "0",
           "state": "pre",
