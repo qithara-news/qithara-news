@@ -3189,49 +3189,66 @@ setInterval(function() {
   const modal = document.getElementById('article-modal');
   const modalTitle = document.getElementById('modal-title');
   if (!modal || !modalTitle) return;
+
   const copyBtn = document.createElement('button');
   copyBtn.type = 'button';
   copyBtn.innerHTML = '🔗 نسخ رابط الخبر المباشر';
-  copyBtn.style.cssText = 'background:#0f334a;color:#fde047;border:1px solid #fbbf24;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:0 0 14px 8px;display:inline-flex;align-items:center;gap:6px;font-family:inherit;';
+  copyBtn.style.cssText = 'background:#0f334a;color:#f0e047;border:1px solid #fbf24;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:0 10px;';
+  
   copyBtn.onclick = function() {
     const shareUrl = window.location.href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareUrl).then(function() {
-        copyBtn.innerHTML = '✅ تم نسخ رابط الخبر!';
+        copyBtn.innerHTML = '✅ تم نسخ رابط الخبر';
         setTimeout(function() { copyBtn.innerHTML = '🔗 نسخ رابط الخبر المباشر'; }, 2500);
       });
-    } else { prompt('انسخ رابط الخبر من هنا:', shareUrl); }
+    } else {
+      prompt('انسخ رابط الخبر من هنا:', shareUrl);
+    }
   };
   modalTitle.insertAdjacentElement('afterend', copyBtn);
 
+  // تحديث الرابط في شريط المتصفح ليصبح قصيراً باستخدام ID الخبر
   const observer = new MutationObserver(function() {
     const isVisible = modal.style.display === 'block' || modal.style.display === 'flex' || getComputedStyle(modal).display !== 'none';
-    const titleText = (modalTitle.innerText || '').trim();
-    if (isVisible && titleText) {
-      try { window.history.replaceState(null, '', window.location.origin + window.location.pathname + '?news=' + encodeURIComponent(titleText.slice(0, 80))); } catch (e) {}
-    } else if (!isVisible && window.location.search.includes('news=')) {
+    if (isVisible && typeof currentModalArticle !== 'undefined' && currentModalArticle && currentModalArticle.id) {
+      const shortUrl = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(currentModalArticle.id);
+      if (window.location.href !== shortUrl) {
+        try { window.history.replaceState(null, '', shortUrl); } catch (e) {}
+      }
+    } else if (!isVisible && (window.location.search.includes('id=') || window.location.search.includes('news='))) {
       try { window.history.replaceState(null, '', window.location.origin + window.location.pathname); } catch (e) {}
     }
   });
   observer.observe(modal, { attributes: true, attributeFilter: ['style', 'class'] });
   observer.observe(modalTitle, { childList: true, characterData: true, subtree: true });
 
-  const sharedNews = new URLSearchParams(window.location.search).get('news');
-  if (sharedNews) {
-    const targetTitle = decodeURIComponent(sharedNews).trim();
+  // فتح الخبر تلقائياً من أي قسم أو صفحة (يدعم الرابط القصير ?id= والقديم ?news=)
+  const params = new URLSearchParams(window.location.search);
+  const targetId = params.get('id');
+  const legacyNews = params.get('news');
+
+  if (targetId || legacyNews) {
     let attempts = 0;
     const finder = setInterval(function() {
       attempts++;
-      const cards = document.querySelectorAll('#news-grid .card');
-      for (let i = 0; i < cards.length; i++) {
-        const h3 = cards[i].querySelector('h3');
-        if (h3 && h3.innerText.trim().includes(targetTitle)) {
-          const readBtn = cards[i].querySelector('.read-btn');
-          if (readBtn) { readBtn.click(); clearInterval(finder); return; }
+      if (typeof allArticles !== 'undefined' && Array.isArray(allArticles) && allArticles.length > 0) {
+        let found = null;
+        if (targetId) {
+          found = allArticles.find(a => String(a.id) === String(targetId));
+        } else if (legacyNews) {
+          const decodedTitle = decodeURIComponent(legacyNews).trim();
+          found = allArticles.find(a => a.title && a.title.trim().includes(decodedTitle));
+        }
+
+        if (found && typeof openArticleModal === 'function') {
+          openArticleModal(found.id);
+          clearInterval(finder);
+          return;
         }
       }
-      if (attempts > 30) clearInterval(finder);
-    }, 350);
+      if (attempts > 40) clearInterval(finder);
+    }, 300);
   }
 })();
 </script>
