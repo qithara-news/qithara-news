@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T12:58:12.000463+00:00",
+  "updated": "2027-01-02T13:06:51.434400+00:00",
   "yesterday": {
     "date": "2027-01-01",
     "leagues": [
@@ -26,7 +26,7 @@
             "home": "Abha",
             "away": "الفتح",
             "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
-            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+            "awayLogo": "",
             "homeScore": "2",
             "awayScore": "0",
             "state": "post",
@@ -73,7 +73,7 @@
             "homeScore": "1",
             "awayScore": "0",
             "state": "in",
-            "statusText": "🔴 مباشر (28')",
+            "statusText": "🔴 مباشر (37')",
             "timeDamascus": "03:30 م"
           },
           {
@@ -154,8 +154,8 @@
             "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
             "homeScore": "0",
             "awayScore": "0",
-            "state": "pre",
-            "statusText": "⏰ 04:00 م",
+            "state": "in",
+            "statusText": "🔴 مباشر (7')",
             "timeDamascus": "04:00 م"
           },
           {
@@ -204,7 +204,7 @@
             "homeScore": "2",
             "awayScore": "1",
             "state": "in",
-            "statusText": "🔴 مباشر (68')",
+            "statusText": "🔴 مباشر (77')",
             "timeDamascus": "02:30 م"
           },
           {

@@ -12,7 +12,7 @@
           "homeScore": "1",
           "awayScore": "0",
           "state": "in",
-          "statusText": "🔴 مباشر (28')",
+          "statusText": "🔴 مباشر (37')",
           "timeDamascus": "03:30 م"
         },
         {
@@ -93,8 +93,8 @@
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
           "homeScore": "0",
           "awayScore": "0",
-          "state": "pre",
-          "statusText": "⏰ 04:00 م",
+          "state": "in",
+          "statusText": "🔴 مباشر (7')",
           "timeDamascus": "04:00 م"
         },
         {
@@ -143,7 +143,7 @@
           "homeScore": "2",
           "awayScore": "1",
           "state": "in",
-          "statusText": "🔴 مباشر (68')",
+          "statusText": "🔴 مباشر (77')",
           "timeDamascus": "02:30 م"
         },
         {
