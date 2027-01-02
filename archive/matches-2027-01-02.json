@@ -9,10 +9,10 @@
           "away": "Man Utd",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-          "homeScore": "0",
+          "homeScore": "1",
           "awayScore": "0",
-          "state": "pre",
-          "statusText": "⏰ 03:30 م",
+          "state": "in",
+          "statusText": "🔴 مباشر (28')",
           "timeDamascus": "03:30 م"
         },
         {
@@ -140,10 +140,10 @@
           "away": "Genoa",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-          "homeScore": "1",
+          "homeScore": "2",
           "awayScore": "1",
           "state": "in",
-          "statusText": "🔴 مباشر (43')",
+          "statusText": "🔴 مباشر (68')",
           "timeDamascus": "02:30 م"
         },
         {
