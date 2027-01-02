@@ -9,10 +9,10 @@
           "away": "Man Utd",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-          "homeScore": "1",
-          "awayScore": "0",
+          "homeScore": "2",
+          "awayScore": "2",
           "state": "in",
-          "statusText": "🔴 مباشر (37')",
+          "statusText": "🔴 مباشر (53')",
           "timeDamascus": "03:30 م"
         },
         {
@@ -92,9 +92,9 @@
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
           "homeScore": "0",
-          "awayScore": "0",
+          "awayScore": "1",
           "state": "in",
-          "statusText": "🔴 مباشر (7')",
+          "statusText": "🔴 مباشر (40')",
           "timeDamascus": "04:00 م"
         },
         {
@@ -142,8 +142,8 @@
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
           "homeScore": "2",
           "awayScore": "1",
-          "state": "in",
-          "statusText": "🔴 مباشر (77')",
+          "state": "post",
+          "statusText": "انتهت",
           "timeDamascus": "02:30 م"
         },
         {
@@ -260,10 +260,10 @@
           "away": "Al Riyadh",
           "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
           "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
-          "homeScore": "0",
+          "homeScore": "1",
           "awayScore": "0",
-          "state": "pre",
-          "statusText": "⏰ 04:30 م",
+          "state": "in",
+          "statusText": "🔴 مباشر (10')",
           "timeDamascus": "04:30 م"
         },
         {
