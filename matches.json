@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T04:35:47.900297+00:00",
+  "updated": "2027-01-02T05:24:23.357032+00:00",
   "yesterday": {
     "date": "2027-01-01",
     "leagues": [
@@ -90,8 +90,8 @@
           {
             "home": "Brentford",
             "away": "C Palace",
-            "homeLogo": "",
-            "awayLogo": "",
+            "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+            "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
             "homeScore": "0",
             "awayScore": "0",
             "state": "pre",
