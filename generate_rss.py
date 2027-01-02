@@ -65,7 +65,7 @@ def build_rss():
 
     item = f"""    <item>
       <title>{title}</title>
-      <link>{SITE_URL}</link>
+      <link>{SITE_URL}?id={art_id}</link>
       <guid isPermaLink="false">{art_id}</guid>
       <description>{description}</description>
       <enclosure url="{img_url}" type="image/jpeg" />
